@@ -50,6 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
         p2_work2: "assets/p2_work2.jpg",
         p2_work3: "assets/p2_work3.jpg",
         p2_work4: "assets/p2_work4.jpg",
+        p2_work5: "assets/p2_work5.jpg",
+        p2_work6: "assets/p2_work6.jpg",
         p3_omonyi_red: "assets/p3_omonyi_red.jpg",
         p3_omonyi_yellow: "assets/p3_omonyi_yellow.jpg",
         p4_or1: "assets/p4_or1.jpg",
@@ -105,39 +107,51 @@ document.addEventListener('DOMContentLoaded', () => {
           category: "design",
           categoryLabel: "Design & Photo",
           title: "Human Interest Journalism Photography",
-          subtitle: "4-Frame Documentary Photo Series · Journalism Coursework",
+          subtitle: "6-Frame Documentary Photo Series · Journalism Coursework",
           mainImg: PORTO_IMG.p2_work1,
           sideImg: PORTO_IMG.p2_work2,
-          mainCaption: "Human Interest Documentary — Traditional Craftsmanship",
-          sideCaption: "Human Interest Documentary — Local Artisans",
-          summary: "Captured candid 'Human Interest' photojournalism stories highlighting everyday resilience—from traditional clay brick-makers working over woodsmoke to local home bakers shaping dough.",
-          deliverables: ["4 Individual Documentary Frames", "Natural Lighting & Candid Framing", "Editorial Color Grading"],
+          mainCaption: "Through the Woodsmoke — Traditional Terracotta Stove Craftsmanship",
+          sideCaption: "Warmth Behind the Clay — Local Brick-Making Artisan",
+          summary: "Captured candid 'Human Interest' photojournalism stories highlighting everyday resilience—from traditional terracotta stove makers tending smoldering rice-husk kilns to local clay brick artisans shaping raw earth by hand.",
+          deliverables: ["6 Individual Documentary Frames", "Natural Lighting & Candid Framing", "Editorial Color Grading"],
           tools: ["Digital Photography", "Adobe Lightroom", "Photojournalism"],
-          metric: "4 Documentary Works",
+          metric: "6 Documentary Works",
           works: [
             {
-              title: "Traditional Clay Brick-Maker",
+              title: "Through the Woodsmoke",
               tag: "Photojournalism",
               img: PORTO_IMG.p2_work1,
-              desc: "Candid documentary frame capturing the smoky atmosphere of traditional clay brick production."
+              desc: "Candid documentary frame capturing a traditional craftsman tending smoking terracotta clay stoves amidst rising rice-husk smoke."
             },
             {
-              title: "Local Home Baker",
-              tag: "Photojournalism",
+              title: "Warmth Behind the Clay",
+              tag: "Human Interest Portrait",
               img: PORTO_IMG.p2_work2,
-              desc: "Close-up storytelling frame of hand-shaped bread dough prepared by a neighborhood artisan."
+              desc: "Authentic portrait of a smiling clay brick artisan working beside freshly mounded earth under a tiled workshop roof."
             },
             {
-              title: "Everyday Resilience I",
-              tag: "Documentary Portrait",
+              title: "Shaping Every Brick",
+              tag: "Photojournalism",
               img: PORTO_IMG.p2_work3,
-              desc: "Human-interest street portrait emphasizing authentic expression and natural ambient light."
+              desc: "Observational frame capturing a local artisan pressing raw clay into handmade bricks at a wooden workshop bench."
             },
             {
-              title: "Everyday Resilience II",
-              tag: "Documentary Portrait",
+              title: "Rows of Terracotta Kilns",
+              tag: "Documentary",
               img: PORTO_IMG.p2_work4,
-              desc: "Observational documentary photograph highlighting community routines and craftsmanship."
+              desc: "Moody editorial view of traditional terracotta clay stoves smoldering with rice-husk embers inside the workshop."
+            },
+            {
+              title: "Barefoot Craftsmanship",
+              tag: "Photojournalism",
+              img: PORTO_IMG.p2_work5,
+              desc: "Close documentary perspective of an artisan working barefoot beside smoking clay stoves and glowing embers."
+            },
+            {
+              title: "Mixing the Ash & Mortar",
+              tag: "Documentary Detail",
+              img: PORTO_IMG.p2_work6,
+              desc: "Dynamic detail shot capturing wet ash-mortar poured from a bucket into woven bamboo baskets."
             }
           ]
         },
@@ -568,57 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
       });
 
-      // ================= HERO PHOTO UPLOADER =================
-      const photoInput = document.getElementById('heroPhotoInput');
-      const photoPreview = document.getElementById('heroPhotoPreview');
-      const photoPlaceholder = document.getElementById('heroPhotoPlaceholder');
-      const resetPhotoBtn = document.getElementById('resetPhotoBtn');
-      const uploadPhotoLabel = document.getElementById('uploadPhotoLabel');
-      const dropzone = document.getElementById('heroPhotoDropzone');
 
-      function setHeroPhoto(dataUrl) {
-        photoPreview.src = dataUrl;
-        photoPreview.classList.remove('hidden');
-        photoPlaceholder.classList.add('hidden');
-        resetPhotoBtn.classList.remove('hidden');
-        uploadPhotoLabel.textContent = 'Change';
-      }
-
-      function handlePhotoFile(file) {
-        if (!file || !file.type.startsWith('image/')) {
-          showToast('Please select an image file (JPG, PNG, or WebP)');
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          setHeroPhoto(ev.target.result);
-          showToast('Profile photo updated in Hero!');
-        };
-        reader.readAsDataURL(file);
-      }
-
-      photoInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
-      });
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('ring-4', 'ring-purple-300');
-      });
-      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('ring-4', 'ring-purple-300'));
-      dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('ring-4', 'ring-purple-300');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]);
-      });
-      resetPhotoBtn.addEventListener('click', () => {
-        photoPreview.src = '';
-        photoPreview.classList.add('hidden');
-        photoPlaceholder.classList.remove('hidden');
-        resetPhotoBtn.classList.add('hidden');
-        uploadPhotoLabel.textContent = 'Upload';
-        photoInput.value = '';
-        showToast('Hero portrait reset');
-      });
 
       // ================= IMAGE ZOOM LIGHTBOX =================
       const lightboxModal = document.getElementById('lightboxModal');
@@ -666,9 +630,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      function setActiveFan(idx) {
+      let fanAutoTimer = null;
+      let fanPaused = false;
+
+      function stopFanAutoPlay() {
+        if (fanAutoTimer) {
+          clearInterval(fanAutoTimer);
+          fanAutoTimer = null;
+        }
+      }
+
+      function startFanAutoPlay() {
+        stopFanAutoPlay();
+        fanAutoTimer = setInterval(() => {
+          if (fanPaused || document.hidden) return;
+          if (!lightboxModal.classList.contains('hidden')) return;
+          activeFanIdx = (activeFanIdx + 1) % fanCards.length;
+          renderFan();
+        }, 4500);
+      }
+
+      function setActiveFan(idx, resetTimer = true) {
         activeFanIdx = (idx + fanCards.length) % fanCards.length;
         renderFan();
+        if (resetTimer) startFanAutoPlay();
       }
 
       fanCards.forEach((card, i) => {
@@ -686,26 +671,34 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('fanNextBtn').addEventListener('click', () => setActiveFan(activeFanIdx + 1));
       fanDots.forEach((dot, i) => dot.addEventListener('click', () => setActiveFan(i)));
 
+      fanStage.addEventListener('mouseenter', () => { fanPaused = true; });
+      fanStage.addEventListener('mouseleave', () => { fanPaused = false; });
+
       // Clean Horizontal Swipe Gesture (No conflict with vertical scrolling)
       let startX = 0, startY = 0, isDragging = false;
       fanStage.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
+        fanPaused = true;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         isDragging = true;
       }, { passive: true });
 
       fanStage.addEventListener('touchend', (e) => {
+        fanPaused = false;
         if (!isDragging || !e.changedTouches.length) return;
         isDragging = false;
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 28) {
           setActiveFan(dx < 0 ? activeFanIdx + 1 : activeFanIdx - 1);
+        } else {
+          startFanAutoPlay();
         }
       }, { passive: true });
 
       renderFan();
+      startFanAutoPlay();
 
       // ================= KINETIC SCROLL-REVEAL BIO =================
       const kineticBioEl = document.getElementById('kineticBio');
@@ -720,6 +713,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
         document.getElementById('scrollProgress').style.width = pct + '%';
+        const hmLogo = document.getElementById('brandLogoHM');
+        if (hmLogo) hmLogo.style.filter = `hue-rotate(${(pct * 1.8).toFixed(1)}deg)`;
 
         const rect = kineticBioEl.getBoundingClientRect();
         const winH = window.innerHeight;
@@ -747,44 +742,51 @@ document.addEventListener('DOMContentLoaded', () => {
           const thirdImg = (workImgs[2] && workImgs[2].img) || '';
           const thirdCap = (workImgs[2] && workImgs[2].title) || p.subtitle;
 
+          const aspectByProject = {
+            'proj-01': 'aspect-[4/5]',
+            'proj-03': 'aspect-[3/5]',
+            'proj-04': 'aspect-[4/3]',
+            'proj-05': 'aspect-[9/16]',
+            'proj-06': 'aspect-[2/3]',
+            'proj-09': 'aspect-[2/3]'
+          };
+          const pairAspect = aspectByProject[p.id] || 'aspect-[4/3]';
+
           let mediaGridHtml = '';
           if (secondImg && thirdImg) {
-            // 3+ visuals: 2 stacked left + 1 large right
+            // 3+ visuals (4:3 landscape): 4-col stacked pair + 8-col hero — static crisp frames (no hover zoom)
             mediaGridHtml = `
-              <div class="grid grid-cols-12 gap-2 sm:gap-2.5">
-                <div class="col-span-5 sm:col-span-4 flex flex-col gap-2 sm:gap-2.5">
-                  <div data-zoom-src="${secondImg}" data-zoom-caption="${secondCap}" class="zoom-trigger relative h-[94px] sm:h-[136px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
-                    <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500" />
+              <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
+                <div class="col-span-4 flex flex-col gap-2 sm:gap-3">
+                  <div class="relative aspect-[4/3] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+                    <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover" />
                   </div>
-                  <div data-zoom-src="${thirdImg}" data-zoom-caption="${thirdCap}" class="zoom-trigger relative h-[94px] sm:h-[136px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
-                    <img src="${thirdImg}" alt="${thirdCap}" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500" />
+                  <div class="relative aspect-[4/3] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+                    <img src="${thirdImg}" alt="${thirdCap}" class="w-full h-full object-cover" />
                   </div>
                 </div>
-                <div data-zoom-src="${mainImg}" data-zoom-caption="${mainCap}" class="zoom-trigger col-span-7 sm:col-span-8 relative h-[196px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
-                  <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover group-hover/img:scale-[1.03] transition-transform duration-500" />
-
+                <div class="col-span-8 relative rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+                  <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover" />
                 </div>
               </div>
             `;
           } else if (secondImg) {
-            // 2 visuals: clean asymmetric full-height 2-photo showcase (zero Highlight box)
+            // 2 visuals: full-bleed edge-to-edge frames — static crisp frames (no hover zoom)
             mediaGridHtml = `
-              <div class="grid grid-cols-12 gap-2 sm:gap-2.5">
-                <div data-zoom-src="${secondImg}" data-zoom-caption="${secondCap}" class="zoom-trigger col-span-5 relative h-[196px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
-                  <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500" />
+              <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                <div class="relative ${pairAspect} rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+                  <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover object-top" />
                 </div>
-                <div data-zoom-src="${mainImg}" data-zoom-caption="${mainCap}" class="zoom-trigger col-span-7 relative h-[196px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
-                  <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover group-hover/img:scale-[1.03] transition-transform duration-500" />
-
+                <div class="relative ${pairAspect} rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+                  <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover object-top" />
                 </div>
               </div>
             `;
           } else {
-            // 1 visual: clean full-width rounded showcase
+            // 1 visual: natural full-width edge-to-edge showcase — static crisp frame (no hover zoom)
             mediaGridHtml = `
-              <div data-zoom-src="${mainImg}" data-zoom-caption="${mainCap}" class="zoom-trigger relative h-[200px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
-                <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover group-hover/img:scale-[1.03] transition-transform duration-500" />
-
+              <div class="relative w-full rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+                <img src="${mainImg}" alt="${mainCap}" class="w-full h-auto block" />
               </div>
             `;
           }
@@ -793,11 +795,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <article data-open-project="${p.id}" class="project-card stack-card group rounded-[2rem] sm:rounded-[2.35rem] p-3.5 sm:p-5 border border-purple-200/30 hover:border-purple-200/60 shadow-[0_22px_54px_rgba(24,18,44,0.45)] transition-all duration-300 cursor-pointer" style="--stack-idx:${idx}; background: #332B4C;">
             <!-- Minimalist Header -->
             <div class="flex items-center justify-between gap-3 mb-3 sm:mb-3.5 px-1">
-              <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-                <span class="font-display font-black text-3xl sm:text-5xl text-white leading-none tracking-tighter shrink-0">${p.num}</span>
+              <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                <span class="font-display font-black text-4xl sm:text-6xl text-white leading-none tracking-tighter shrink-0">${p.num}</span>
                 <div class="min-w-0">
-                  <p class="text-[8px] sm:text-[10px] font-medium uppercase tracking-[0.18em] text-purple-200/65 truncate">${p.categoryLabel}</p>
-                  <h3 class="font-display font-semibold uppercase tracking-[0.05em] text-xs sm:text-base md:text-lg text-white leading-tight mt-0.5 truncate">${p.title}</h3>
+                  <p class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-purple-200/70 truncate">${p.categoryLabel}</p>
+                  <h3 class="font-display font-extrabold uppercase tracking-[0.02em] text-sm sm:text-xl md:text-2xl text-white leading-tight mt-0.5 truncate">${p.title}</h3>
                 </div>
               </div>
               <span class="inline-flex items-center px-3 sm:px-4 py-1.5 rounded-full border border-purple-200/40 group-hover:bg-white group-hover:text-[#27213B] text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-white/90 transition-all shrink-0">
@@ -814,12 +816,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.project-card').forEach(card => {
           card.addEventListener('click', () => openProjectModal(card.getAttribute('data-open-project')));
-        });
-        document.querySelectorAll('.zoom-trigger').forEach(el => {
-          el.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openLightbox(el.getAttribute('data-zoom-src'), el.getAttribute('data-zoom-caption'));
-          });
         });
       }
 
@@ -1247,11 +1243,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const processRowEls = Array.from(processListEl.querySelectorAll('.process-row'));
 
+      function syncProcessHeights() {
+        const bodies = processRowEls.map(r => r.querySelector('.process-mobile-body')).filter(Boolean);
+        let maxBodyH = 0;
+        bodies.forEach(b => {
+          const prevTransition = b.style.transition;
+          const prevHeight = b.style.height;
+          b.style.transition = 'none';
+          b.style.height = 'auto';
+          maxBodyH = Math.max(maxBodyH, Math.ceil(b.scrollHeight));
+          b.style.height = prevHeight;
+          b.style.transition = prevTransition;
+        });
+        const finalH = Math.max(56, maxBodyH + 4);
+        processListEl.style.setProperty('--proc-body-h', finalH + 'px');
+        // Lock container min-height so #contact below never shifts during hover transitions
+        requestAnimationFrame(() => {
+          const currentH = processListEl.offsetHeight;
+          if (currentH > 0) processListEl.style.minHeight = currentH + 'px';
+        });
+      }
+
       function setActiveProcess(idx) {
         if (idx === activeProcessIdx || idx < 0 || idx >= processSteps.length) return;
         activeProcessIdx = idx;
         processRowEls.forEach((row, i) => row.classList.toggle('is-active', i === idx));
       }
+
+      window.addEventListener('resize', () => {
+        processListEl.style.minHeight = '';
+        syncProcessHeights();
+      }, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          processListEl.style.minHeight = '';
+          syncProcessHeights();
+        });
+      }
+      setTimeout(syncProcessHeights, 50);
 
       processRowEls.forEach((row, idx) => {
         row.addEventListener('mouseenter', () => {

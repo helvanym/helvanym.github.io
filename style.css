@@ -67,6 +67,57 @@
       50% { transform: translateY(-6px) rotate(var(--rot, 0deg)); }
     }
 
+    /* RGB Pastel Animated Logo (flows continuously + shifts dynamically on scroll) */
+    .hm-dynamic-logo {
+      background: linear-gradient(
+        90deg,
+        #FF85A1 0%,
+        #FFB085 16%,
+        #F6C85F 32%,
+        #6FD69D 48%,
+        #67C6F5 64%,
+        #9B8AFB 80%,
+        #F38ED8 92%,
+        #FF85A1 100%
+      );
+      background-size: 200% 100%;
+      background-position: 0% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: hmRgbPastelFlow 20s linear infinite;
+      transition: filter 0.16s linear, transform 0.25s ease;
+    }
+    @keyframes hmRgbPastelFlow {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Cascading Minimalist Double-Chevron Scroll Cue (cycles through website pastel palette) */
+    .chevron-wave-1 {
+      color: #8B7CF6;
+      animation:
+        chevronWave 1.8s ease-in-out infinite,
+        chevronPaletteCycle 14s ease-in-out infinite;
+    }
+    .chevron-wave-2 {
+      color: #F48C8C;
+      animation:
+        chevronWave 1.8s ease-in-out 0.28s infinite,
+        chevronPaletteCycle 14s ease-in-out -2.8s infinite;
+    }
+    @keyframes chevronWave {
+      0%, 100% { opacity: 0.28; transform: translateY(-2px); }
+      50% { opacity: 1; transform: translateY(4px); }
+    }
+    @keyframes chevronPaletteCycle {
+      0%, 100% { color: #8B7CF6; }
+      20%      { color: #F48C8C; }
+      40%      { color: #52B788; }
+      60%      { color: #60A5FA; }
+      80%      { color: #F6A65B; }
+    }
+
     .animate-bounce-soft {
       animation: bounceSoft 2.4s ease-in-out infinite;
     }
@@ -112,9 +163,36 @@
       -webkit-user-select: none;
     }
     .fan-card {
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease, border-color 0.35s ease;
       cursor: pointer;
       will-change: transform;
+    }
+    .fan-card img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fan-card[data-rel="center"]:hover {
+      transform: translateX(0%) translateY(-14px) rotate(0deg) scale(1.045);
+      box-shadow: 0 30px 60px -12px rgba(139, 124, 246, 0.34);
+      border-color: rgba(139, 124, 246, 0.35);
+    }
+    .fan-card[data-rel="center"]:hover img {
+      transform: scale(1.07);
+    }
+    .fan-card[data-rel="left"]:hover {
+      transform: translateX(-54%) translateY(6px) rotate(-6deg) scale(0.93);
+      opacity: 0.98;
+      box-shadow: 0 20px 42px -12px rgba(35, 27, 54, 0.22);
+      border-color: rgba(139, 124, 246, 0.25);
+    }
+    .fan-card[data-rel="right"]:hover {
+      transform: translateX(54%) translateY(6px) rotate(6deg) scale(0.93);
+      opacity: 0.98;
+      box-shadow: 0 20px 42px -12px rgba(35, 27, 54, 0.22);
+      border-color: rgba(139, 124, 246, 0.25);
+    }
+    .fan-card[data-rel="left"]:hover img,
+    .fan-card[data-rel="right"]:hover img {
+      transform: scale(1.05);
     }
     .fan-card[data-rel="left"] {
       transform: translateX(-44%) translateY(14px) rotate(-10deg) scale(0.86);
@@ -206,14 +284,14 @@
       }
     }
     .process-mobile-body {
-      max-height: 0;
+      height: 0;
       overflow: hidden;
       opacity: 0;
       margin-top: 0;
-      transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-top 0.3s ease;
+      transition: height 0.26s linear, opacity 0.22s ease, margin-top 0.26s linear;
     }
     .process-row.is-active .process-mobile-body {
-      max-height: 220px;
+      height: var(--proc-body-h, 76px);
       opacity: 1;
       margin-top: 0.75rem;
     }
