@@ -55,6 +55,13 @@
       animation: floatY 5.8s ease-in-out 1.2s infinite;
       will-change: transform;
     }
+    .twinkle-soft {
+      animation: twinkleSoft 4.2s ease-in-out infinite;
+    }
+    @keyframes twinkleSoft {
+      0%, 100% { opacity: 0.45; transform: scale(0.92) rotate(0deg); }
+      50% { opacity: 0.9; transform: scale(1.08) rotate(8deg); }
+    }
     @keyframes floatY {
       0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
       50% { transform: translateY(-6px) rotate(var(--rot, 0deg)); }
@@ -199,19 +206,18 @@
       }
     }
     .process-mobile-body {
-      display: grid;
-      grid-template-rows: 0fr;
+      max-height: 0;
+      overflow: hidden;
       opacity: 0;
-      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-top 0.32s ease;
+      margin-top: 0;
+      transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-top 0.3s ease;
     }
     .process-row.is-active .process-mobile-body {
-      grid-template-rows: 1fr;
+      max-height: 220px;
       opacity: 1;
       margin-top: 0.75rem;
     }
-    .process-mobile-body > div {
-      overflow: hidden;
-    }
+
     /* Services active highlight for mobile scroll & tap */
     .service-row.is-active {
       background: rgba(244, 239, 255, 0.75);

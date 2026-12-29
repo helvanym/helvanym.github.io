@@ -639,7 +639,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
       lightboxModal.addEventListener('click', (e) => {
-        if (e.target === lightboxModal) closeLightbox();
+        if (e.target !== lightboxImg && e.target !== lightboxCaption) closeLightbox();
       });
 
       // ================= IMPROVED HIGHLIGHTS FANNED 3D CAROUSEL =================
@@ -762,9 +762,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div data-zoom-src="${mainImg}" data-zoom-caption="${mainCap}" class="zoom-trigger col-span-7 sm:col-span-8 relative h-[196px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
                   <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover group-hover/img:scale-[1.03] transition-transform duration-500" />
-                  <span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
-                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                  </span>
+
                 </div>
               </div>
             `;
@@ -777,9 +775,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div data-zoom-src="${mainImg}" data-zoom-caption="${mainCap}" class="zoom-trigger col-span-7 relative h-[196px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
                   <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover group-hover/img:scale-[1.03] transition-transform duration-500" />
-                  <span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
-                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                  </span>
+
                 </div>
               </div>
             `;
@@ -788,9 +784,7 @@ document.addEventListener('DOMContentLoaded', () => {
             mediaGridHtml = `
               <div data-zoom-src="${mainImg}" data-zoom-caption="${mainCap}" class="zoom-trigger relative h-[200px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
                 <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover group-hover/img:scale-[1.03] transition-transform duration-500" />
-                <span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
-                  <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                </span>
+
               </div>
             `;
           }
@@ -914,8 +908,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const renderWorkMedia = (w, wIdx) => {
           if (w.embedType === 'drive') {
             return `
-              <div class="relative aspect-video bg-black overflow-hidden">
-                <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              <div class="bg-[#120D1D] py-4 px-3 flex items-center justify-center">
+                <div id="driveWrap-${wIdx}" class="relative w-full max-w-[330px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-lg group">
+                  ${w.img ? `
+                    <img src="${w.img}" alt="${w.title}" class="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/15 flex flex-col items-center justify-center gap-3 p-4">
+                      <button type="button" data-drive-play="${wIdx}" data-drive-src="${w.embedUrl}" class="drive-play-btn w-16 h-16 rounded-full bg-[var(--accent-primary)] hover:opacity-95 text-white shadow-2xl flex items-center justify-center active:scale-95 transition-all" aria-label="Play ${w.title}">
+                        <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                      </button>
+                      <span class="px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-semibold">Tap to Play Video</span>
+                    </div>
+                  ` : `
+                    <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <div class="absolute top-0 right-0 w-16 h-16 z-10 bg-transparent" aria-hidden="true"></div>
+                  `}
+                </div>
               </div>
             `;
           }
@@ -924,51 +931,55 @@ document.addEventListener('DOMContentLoaded', () => {
               <div id="ytWrap-${wIdx}" class="relative aspect-video bg-[#161024] overflow-hidden group">
                 <img src="${w.img}" alt="${w.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20 flex flex-col items-center justify-center p-4 text-center gap-3">
-                  <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="w-16 h-16 rounded-full bg-[#FF0000] hover:bg-[#DC2626] text-white shadow-2xl flex items-center justify-center active:scale-95 transition-all" aria-label="Watch on YouTube">
+                  <button type="button" data-yt-inline="${wIdx}" data-yt-src="${w.embedUrl}" class="yt-inline-btn w-16 h-16 rounded-full bg-[#FF0000] hover:bg-[#DC2626] text-white shadow-2xl flex items-center justify-center active:scale-95 transition-all" aria-label="Play ${w.title}">
                     <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
-                  </a>
+                  </button>
                   <div class="flex flex-wrap items-center justify-center gap-2">
-                    <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-md transition-all">
-                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                      <span>Watch on YouTube</span>
-                    </a>
-                    <button type="button" data-yt-inline="${wIdx}" data-yt-src="${w.embedUrl}" class="yt-inline-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs font-bold border border-white/20 transition-all">
+                    <button type="button" data-yt-inline="${wIdx}" data-yt-src="${w.embedUrl}" class="yt-inline-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-md transition-all">
                       <i data-lucide="monitor-play" class="w-3.5 h-3.5"></i>
-                      <span>Try Inline Player</span>
+                      <span>Play Video</span>
                     </button>
+                    <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs font-bold border border-white/20 transition-all">
+                      <span>Open on YouTube</span>
+                    </a>
                   </div>
                 </div>
               </div>
             `;
           }
           if (w.embedType === 'instagram') {
+            const isVerticalReel = /\/(reel|tv)\//i.test(w.embedUrl || '');
+            const igBoxClass = isVerticalReel
+              ? 'w-full max-w-[380px] h-[680px] sm:h-[740px]'
+              : 'w-full max-w-[420px] h-[600px] sm:h-[660px]';
             return `
-              <div class="relative h-[480px] sm:h-[520px] bg-white overflow-hidden">
-                <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+              <div class="bg-[#FAF8FF] py-3 px-2 sm:px-3 flex items-center justify-center overflow-hidden">
+                <div class="relative ${igBoxClass} rounded-2xl overflow-hidden bg-white shadow-xs">
+                  <iframe src="${w.embedUrl}" title="${w.title}" scrolling="no" class="w-full h-full border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+                </div>
               </div>
             `;
           }
           if (w.embedType === 'folder') {
             return `
-              <div class="relative h-[400px] sm:h-[440px] bg-white overflow-hidden">
+              <div class="relative h-[460px] sm:h-[520px] bg-white overflow-hidden">
                 <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0"></iframe>
               </div>
             `;
           }
           if (w.embedType === 'tiktok') {
             return `
-              <div class="relative h-[540px] sm:h-[580px] bg-[#120D1D] flex justify-center overflow-hidden">
-                <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="encrypted-media;" allowfullscreen></iframe>
+              <div class="bg-[#120D1D] py-4 px-3 flex items-center justify-center overflow-hidden">
+                <div class="relative w-full max-w-[340px] h-[640px] sm:h-[700px] rounded-2xl overflow-hidden bg-[#120D1D]">
+                  <iframe src="${w.embedUrl}" title="${w.title}" scrolling="no" class="w-full h-full border-0" allow="encrypted-media; fullscreen" allowfullscreen></iframe>
+                </div>
               </div>
             `;
           }
           if (w.img) {
             return `
-              <div data-modal-zoom="${w.img}" data-modal-cap="${w.title} — ${w.desc}" class="modal-zoom-img relative h-72 sm:h-80 bg-[#F6F3FC] p-4 flex items-center justify-center overflow-hidden cursor-zoom-in group">
-                <img src="${w.img}" alt="${w.title}" class="max-w-full max-h-full object-contain rounded-xl group-hover:scale-[1.03] transition-transform duration-500 shadow-sm" />
-                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#1D162E]/75 text-white flex items-center justify-center shadow-md">
-                  <i data-lucide="zoom-in" class="w-4 h-4"></i>
-                </span>
+              <div data-modal-zoom="${w.img}" data-modal-cap="${w.title} — ${w.desc}" class="modal-zoom-img relative bg-[#F6F3FC] p-3 sm:p-4 flex items-center justify-center overflow-hidden cursor-zoom-in group">
+                <img src="${w.img}" alt="${w.title}" class="w-full h-auto max-h-[520px] object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500 shadow-sm" />
               </div>
             `;
           }
@@ -985,7 +996,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
               <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shrink-0 transition-all">
                 <span>${w.ctaLabel || 'Open'}</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                
               </a>
             </div>
           `;
@@ -1014,7 +1025,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${p.externalUrl ? `
                   <a href="${p.externalUrl}" target="_blank" rel="noopener noreferrer" class="self-start inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#1D162E] hover:opacity-90 text-white text-xs font-bold shadow-sm shrink-0 transition-all">
                     <span>Visit Profile</span>
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    
                   </a>
                 ` : ''}
               </div>
@@ -1062,11 +1073,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <h3 class="font-display font-bold text-base sm:text-lg text-[var(--ink-main)] mt-1.5 leading-snug">${w.title}</h3>
                       </div>
-                      ${w.videoUrl ? `
-                        <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${w.title}" class="w-9 h-9 rounded-full bg-white border border-purple-200 hover:bg-[var(--accent-primary)] hover:text-white text-[var(--accent-primary)] flex items-center justify-center shrink-0 transition-all shadow-xs">
-                          <i data-lucide="external-link" class="w-4 h-4"></i>
-                        </a>
-                      ` : ''}
+
                     </div>
 
                     <!-- Per-Work Media / Visual -->
@@ -1078,7 +1085,7 @@ document.addEventListener('DOMContentLoaded', () => {
                       ${w.img && w.videoUrl && !w.embedType ? `
                         <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shrink-0 transition-all">
                           <span>${w.ctaLabel || 'Open Link'}</span>
-                          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                          
                         </a>
                       ` : ''}
                     </div>
@@ -1103,6 +1110,20 @@ document.addEventListener('DOMContentLoaded', () => {
         // Bind Lightbox Zoom on Gallery Images
         projectDetailBody.querySelectorAll('.modal-zoom-img').forEach(el => {
           el.addEventListener('click', () => openLightbox(el.getAttribute('data-modal-zoom'), el.getAttribute('data-modal-cap')));
+        });
+
+        // Bind Click-to-Play Google Drive Inline Video (avoids multi-iframe race & blocks Drive pop-out redirect)
+        projectDetailBody.querySelectorAll('.drive-play-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const wIdx = btn.getAttribute('data-drive-play');
+            const driveSrc = btn.getAttribute('data-drive-src');
+            const wrap = document.getElementById(`driveWrap-${wIdx}`);
+            if (!wrap || !driveSrc) return;
+            wrap.innerHTML = `
+              <iframe src="${driveSrc}" title="Video Player" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="absolute top-0 right-0 w-16 h-16 z-10 bg-transparent" aria-hidden="true"></div>
+            `;
+          });
         });
 
         // Bind Inline YouTube Switcher (avoids Error 153 by default while allowing 1-click inline playback)
@@ -1207,20 +1228,21 @@ document.addEventListener('DOMContentLoaded', () => {
       let processTapLockedUntil = 0;
 
       processListEl.innerHTML = processSteps.map((step, idx) => `
-        <button type="button" data-proc-idx="${idx}" class="process-row w-full text-left px-4 sm:px-7 py-4 sm:py-5 rounded-[1.75rem] bg-white border border-purple-200/70 active:scale-[0.99] transition-all duration-300">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">
-            <div class="flex items-center gap-3.5 sm:gap-5">
+        <div role="button" tabindex="0" data-proc-idx="${idx}" class="process-row w-full text-left px-4 sm:px-6 py-4 sm:py-5 rounded-[1.5rem] sm:rounded-[1.75rem] bg-white border border-purple-200/70 cursor-pointer select-none active:scale-[0.99] transition-all duration-300">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
               <span class="process-num w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-purple-200 flex items-center justify-center font-display font-bold text-xs shrink-0 transition-colors duration-300">${step.num}</span>
-              <span class="font-display font-extrabold text-base sm:text-xl">${step.title}</span>
+              <div class="min-w-0">
+                <p class="font-display font-extrabold text-base sm:text-xl leading-tight">${step.title}</p>
+                <p class="process-sub text-[11px] sm:text-xs font-medium text-[var(--ink-muted)] mt-0.5 leading-snug">${step.sub}</p>
+              </div>
             </div>
-            <span class="process-sub text-[11px] sm:text-xs font-medium text-[var(--ink-muted)] pl-12 sm:pl-0 sm:text-right">${step.sub}</span>
+
           </div>
           <div class="process-mobile-body">
-            <div>
-              <p class="text-xs sm:text-sm leading-relaxed text-white/95 border-t border-white/20 pt-2.5 sm:pt-3 pl-12 sm:pl-[3.75rem] pr-1">${step.desc}</p>
-            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-white/95 border-t border-white/20 pt-2.5 sm:pt-3 sm:pl-[3.5rem] pr-1">${step.desc}</p>
           </div>
-        </button>
+        </div>
       `).join('');
 
       const processRowEls = Array.from(processListEl.querySelectorAll('.process-row'));
@@ -1422,4 +1444,97 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('contactForm').reset();
         showToast('Opening Gmail compose with your message...');
       });
+
+      // ================= FULL-PAGE RANDOM MINI DECORATIVE ACCENTS (STARS, HEARTS, SPARKLES — PC & MOBILE) =================
+      (function initPageConstellation() {
+        const lightPalette = ['#8B7CF6', '#F48C8C', '#52B788', '#60A5FA', '#F59E0B'];
+        const darkPalette  = ['#C4B5FD', '#F9A8D4', '#6EE7B7', '#93C5FD', '#FDE68A'];
+
+        const shapes = [
+          // 4-point sparkle star
+          (color, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>`,
+          // cute mini heart (filled)
+          (color, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}"><path d="M12 20.5s-7-4.5-9.2-8.4C1.2 9.2 2.7 5.5 6.2 5c2.1-.3 4 .8 5.8 2.8C13.8 5.8 15.7 4.7 17.8 5c3.5.5 5 4.2 3.4 7.1C19 16 12 20.5 12 20.5z"/></svg>`,
+          // 5-point mini star
+          (color, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}"><path d="M12 2.5l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 16.8l-5.6 2.9 1.1-6.2L3 9.1l6.2-.9L12 2.5z"/></svg>`,
+          // cute mini heart (outline)
+          (color, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-6.8-4.4-9-8.1C1.5 9.3 3 5.8 6.3 5.3c2-.3 3.9.8 5.7 2.7 1.8-1.9 3.7-3 5.7-2.7 3.3.5 4.8 4 3.3 6.8-2.2 3.7-9 8.1-9 8.1z"/></svg>`,
+          // tiny plus sparkle
+          (color, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round"><path d="M12 4V20M4 12H20"/></svg>`,
+          // hollow diamond
+          (color, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2"><rect x="6" y="6" width="12" height="12" rx="2" transform="rotate(45 12 12)"/></svg>`,
+          // hollow pastel ring
+          (color, size) => `<span style="display:block;width:${Math.max(8, size - 4)}px;height:${Math.max(8, size - 4)}px;border-radius:9999px;border:2px solid ${color};"></span>`,
+          // soft pastel dot
+          (color, size) => `<span style="display:block;width:${Math.max(6, size - 7)}px;height:${Math.max(6, size - 7)}px;border-radius:9999px;background:${color};"></span>`
+        ];
+
+        let seed = 7319;
+        const rand = () => {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        };
+
+        const sectionConfigs = [
+          { id: 'hero', count: 18, dark: false },
+          { id: 'intro', count: 14, dark: false },
+          { id: 'about', count: 14, dark: false },
+          { id: 'services', count: 14, dark: false },
+          { id: 'projects', count: 22, dark: true },
+          { id: 'experience', count: 12, dark: false },
+          { id: 'contact', count: 10, dark: false },
+          { id: 'projectDetailView', count: 16, dark: false }
+        ];
+
+        sectionConfigs.forEach(cfg => {
+          const sec = document.getElementById(cfg.id);
+          if (!sec) return;
+          if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+
+          Array.from(sec.children).forEach(child => {
+            if (!child.classList.contains('pastel-orb') && !child.classList.contains('pc-deco-layer')) {
+              if (!child.classList.contains('relative') && !child.classList.contains('absolute') && !child.classList.contains('fixed')) {
+                child.classList.add('relative');
+              }
+              if (!child.style.zIndex) child.style.zIndex = '10';
+            }
+          });
+
+          const layer = document.createElement('div');
+          layer.className = 'pc-deco-layer absolute inset-0 pointer-events-none select-none overflow-hidden';
+          layer.style.zIndex = '1';
+          layer.setAttribute('aria-hidden', 'true');
+
+          const palette = cfg.dark ? darkPalette : lightPalette;
+          const items = [];
+          for (let i = 0; i < cfg.count; i++) {
+            const topPct = Math.round(((i + 0.25 + rand() * 0.55) / cfg.count) * 88 + 5);
+            const zoneRoll = rand();
+            let leftPct;
+            if (zoneRoll < 0.34) {
+              leftPct = Math.round(3 + rand() * 14);
+            } else if (zoneRoll < 0.68) {
+              leftPct = Math.round(83 + rand() * 14);
+            } else {
+              leftPct = Math.round(20 + rand() * 60);
+            }
+            const shapeFn = shapes[Math.floor(rand() * shapes.length)];
+            const color = palette[Math.floor(rand() * palette.length)];
+            const size = Math.round(11 + rand() * 7);
+            const delay = (rand() * 3.5).toFixed(2);
+            const dur = (3.8 + rand() * 2.8).toFixed(2);
+            const opacity = cfg.dark ? (0.28 + rand() * 0.26).toFixed(2) : (0.38 + rand() * 0.30).toFixed(2);
+            const animClass = rand() > 0.4 ? 'twinkle-soft' : 'float-slow';
+            const rot = Math.round(-18 + rand() * 36);
+            // Keep mobile uncluttered by showing half of the items on small screens and all on desktop
+            const mobileVisClass = i % 2 === 1 ? 'hidden md:inline-block' : 'inline-block';
+
+            items.push(
+              `<span class="${animClass} ${mobileVisClass}" style="position:absolute;top:${topPct}%;left:${leftPct}%;opacity:${opacity};animation-delay:${delay}s;animation-duration:${dur}s;--rot:${rot}deg;">${shapeFn(color, size)}</span>`
+            );
+          }
+          layer.innerHTML = items.join('');
+          sec.insertBefore(layer, sec.firstChild);
+        });
+      })();
     });

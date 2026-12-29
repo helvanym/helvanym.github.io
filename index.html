@@ -60,6 +60,7 @@
       <div class="pastel-orb w-72 h-72 sm:w-96 sm:h-96 top-20 -right-24" style="background: var(--accent-secondary-soft); animation-delay: 2s;"></div>
       <div class="pastel-orb w-56 h-56 sm:w-72 sm:h-72 bottom-0 left-1/3" style="background: var(--accent-mint-soft); animation-delay: 4s;"></div>
 
+
       <div class="max-w-6xl mx-auto relative z-10">
         <!-- Oversized Editorial Display Headline -->
         <div class="text-center max-w-6xl mx-auto reveal-up">
@@ -123,30 +124,14 @@
         </div>
 
         <!-- Hero Bottom Bar -->
-        <div class="mt-9 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 items-center gap-5 pt-6 border-t border-purple-200/60 reveal-up">
-          <p class="text-xs sm:text-sm font-semibold uppercase tracking-wide text-[var(--ink-muted)] text-center sm:text-left leading-relaxed">
-            Communication Science Graduate · Customer Service Expert · Digital Content &amp; Broadcasting
+        <div class="mt-6 sm:mt-8 flex flex-col items-center justify-center gap-3.5 pt-5 border-t border-purple-200/60 reveal-up">
+          <p class="w-full max-w-2xl text-sm sm:text-base font-medium text-[var(--ink-muted)] text-center leading-relaxed">
+            Scroll down to explore my work — <span class="font-bold text-[var(--ink-main)]">and let&rsquo;s collaborate to bring your next project to life.</span>
           </p>
 
-          <div class="flex justify-center">
-            <a href="#intro" aria-label="Scroll down" class="w-11 h-11 rounded-full bg-white border border-purple-200 shadow-sm flex items-center justify-center animate-bounce-soft">
-              <i data-lucide="arrow-down" class="w-4 h-4 text-[var(--accent-primary)]"></i>
-            </a>
-          </div>
-
-          <div class="flex flex-col items-center sm:items-end justify-center gap-1.5 text-center sm:text-right">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8F8F0] border border-[#52B788]/25 text-[#166534] text-xs font-bold shadow-xs">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#52B788] opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#22C55E]"></span>
-              </span>
-              <span>Available for Opportunities</span>
-            </div>
-            <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)] inline-flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0"></i>
-              <span>Yogyakarta, ID · Remote &amp; On-Site</span>
-            </p>
-          </div>
+          <a href="#intro" aria-label="Scroll down" class="w-11 h-11 rounded-full bg-white border border-purple-200 shadow-sm flex items-center justify-center animate-bounce-soft">
+            <i data-lucide="arrow-down" class="w-4 h-4 text-[var(--accent-primary)]"></i>
+          </a>
         </div>
       </div>
     </section>
@@ -303,7 +288,7 @@
     </section>
 
     <!-- ================= SERVICES SECTION ================= -->
-    <section id="services" class="rounded-t-[2.5rem] sm:rounded-t-[4rem] bg-white pt-14 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 shadow-[0_-12px_40px_rgba(35,27,54,0.04)] border-t border-purple-100">
+    <section id="services" class="relative overflow-hidden rounded-t-[2.5rem] sm:rounded-t-[4rem] bg-white pt-14 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 shadow-[0_-12px_40px_rgba(35,27,54,0.04)] border-t border-purple-100">
       <div class="max-w-5xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12 reveal-up">
           <div>
@@ -372,7 +357,7 @@
     </section>
 
     <!-- ================= MY PROCESS (Starts at Step 01) ================= -->
-    <section id="experience" class="-mt-10 rounded-t-[2.5rem] sm:rounded-t-[4rem] pt-14 sm:pt-24 pb-16 sm:pb-20 px-4 sm:px-6 relative" style="background: var(--bg-base);">
+    <section id="experience" class="-mt-10 rounded-t-[2.5rem] sm:rounded-t-[4rem] pt-14 sm:pt-24 pb-16 sm:pb-20 px-4 sm:px-6 relative overflow-hidden" style="background: var(--bg-base);">
       <div class="max-w-6xl mx-auto">
         <!-- MY PROCESS -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -385,14 +370,14 @@
 
           </div>
 
-          <div id="processList" class="lg:col-span-8 space-y-3 reveal-up"></div>
+          <div id="processList" class="lg:col-span-8 flex flex-col gap-3 reveal-up"></div>
         </div>
 
       </div>
     </section>
 
     <!-- ================= CONVERSION FOOTER (Clean Email & Number Only + Official TikTok SVG) ================= -->
-    <footer id="contact" class="px-4 sm:px-6 pb-12 pt-6">
+    <footer id="contact" class="relative overflow-hidden px-4 sm:px-6 pb-12 pt-6">
       <div class="max-w-6xl mx-auto rounded-[2.5rem] sm:rounded-[3.5rem] p-7 sm:p-14 text-center relative overflow-hidden border border-purple-200/70 shadow-lg reveal-up" style="background: linear-gradient(145deg, var(--accent-primary-soft) 0%, #FFFFFF 52%, var(--accent-secondary-soft) 100%);">
         <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent-primary)]">Open for Opportunities &amp; Collaboration</p>
         <h2 class="font-display font-extrabold text-3xl sm:text-6xl tracking-tight mt-2 text-[var(--ink-main)]">
@@ -486,12 +471,12 @@
   </div>
 
   <!-- ================= IMAGE ZOOM LIGHTBOX MODAL ================= -->
-  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-[#140E24]/90 backdrop-blur-md">
+  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-[#140E24]/90 backdrop-blur-md cursor-pointer">
     <button type="button" id="closeLightboxBtn" aria-label="Close Image Zoom" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all">
       <i data-lucide="x" class="w-5 h-5"></i>
     </button>
     <div class="modal-panel max-w-4xl w-full flex flex-col items-center">
-      <img id="lightboxImg" src="" alt="Zoomed project visual" class="max-h-[80vh] max-w-full rounded-2xl shadow-2xl object-contain border border-white/15 bg-black/20" />
+      <img id="lightboxImg" src="" alt="Zoomed project visual" class="max-h-[82vh] max-w-full rounded-2xl shadow-2xl object-contain border border-white/15 bg-black/20 cursor-default" />
       <p id="lightboxCaption" class="mt-3 text-xs sm:text-sm font-semibold text-purple-100 text-center"></p>
     </div>
   </div>
