@@ -1,517 +1,679 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pradipta & Mutia Wedding</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
-        rel="stylesheet" 
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
-         crossorigin="anonymous">
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helvany Mutia — Creative Communication &amp; Media Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-purple-200 selection:text-slate-900">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <!-- Top Scroll Progress -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-transparent pointer-events-none">
+    <div id="scrollProgress" class="h-full w-0 transition-[width] duration-75"></div>
+  </div>
 
-    <!-- simply Countdown -->
-    <link rel="stylesheet" href="countdown\default.css" />
-    <script src="countdown\simplyCountdown.umd.js"></script>  
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#hero" class="font-display font-extrabold tracking-tight text-sm sm:text-base flex items-center gap-2 shrink-0">
+        <span class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-sm" style="background: var(--accent-primary);">HM</span>
+        <span>HELVANY MUTIA</span>
+      </a>
 
-    <!-- Bootstrap Icon -->
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]" aria-label="Main Navigation">
+        <a href="#about" class="nav-link hover:text-[var(--ink-main)] transition-colors">About</a>
+        <a href="#services" class="nav-link hover:text-[var(--ink-main)] transition-colors">Services</a>
+        <a href="#projects" class="nav-link hover:text-[var(--ink-main)] transition-colors">Projects</a>
+        <a href="#experience" class="nav-link hover:text-[var(--ink-main)] transition-colors">Experience</a>
+        <a href="#contact" class="nav-link hover:text-[var(--ink-main)] transition-colors">Contact</a>
+      </nav>
 
-    <link rel="stylesheet" href="style.css">
-  </head>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Pastel Mood Switcher -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/80 border border-black/5 shadow-sm" title="Pilih Nuansa Pastel">
+          <button type="button" data-theme-btn="lavender" aria-label="Tema Pastel Lavender" class="theme-dot w-4 h-4 rounded-full bg-[#C4B5FD] ring-2 ring-offset-1 ring-[#8B7CF6] transition-transform hover:scale-110"></button>
+          <button type="button" data-theme-btn="peach" aria-label="Tema Pastel Peach" class="theme-dot w-4 h-4 rounded-full bg-[#FBB6B6] ring-offset-1 ring-[#F28482] transition-transform hover:scale-110"></button>
+          <button type="button" data-theme-btn="mint" aria-label="Tema Pastel Mint" class="theme-dot w-4 h-4 rounded-full bg-[#86EFAC] ring-offset-1 ring-[#43AA8B] transition-transform hover:scale-110"></button>
+        </div>
 
-  <body>
-    <section id="hero" 
-        class="hero w-100 h-100 p-3 mx-auto text-center d-flex justify-content-center 
-        align-items-center text-white">
-        <main>
-            <h4>Kepada <span> Bapak/Ibu/Saudara/i,  </span></h4>
-            <h1>Pradipta & Mutia</h1>
-            <p>Akan melangsungkan resepsi pernikahan dalam:</p>
-            <div class="simply-countdown simplyCountdown"></div>
-            <p></p>
-            <a href="#home" class="btn btn-lg mt04" onclick="enableScroll()">Lihat Undangan</a>
-        </main>
+        <button type="button" id="navContactBtn" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white shadow-sm hover:opacity-90 transition-all" style="background: var(--accent-primary);">
+          <span>Contact Me</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button type="button" id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl bg-white/80 border border-black/5">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-black/5 bg-[var(--bg-base)]">
+      <div class="flex flex-col gap-2 text-sm font-semibold">
+        <a href="#about" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-black/5">About</a>
+        <a href="#services" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-black/5">Services</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-black/5">Projects</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-black/5">Experience &amp; Process</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-black/5">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION (Video 1 Giant Name + Video 2 Floating Badges + Interactive Photo Slot) ================= -->
+    <section id="hero" class="relative pt-24 pb-16 sm:pt-28 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+      <div class="pastel-orb w-72 h-72 -top-10 -left-16" style="background: var(--accent-primary-soft);"></div>
+      <div class="pastel-orb w-80 h-80 top-24 -right-20" style="background: var(--accent-secondary-soft); animation-delay: 2s;"></div>
+      <div class="pastel-orb w-64 h-64 bottom-0 left-1/3" style="background: var(--accent-mint-soft); animation-delay: 4s;"></div>
+
+      <div class="max-w-6xl mx-auto relative z-10">
+        <!-- Greeting Eyebrow (Video 2) -->
+        <div class="flex justify-center mb-5">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-black/5 shadow-sm text-xs sm:text-sm font-medium text-[var(--ink-muted)]">
+            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-mint);"></span>
+            <span>Halo, saya <strong class="text-[var(--ink-main)]">Helvany Mutia</strong> — Yogyakarta, ID</span>
+          </div>
+        </div>
+
+        <!-- Giant Display Headline + Floating Pastel Badges -->
+        <div class="relative text-center max-w-5xl mx-auto">
+          <h1 class="font-display font-extrabold tracking-tight leading-[0.94] text-[clamp(2.75rem,10vw,7.25rem)] text-[var(--ink-main)] select-none">
+            HI, I'M <span class="block sm:inline" style="color: var(--accent-primary);">HELVANY</span>
+          </h1>
+
+          <!-- Floating Pill Badges (Video 2 inspired) -->
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm float-slow absolute -top-3 left-6 lg:left-14 border border-white/80" style="--rot:-5deg; background: var(--accent-secondary-soft); color: #9D174D;">
+            <i data-lucide="radio" class="w-3.5 h-3.5"></i> Broadcasting
+          </span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm float-delayed absolute top-6 right-4 lg:right-12 border border-white/80" style="--rot:6deg; background: var(--accent-mint-soft); color: #166534;">
+            <i data-lucide="video" class="w-3.5 h-3.5"></i> Content Creator
+          </span>
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm float-slow absolute -bottom-2 left-10 lg:left-24 border border-white/80" style="--rot:4deg; background: var(--accent-sky-soft); color: #1E40AF;">
+            <i data-lucide="headphones" class="w-3.5 h-3.5"></i> Customer Support
+          </span>
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm float-delayed absolute -bottom-4 right-10 lg:right-24 border border-white/80" style="--rot:-4deg; background: var(--accent-butter); color: #92400E;">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Media &amp; Scriptwriting
+          </span>
+        </div>
+
+        <!-- Centerpiece Interactive Hero Portrait Slot (Ready for Own Photo) -->
+        <div class="mt-6 sm:-mt-6 flex flex-col items-center relative z-20">
+          <div id="heroPhotoDropzone" class="group relative w-60 h-72 sm:w-72 sm:h-80 rounded-[2.25rem] p-2 bg-white/90 shadow-xl border border-white transition-all hover:shadow-2xl">
+            <div class="w-full h-full rounded-[1.85rem] overflow-hidden relative flex flex-col items-center justify-center text-center p-5" style="background: linear-gradient(155deg, var(--accent-primary-soft) 0%, var(--accent-secondary-soft) 55%, var(--accent-butter) 100%);">
+              <!-- Uploaded Image Preview -->
+              <img id="heroPhotoPreview" src="" alt="Foto Profil Helvany Mutia" class="hidden w-full h-full object-cover absolute inset-0" />
+
+              <!-- Clean Neutral Pastel Placeholder (before user uploads own photo) -->
+              <div id="heroPhotoPlaceholder" class="flex flex-col items-center justify-center gap-3 z-10">
+                <div class="w-20 h-20 rounded-full bg-white/80 flex items-center justify-center shadow-sm border border-white">
+                  <i data-lucide="user-round" class="w-10 h-10 text-[var(--accent-primary)]"></i>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-sm text-[var(--ink-main)]">Slot Foto Helvany</p>
+                  <p class="text-xs text-[var(--ink-muted)] mt-0.5 leading-snug">Klik tombol di bawah atau seret foto profilmu ke sini</p>
+                </div>
+              </div>
+
+              <!-- Overlay Controls -->
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-center gap-2 z-20">
+                <label for="heroPhotoInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 hover:bg-white text-[var(--ink-main)] text-xs font-bold shadow-md transition-transform active:scale-95">
+                  <i data-lucide="camera" class="w-3.5 h-3.5 text-[var(--accent-primary)]"></i>
+                  <span id="uploadPhotoLabel">Upload Foto</span>
+                </label>
+                <button type="button" id="resetPhotoBtn" class="hidden p-2 rounded-full bg-white/90 hover:bg-white text-rose-500 shadow-md transition-transform active:scale-95" title="Hapus Foto">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <input id="heroPhotoInput" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+
+          <!-- Mobile Badges Row -->
+          <div class="flex sm:hidden flex-wrap justify-center gap-2 mt-5">
+            <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-secondary-soft); color: #9D174D;">Broadcasting</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-mint-soft); color: #166534;">Content Creator</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-sky-soft); color: #1E40AF;">Customer Support</span>
+          </div>
+        </div>
+
+        <!-- Hero Bottom Bar (Video 1 Left Microcopy + Right CTA) -->
+        <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 items-center gap-6 pt-6 border-t border-black/5">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-wide text-[var(--ink-muted)] text-center sm:text-left leading-relaxed">
+            Communication Science Graduate · Crafting Engaging Media, Content &amp; Global Customer Experiences
+          </p>
+
+          <div class="flex justify-center">
+            <a href="#intro" aria-label="Scroll ke bawah" class="w-11 h-11 rounded-full bg-white border border-black/10 shadow-sm flex items-center justify-center hover:translate-y-1 transition-transform">
+              <i data-lucide="arrow-down" class="w-4 h-4 text-[var(--ink-main)]"></i>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-center sm:justify-end gap-3">
+            <button type="button" id="heroCvBtn" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white border border-black/10 hover:border-black/25 shadow-sm transition-all inline-flex items-center gap-1.5">
+              <span>Preview CV</span>
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="heroContactBtn" class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all" style="background: var(--accent-primary);">
+              Contact Me
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
-   
-  <nav class="navbar navbar-expand-md bg-transparent sticky-top mynavbar">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">P&M</a>
-    <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
-      <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">P&M</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-      </div>
-      <div class="offcanvas-body">
-        <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="#home">Home</a>
-        <a class="nav-link" href="#info">Info</a>
-        <a class="nav-link" href="#story">Story</a>
-        <a class="nav-link" href="#gallery">Gallery</a>
-        <a class="nav-link" href="#rsvp">RSVP</a>
-        <a class="nav-link" href="#gifts">Gifts</a>
-      </div>
-      </div>
-    </div>
-  </div>
-</nav>  
-    </div>
-  </div>
-</nav>
 
-<section id="home" class="home">
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-md-8 text-center">
-    <h2>Acara Pernikahan</h2>
-    <h3>Diselenggarakan pada 21 September 2028 di Indonesia</h3>
-    <p>Oleh karena itu, dengan segala hormat, kakmi bermaksud untuk mengundang Bapak/Ibu,
-       Saudara/i, untuk hadir pada acara pernikahan kami.
-    </p>
-    </div>
+    <!-- ================= INTRO & INTERACTIVE FANNED 3D CARDS (Video 2 Concept) ================= -->
+    <section id="intro" class="py-16 sm:py-24 px-4 sm:px-6 relative">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full" style="background: var(--accent-primary-soft); color: var(--accent-primary);">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> What I Bring
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+            I craft <span style="color: var(--accent-secondary);">meaningful</span>, clear, and audience-focused stories across media &amp; digital.
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed">
+            Berbekal latar belakang <strong>Ilmu Komunikasi (Broadcasting)</strong> dan pengalaman 2 tahun di layanan pelanggan pasar internasional, saya memadukan empati komunikasi, produksi konten cepat, dan ketelitian standar SOP.
+          </p>
 
-    <div class="row couple">
-      <div class="col-lg-6">
-        <div class="row">
-          <div class="col-8 text-end">
-            <h3>Ryan Pradipta</h3>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Veritatis cum vitae, amet eaque commodi alias!</p>
-            <p>Putra dari Bpk. Lorem <br> dan <br> Ibu Ipsum</p>
-          </div>
-          <div class="col-4">
-            <img src="img/groom.png" alt="Ryan Pradipta" class="img-responsive rounded-circle">
-          </div>
-
-        </div>
-      </div>
-
-      <span class="heart">
-        <i class="bi bi-heart-fill"></i>
-      </span>
-
-      <div class="col-lg-6">
-        <div class="row">
-          <div class="col-4">
-            <img src="img/bride.png" alt="Helvany Mutia" class="img-responsive rounded-circle">
-          </div>
-          <div class="col-8">
-            <h3>Helvani Mutia</h3>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Veritatis cum vitae, amet eaque commodi alias!</p>
-            <p>Putra dari Bpk. Ipsum <br> dan <br> Ibu Lorem </p>
+          <div class="pt-3 border-t border-black/10 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">Things I can help you with:</p>
+            <div class="flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wide">
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-black/5 shadow-sm">Broadcasting &amp; Editorial</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-black/5 shadow-sm">Content Creation</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-black/5 shadow-sm">Social Media Analytics</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-black/5 shadow-sm">Global Customer Support</span>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
 
-<section id="info" class="info">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-md-8 col-10 text-center">
-          <h2>Informasi Acara</h2>
-          <p class="alamat">Alamat : Pendhopo Ayem Tentrem. <br> Tamanmartani, Kalasan, Sleman, Daerah Istimewa Yogyakarta</p>
-          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15814.00314614743!2d110.475697!3d-7.7365837!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a5bf04750addb%3A0x10f25a7a5bbc360d!2sPendhopo%20Ayem%20Tentrem%20-%20Venue%20Outdoor%20%26%20Wedding%20Jogja!5e0!3m2!1sid!2sid!4v1780065258822!5m2!1sid!2sid" 
-          width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <a href="https://maps.app.goo.gl/yt59zaRpUy9BYCpo8" target="_blank" class="btn btn-light btn-sm my-3">Klik untuk membuka peta</a>
-          <p></p>
-          <p class="description">Diharapkan untuk tidak salah alamat dan tanggal. Manakala tiba di tujuan namun tidak ada tanda-tanda sedang melangsungkan pernikahan, boleh jadi anda salah jadwal, atau salah tempat. </p>
-        </div>
-      </div>
-    </div>  
-    <div class="row justify-content-center mt-4">
-      <div class="col-md-5 col-10">
-        <div class="card text-center text-bg-light mb-5">
-          <div class="card-header">Akad Nikah</div>
-          <div class="card-body">
-            <div class="row justify-content-center">
-              <div class="col-md-6">
-                <i class="bi bi-clock d-block"></i>
-                <span>08.00 - 10.00</span>
+        <!-- Interactive Fanned 3D Cards -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div class="fan-stage relative w-full max-w-md h-80 sm:h-96 flex items-center justify-center">
+            <div class="fan-card absolute w-56 sm:w-64 rounded-3xl bg-white p-2.5 shadow-xl border border-black/5" data-pos="0" data-fan-idx="0">
+              <img src="assets/broadcasting.jpg" alt="Ilustrasi Broadcasting Studio" class="w-full h-44 sm:h-48 object-cover rounded-2xl" />
+              <div class="p-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-primary-soft); color: var(--accent-primary);">Broadcasting</span>
+                <p class="font-display font-bold text-sm mt-1.5">Floor Director &amp; Voice Over</p>
+                <p class="text-xs text-[var(--ink-muted)] mt-0.5">TVRI Yogyakarta · Live News</p>
               </div>
-              <div class="col-md-6 d-block">
-                <i class="bi bi-calendar3 d-block"></i>
-                <span>Kamis, 21 September 2028</span>
+            </div>
+
+            <div class="fan-card absolute w-56 sm:w-64 rounded-3xl bg-white p-2.5 shadow-xl border border-black/5 is-active" data-pos="1" data-fan-idx="1">
+              <img src="assets/content-creator.jpg" alt="Ilustrasi Content Creator Desk" class="w-full h-44 sm:h-48 object-cover rounded-2xl" />
+              <div class="p-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-secondary-soft); color: #9D174D;">Content Creation</span>
+                <p class="font-display font-bold text-sm mt-1.5">4 Videos / Day Production</p>
+                <p class="text-xs text-[var(--ink-muted)] mt-0.5">Everest Project · CapCut &amp; Canva</p>
+              </div>
+            </div>
+
+            <div class="fan-card absolute w-56 sm:w-64 rounded-3xl bg-white p-2.5 shadow-xl border border-black/5" data-pos="2" data-fan-idx="2">
+              <img src="assets/customer-support.jpg" alt="Ilustrasi Customer Support Workspace" class="w-full h-44 sm:h-48 object-cover rounded-2xl" />
+              <div class="p-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-sky-soft); color: #1E40AF;">Customer Support</span>
+                <p class="font-display font-bold text-sm mt-1.5">100–200 Global Cases / Day</p>
+                <p class="text-xs text-[var(--ink-muted)] mt-0.5">PT Teleperformance Indonesia</p>
               </div>
             </div>
           </div>
-          <div class="card-footer">
-            Saat acara akad diharapkan untuk kondusif menjaga kekhidmatan dan kekhusyukan seluruh prosesi.
+          <p class="text-xs text-[var(--ink-muted)] mt-2 flex items-center gap-1.5">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i>
+            <span>Klik kartu di atas untuk melihat sorotan bidang keahlian</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ME & KINETIC SCROLL-REVEAL BIO (Video 1 + Video 2) ================= -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto text-center relative">
+        <!-- Playful Decorative Floating Icons (Video 1) -->
+        <div class="hidden sm:flex w-12 h-12 rounded-2xl items-center justify-center shadow-md float-slow absolute -top-2 left-4 rotate-[-12deg]" style="background: var(--accent-butter);">
+          <i data-lucide="smile" class="w-6 h-6 text-amber-600"></i>
+        </div>
+        <div class="hidden sm:flex w-12 h-12 rounded-2xl items-center justify-center shadow-md float-delayed absolute top-6 right-4 rotate-[14deg]" style="background: var(--accent-primary-soft);">
+          <i data-lucide="mic" class="w-6 h-6 text-[var(--accent-primary)]"></i>
+        </div>
+
+        <h2 class="font-display font-extrabold tracking-tight text-4xl sm:text-6xl uppercase mb-8">About Me</h2>
+
+        <!-- Kinetic Scroll-Reveal Paragraph -->
+        <p id="kineticBio" class="font-display text-xl sm:text-3xl font-semibold leading-snug sm:leading-snug tracking-tight text-left sm:text-center">
+          <!-- Populated dynamically into span.kinetic-word by JS -->
+        </p>
+
+        <!-- Key Quick Stats from CV -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-10">
+          <div class="rounded-2xl p-4 bg-white border border-black/5 shadow-sm">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-primary);">3.68</p>
+            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium">GPA / 4.00 · Broadcasting</p>
+          </div>
+          <div class="rounded-2xl p-4 bg-white border border-black/5 shadow-sm">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-secondary);">2+ Yrs</p>
+            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium">Global Customer Support</p>
+          </div>
+          <div class="rounded-2xl p-4 bg-white border border-black/5 shadow-sm">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-mint);">100–200</p>
+            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium">Daily Cases Resolved</p>
+          </div>
+          <div class="rounded-2xl p-4 bg-white border border-black/5 shadow-sm">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-sky);">4/Day</p>
+            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium">Video Content Pipeline</p>
           </div>
         </div>
       </div>
-      <div class="col-md-5 col-10">
-        <div class="card text-center text-bg-light">
-          <div class="card-header">Resepsi</div>
-          <div class="card-body">
-            <div class="row justify-content-center">
-              <div class="col-md-6">
-                <i class="bi bi-clock d-block"></i>
-                <span>11.00 - Selesai</span>
+    </section>
+
+    <!-- ================= SERVICES SECTION (Video 1 Rounded-Top Contrast Surface + Giant Numbers) ================= -->
+    <section id="services" class="rounded-t-[2.75rem] sm:rounded-t-[4rem] bg-white pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 shadow-[0_-12px_40px_rgba(34,29,46,0.04)] border-t border-black/5">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[var(--accent-primary)]">Capabilities</span>
+            <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">Services</h2>
+          </div>
+          <p class="text-sm text-[var(--ink-muted)] max-w-sm">
+            Layanan yang menggabungkan keahlian komunikasi media, produksi konten digital, dan standar layanan pelanggan internasional.
+          </p>
+        </div>
+
+        <div class="divide-y divide-black/10">
+          <!-- Service 01 -->
+          <div class="group py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center hover:bg-[var(--bg-soft)]/60 px-4 -mx-4 rounded-3xl transition-colors">
+            <div class="sm:col-span-3 font-display font-extrabold text-5xl sm:text-6xl tracking-tighter text-black/15 group-hover:text-[var(--accent-primary)] transition-colors">01</div>
+            <div class="sm:col-span-9">
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight">Content Creation &amp; Video Editing</h3>
+              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed">Perencanaan konten harian (hingga 4 video/hari), produksi video pendek, dan editing visual menarik menggunakan CapCut dan Canva.</p>
+            </div>
+          </div>
+
+          <!-- Service 02 -->
+          <div class="group py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center hover:bg-[var(--bg-soft)]/60 px-4 -mx-4 rounded-3xl transition-colors">
+            <div class="sm:col-span-3 font-display font-extrabold text-5xl sm:text-6xl tracking-tighter text-black/15 group-hover:text-[var(--accent-secondary)] transition-colors">02</div>
+            <div class="sm:col-span-9">
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight">Social Media Management</h3>
+              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed">Pengelolaan akun media sosial multi-produk, analisis performa audiens, serta penyusunan laporan mingguan yang terukur.</p>
+            </div>
+          </div>
+
+          <!-- Service 03 -->
+          <div class="group py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center hover:bg-[var(--bg-soft)]/60 px-4 -mx-4 rounded-3xl transition-colors">
+            <div class="sm:col-span-3 font-display font-extrabold text-5xl sm:text-6xl tracking-tighter text-black/15 group-hover:text-[var(--accent-mint)] transition-colors">03</div>
+            <div class="sm:col-span-9">
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight">Broadcasting &amp; Editorial Production</h3>
+              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed">Pengalaman sebagai Floor Director siaran langsung, peliputan lapangan, wawancara, kategorisasi hard/soft news, hingga penulisan naskah TV (bersertifikat KOMINFO) &amp; voice-over.</p>
+            </div>
+          </div>
+
+          <!-- Service 04 -->
+          <div class="group py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center hover:bg-[var(--bg-soft)]/60 px-4 -mx-4 rounded-3xl transition-colors">
+            <div class="sm:col-span-3 font-display font-extrabold text-5xl sm:text-6xl tracking-tighter text-black/15 group-hover:text-[var(--accent-sky)] transition-colors">04</div>
+            <div class="sm:col-span-9">
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight">Global Customer Support &amp; CRM</h3>
+              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed">Penanganan kasus pelanggan internasional lintas negara melalui CRM, email, dan in-app report secara akurat sesuai SOP dengan target tinggi 100–200 kasus per hari.</p>
+            </div>
+          </div>
+
+          <!-- Service 05 -->
+          <div class="group py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center hover:bg-[var(--bg-soft)]/60 px-4 -mx-4 rounded-3xl transition-colors">
+            <div class="sm:col-span-3 font-display font-extrabold text-5xl sm:text-6xl tracking-tighter text-black/15 group-hover:text-amber-500 transition-colors">05</div>
+            <div class="sm:col-span-9">
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight">Communication &amp; Reporting</h3>
+              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed">Komunikasi bilingual (Indonesia Native, English Intermediate), manajemen waktu yang rapi, problem solving, dan dokumentasi profesional dengan Microsoft Office.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS SECTION — STACKING CARDS (Video 1) + FILTER & MODAL ================= -->
+    <section id="projects" class="-mt-10 rounded-t-[2.75rem] sm:rounded-t-[4rem] pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 text-white relative" style="background: var(--bg-dark);">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-purple-200 mb-3">
+              <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+              <span>Dummy Projects · Siap Diisi Karya Asli</span>
+            </div>
+            <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight">Selected Projects</h2>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="projectFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-[var(--bg-dark)] transition-all">All (04)</button>
+            <button type="button" data-filter="content" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-white/80 hover:bg-white/20 transition-all">Content &amp; Social</button>
+            <button type="button" data-filter="broadcasting" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-white/80 hover:bg-white/20 transition-all">Broadcasting</button>
+            <button type="button" data-filter="support" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-white/80 hover:bg-white/20 transition-all">Customer Experience</button>
+          </div>
+        </div>
+
+        <!-- Stacking Cards Container -->
+        <div id="projectsContainer" class="space-y-8">
+          <!-- Rendered dynamically from JS projects array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MY PROCESS + EXPERIENCE & EDUCATION (Video 2 Concept) ================= -->
+    <section id="experience" class="-mt-10 rounded-t-[2.75rem] sm:rounded-t-[4rem] pt-16 sm:pt-24 pb-20 px-4 sm:px-6 relative" style="background: var(--bg-base);">
+      <div class="max-w-6xl mx-auto space-y-20">
+        <!-- MY PROCESS (Video 2 Pill Stack) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-[var(--accent-primary)]">Workflow</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight">My Process</h2>
+            <p class="text-sm text-[var(--ink-muted)] leading-relaxed">
+              Pendekatan kerja terstruktur untuk setiap proyek konten, produksi siaran, maupun penyelesaian kasus pelanggan. Klik setiap tahap untuk melihat detailnya.
+            </p>
+            <div id="processDetailBox" class="mt-4 p-5 rounded-3xl bg-white border border-black/5 shadow-sm">
+              <p id="processDetailTitle" class="font-display font-bold text-base text-[var(--ink-main)]"></p>
+              <p id="processDetailDesc" class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div id="processList" class="lg:col-span-8 space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- EXPERIENCE & CREDENTIALS BENTO -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[var(--accent-secondary)]">Career &amp; Background</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight mt-1">Experience &amp; Credentials</h2>
+            </div>
+            <button type="button" id="expCvBtn" class="self-start sm:self-auto px-5 py-2.5 rounded-full text-xs font-bold bg-white border border-black/10 hover:border-black/25 shadow-sm inline-flex items-center gap-1.5 transition-all">
+              <span>Lihat CV Lengkap (ATS)</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Work Experience Column -->
+            <div class="lg:col-span-7 space-y-4">
+              <article class="p-6 rounded-3xl bg-white border border-black/5 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-mint-soft); color: #166534;">June 2024 – Present</span>
+                  <span class="text-xs font-semibold text-[var(--ink-muted)]">International Markets</span>
+                </div>
+                <h3 class="font-display font-extrabold text-lg sm:text-xl mt-3">Customer Service Representative</h3>
+                <p class="text-sm font-semibold text-[var(--accent-primary)]">PT Teleperformance Indonesia</p>
+                <ul class="mt-3 space-y-1.5 text-sm text-[var(--ink-muted)] list-disc list-inside">
+                  <li>Mengelola pertanyaan pelanggan pasar internasional melalui email dan <em>in-app report</em> lintas negara &amp; bahasa.</li>
+                  <li>Menginvestigasi dan menyelesaikan kasus sesuai kebijakan &amp; SOP dengan standar kualitas tinggi.</li>
+                  <li>Konsisten mencapai target volume tinggi sebesar <strong>100–200 kasus per hari</strong>.</li>
+                </ul>
+              </article>
+
+              <article class="p-6 rounded-3xl bg-white border border-black/5 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-secondary-soft); color: #9D174D;">Sep 2023 – Oct 2023</span>
+                  <span class="text-xs font-semibold text-[var(--ink-muted)]">Digital Media</span>
+                </div>
+                <h3 class="font-display font-extrabold text-lg sm:text-xl mt-3">Content Creator</h3>
+                <p class="text-sm font-semibold text-[var(--accent-primary)]">Everest Project</p>
+                <ul class="mt-3 space-y-1.5 text-sm text-[var(--ink-muted)] list-disc list-inside">
+                  <li>Menyusun rencana konten untuk <strong>4 video per hari</strong> dan mengelola 2 produk.</li>
+                  <li>Mengelola akun media sosial, memproduksi serta mengedit video, dan menganalisis analitik audiens.</li>
+                  <li>Menyusun laporan performa mingguan secara rutin.</li>
+                </ul>
+              </article>
+
+              <article class="p-6 rounded-3xl bg-white border border-black/5 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-sky-soft); color: #1E40AF;">Sep 2022 – Oct 2022</span>
+                  <span class="text-xs font-semibold text-[var(--ink-muted)]">Television Broadcast</span>
+                </div>
+                <h3 class="font-display font-extrabold text-lg sm:text-xl mt-3">Editorial Staff</h3>
+                <p class="text-sm font-semibold text-[var(--accent-primary)]">TVRI Yogyakarta</p>
+                <ul class="mt-3 space-y-1.5 text-sm text-[var(--ink-muted)] list-disc list-inside">
+                  <li>Mengatur operasional studio langsung dan alur program sebagai <strong>Floor Director</strong>.</li>
+                  <li>Mengkategorikan konten <em>hard news</em> &amp; <em>soft news</em> serta menyiapkan laporan berita.</li>
+                  <li>Mengisi <em>voice-over</em> segmen berita dan melakukan liputan serta wawancara langsung di lapangan.</li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- Education, Certs, Skills Column -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="p-6 rounded-3xl border border-black/5 shadow-sm" style="background: var(--accent-primary-soft);">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+                  <i data-lucide="graduation-cap" class="w-4 h-4"></i> Education
+                </div>
+                <h3 class="font-display font-extrabold text-lg mt-2">Universitas Mercu Buana Yogyakarta</h3>
+                <p class="text-sm font-medium text-[var(--ink-main)] mt-0.5">Communication and Multimedia (Broadcasting)</p>
+                <div class="flex items-center justify-between mt-3 text-xs font-bold text-[var(--ink-muted)]">
+                  <span>2019 – 2023 · Yogyakarta, ID</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white text-[var(--ink-main)]">GPA 3.68 / 4.00</span>
+                </div>
               </div>
-              <div class="col-md-6 d-block">
-                <i class="bi bi-calendar3 d-block"></i>
-                <span>Kamis, 21 September 2028</span>
+
+              <div class="p-6 rounded-3xl bg-white border border-black/5 shadow-sm space-y-3">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-secondary)]">
+                  <i data-lucide="award" class="w-4 h-4"></i> Certificates &amp; Courses
+                </div>
+                <div class="space-y-2.5 text-sm">
+                  <div class="p-3 rounded-2xl bg-[var(--bg-base)]">
+                    <p class="font-bold">Digitaltalent by KOMINFO (2023)</p>
+                    <p class="text-xs text-[var(--ink-muted)]">Scriptwriting For Television Production Program</p>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-[var(--bg-base)]">
+                    <p class="font-bold">Global English Pare Course (2018)</p>
+                    <p class="text-xs text-[var(--ink-muted)]">Speaking, Pronunciation, Grammar, Vocabulary &amp; Listening</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 rounded-3xl bg-white border border-black/5 shadow-sm space-y-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Technical Skills</p>
+                  <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                    <span class="px-3 py-1.5 rounded-full" style="background: var(--accent-primary-soft);">Canva &amp; CapCut</span>
+                    <span class="px-3 py-1.5 rounded-full" style="background: var(--accent-secondary-soft);">Social Media Mgmt</span>
+                    <span class="px-3 py-1.5 rounded-full" style="background: var(--accent-sky-soft);">CRM, Email &amp; In-App</span>
+                    <span class="px-3 py-1.5 rounded-full" style="background: var(--accent-butter);">MS Office (Word/Excel/PPT)</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Interpersonal &amp; Languages</p>
+                  <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                    <span class="px-3 py-1.5 rounded-full bg-black/5">Communication</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5">Time Management</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5">Problem Solving</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5">Creativity</span>
+                    <span class="px-3 py-1.5 rounded-full" style="background: var(--accent-mint-soft); color: #166534;">ID (Native) · EN (Intermediate)</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="card-footer">
-            Saat acara akad diharapkan untuk kondusif menjaga kekhidmatan dan kekhusyukan seluruh prosesi.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONVERSION FOOTER (Video 2 Concept) ================= -->
+    <footer id="contact" class="px-4 sm:px-6 pb-12 pt-8">
+      <div class="max-w-6xl mx-auto rounded-[2.5rem] sm:rounded-[3.5rem] p-8 sm:p-14 text-center relative overflow-hidden border border-black/5 shadow-lg" style="background: linear-gradient(145deg, var(--accent-primary-soft) 0%, #FFFFFF 50%, var(--accent-secondary-soft) 100%);">
+        <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent-primary)]">Need a Communicator or Creator?</p>
+        <h2 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight mt-2 text-[var(--ink-main)]">
+          Let's work together.
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--ink-muted)] max-w-lg mx-auto mt-3">
+          Terbuka untuk peluang kolaborasi di bidang Content Creation, Broadcasting, Social Media Management, maupun Customer Support.
+        </p>
+
+        <!-- Dual Pill CTA Buttons (Video 2) -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-md mx-auto">
+          <button type="button" id="footerMessageBtn" class="w-full sm:w-1/2 py-3.5 px-6 rounded-full font-bold text-sm text-white shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all" style="background: var(--accent-primary);">
+            Send Message
+          </button>
+          <button type="button" id="footerDiscussBtn" class="w-full sm:w-1/2 py-3.5 px-6 rounded-full font-bold text-sm bg-white border border-black/15 hover:border-black/35 text-[var(--ink-main)] shadow-sm hover:-translate-y-0.5 transition-all">
+            Discuss Project
+          </button>
+        </div>
+
+        <!-- Direct Contact Row with Copy -->
+        <div class="mt-10 pt-8 border-t border-black/10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-sm font-semibold">
+          <button type="button" class="copy-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 hover:bg-white border border-black/5 transition-all" data-copy="helvanyymutia@gmail.com">
+            <i data-lucide="mail" class="w-4 h-4 text-[var(--accent-primary)]"></i>
+            <span>helvanyymutia@gmail.com</span>
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-[var(--ink-muted)]"></i>
+          </button>
+          <button type="button" class="copy-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 hover:bg-white border border-black/5 transition-all" data-copy="+6281368689492">
+            <i data-lucide="phone" class="w-4 h-4 text-[var(--accent-secondary)]"></i>
+            <span>+62 813-6868-9492</span>
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-[var(--ink-muted)]"></i>
+          </button>
+        </div>
+
+        <!-- Social Links Row -->
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto text-xs font-bold">
+          <button type="button" class="social-placeholder-btn flex items-center justify-between px-4 py-3 rounded-2xl bg-white/75 hover:bg-white border border-black/5 transition-all" data-platform="Instagram">
+            <span>Instagram</span><i data-lucide="instagram" class="w-4 h-4 text-[var(--ink-muted)]"></i>
+          </button>
+          <button type="button" class="social-placeholder-btn flex items-center justify-between px-4 py-3 rounded-2xl bg-white/75 hover:bg-white border border-black/5 transition-all" data-platform="LinkedIn">
+            <span>LinkedIn</span><i data-lucide="linkedin" class="w-4 h-4 text-[var(--ink-muted)]"></i>
+          </button>
+          <button type="button" class="social-placeholder-btn flex items-center justify-between px-4 py-3 rounded-2xl bg-white/75 hover:bg-white border border-black/5 transition-all" data-platform="TikTok / Reels">
+            <span>TikTok / Reels</span><i data-lucide="clapperboard" class="w-4 h-4 text-[var(--ink-muted)]"></i>
+          </button>
+          <button type="button" id="footerCvBtn" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/75 hover:bg-white border border-black/5 transition-all">
+            <span>ATS CV</span><i data-lucide="file-down" class="w-4 h-4 text-[var(--ink-muted)]"></i>
+          </button>
+        </div>
+
+        <p class="mt-8 text-xs text-[var(--ink-muted)]">
+          © 2026 Helvany Mutia · Yogyakarta, Indonesia · Interactive Portfolio Prototype
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ================= PROJECT DETAIL MODAL ================= -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-[2rem] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-black/10 p-6 sm:p-8 relative">
+      <button type="button" id="closeProjectModal" aria-label="Tutup Detail Proyek" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ================= ATS CV PREVIEW MODAL ================= -->
+  <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div id="cvSheet" class="bg-white rounded-[2rem] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-black/10 p-6 sm:p-10 relative">
+      <div class="no-print flex items-center justify-between gap-3 pb-4 mb-6 border-b border-black/10">
+        <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">CV Preview (ATS-Friendly)</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="printCvBtn" class="px-4 py-2 rounded-full text-xs font-bold text-white inline-flex items-center gap-1.5" style="background: var(--accent-primary);">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save PDF
+          </button>
+          <button type="button" id="closeCvModal" aria-label="Tutup CV" class="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-5 text-sm text-slate-800">
+        <div class="text-center border-b border-slate-200 pb-4">
+          <h3 class="font-display text-2xl font-extrabold tracking-wide">HELVANY MUTIA</h3>
+          <p class="text-xs text-slate-600 mt-1">Yogyakarta, ID | +6281368689492 | helvanyymutia@gmail.com</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2">Profile</h4>
+          <p class="text-xs leading-relaxed text-slate-700">Bachelor of Communication Science from Universitas Mercu Buana Yogyakarta, specializing in Broadcasting, with a strong foundation in effective communication and experience in the digital and journalistic industry. Skilled in applying communication techniques and media management. In addition, with 2 years of experience as a Customer Support, adept at handling international markets, delivering accurate solutions, maintaining service quality standards, and consistently achieving performance targets.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2">Education</h4>
+          <div class="flex justify-between text-xs font-bold"><span>UNIVERSITAS MERCU BUANA YOGYAKARTA</span><span>Yogyakarta, ID</span></div>
+          <div class="flex justify-between text-xs text-slate-600"><span>Communication and Multimedia (Broadcasting) — GPA: 3.68/4.00</span><span>2019 – 2023</span></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2">Experience</h4>
+          <div class="space-y-3 text-xs">
+            <div>
+              <p class="font-bold">PT Teleperformance Indonesia | Customer Service Representative <span class="font-normal text-slate-500">(June 2024 – Present)</span></p>
+              <p class="text-slate-700 mt-0.5">International market inquiries via email &amp; in-app report; multi-country/language cases; SOP-compliant resolution; consistently achieving 100–200 daily cases.</p>
+            </div>
+            <div>
+              <p class="font-bold">Everest Project | Content Creator <span class="font-normal text-slate-500">(Sep 2023 – Oct 2023)</span></p>
+              <p class="text-slate-700 mt-0.5">Created content plans for 4 videos/day across 2 products; social media &amp; audience analytics; video production/editing; weekly reports.</p>
+            </div>
+            <div>
+              <p class="font-bold">TVRI Yogyakarta | Editorial Staff <span class="font-normal text-slate-500">(Sep 2022 – Oct 2022)</span></p>
+              <p class="text-slate-700 mt-0.5">Live studio floor director; categorized hard/soft news; voice-overs for news segments; on-site reporting &amp; live TV interviews.</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <h4 class="font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2">Certificates</h4>
+            <p>• Digitaltalent KOMINFO — Scriptwriting For TV Production (2023)</p>
+            <p class="mt-1">• Global English Pare Course — Speaking, Grammar, Listening (2018)</p>
+          </div>
+          <div>
+            <h4 class="font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2">Skills &amp; Languages</h4>
+            <p><strong>Technical:</strong> MS Office, CRM/Email/In-app, Canva, CapCut, Social Media Management</p>
+            <p class="mt-1"><strong>Interpersonal:</strong> Communication, Time Management, Problem Solving, Creativity</p>
+            <p class="mt-1"><strong>Languages:</strong> Indonesia (Native), English (Intermediate)</p>
           </div>
         </div>
       </div>
     </div>
-</section>
+  </div>
 
-<section id="story" class="story">
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-md-8 col-10 text-center">
-      <span>Bagaimana Cinta Kami Bersemi</span>
-      <h2>Cerita Kami</h2>
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos neque delectus recusandae labore, porro officiis.</p>
+  <!-- ================= CONTACT MODAL ================= -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-[2rem] max-w-lg w-full shadow-2xl border border-black/10 p-6 sm:p-8 relative">
+      <button type="button" id="closeContactModal" aria-label="Tutup Form Kontak" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <span id="contactModalTag" class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2" style="background: var(--accent-primary-soft); color: var(--accent-primary);">Send a Message</span>
+      <h3 class="font-display text-2xl font-extrabold">Hubungi Helvany Mutia</h3>
+      <p class="text-xs text-[var(--ink-muted)] mt-1">Prototype form pesan — akan menampilkan konfirmasi langsung di halaman.</p>
+
+      <form id="contactForm" class="mt-5 space-y-3.5">
+        <div>
+          <label for="senderName" class="block text-xs font-bold mb-1">Nama Anda</label>
+          <input id="senderName" type="text" required placeholder="Contoh: Rina dari Studio Kreatif" class="w-full px-4 py-2.5 rounded-xl border border-black/10 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300" />
+        </div>
+        <div>
+          <label for="senderEmail" class="block text-xs font-bold mb-1">Email</label>
+          <input id="senderEmail" type="email" required placeholder="nama@perusahaan.com" class="w-full px-4 py-2.5 rounded-xl border border-black/10 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300" />
+        </div>
+        <div>
+          <label for="senderTopic" class="block text-xs font-bold mb-1">Topik</label>
+          <select id="senderTopic" class="w-full px-4 py-2.5 rounded-xl border border-black/10 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-300">
+            <option value="General Message">Pesan Umum / Networking</option>
+            <option value="Content Creation">Proyek Content Creation &amp; Video</option>
+            <option value="Broadcasting">Broadcasting / Voice-Over / Scriptwriting</option>
+            <option value="Customer Support">Peluang Kerja Customer Support</option>
+          </select>
+        </div>
+        <div>
+          <label for="senderMessage" class="block text-xs font-bold mb-1">Pesan</label>
+          <textarea id="senderMessage" rows="3" required placeholder="Ceritakan kebutuhan atau kolaborasi yang ingin didiskusikan..." class="w-full px-4 py-2.5 rounded-xl border border-black/10 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full text-sm font-bold text-white shadow-md hover:opacity-95 transition-all" style="background: var(--accent-primary);">
+          Kirim Pesan Sekarang
+        </button>
+      </form>
     </div>
   </div>
 
-  <div class="row">
-    <div class="col">
-      <ul class="timeline">
-        <li>
-          <div class="timeline-image" style="background-image: url(img/s1.avif);"></div>
-          <div class="timeline-panel">
-            <div class="timeline-heading">
-            <h3>Pertama Bertemu</h3>
-            <span>1 Februari 2025</span>
-          </div>
-          <div class="timeline-body">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim illo commodi, sapiente alias nostrum maxime!</p>
-          </div>        
-          </div>
-        </li>
-        <li class="timeline-inverted">
-          <div class="timeline-image" style="background-image: url(img/s2.avif);"></div>
-          <div class="timeline-panel">
-            <div class="timeline-heading">
-            <h3>Mulai Serius</h3>
-            <span>1 November 2025</span>
-          </div>
-          <div class="timeline-body">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed impedit tempore dolor nihil in distinctio accusantium tempora repellat?</p>
-          </div>        
-          </div>
-        </li>
-        <li>
-          <div class="timeline-image" style="background-image: url(img/s1.avif);"></div>
-          <div class="timeline-panel">
-            <div class="timeline-heading">
-            <h3>Tunangan</h3>
-            <span>1 Februari 2026</span>
-          </div>
-          <div class="timeline-body">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim illo commodi, sapiente alias nostrum maxime!</p>
-          </div>        
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-</div>
-</section>
-
-<section id="gallery" class="gallery">
-  <div class="container">
-    <div class="row justify-content-center">
-    <div class="col-md-8 col-10 text-center">
-      <span>Memori Kisah Kami</span>
-      <h2>Galeri Foto</h2>
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident, reprehenderit quaerat.</p>
-    </div>
-    </div>
-
-  <div class="row row-cols-lg-4 row-cols-md-3 row-cols-2 justify-content-center">
-    <div class="col mt-3">
-      <a href="img/gallery/g1.jpg" data-toggle="lightbox" data-gallery="mygallery">
-        <img src="img/gallery/thumbnail/g1.avif" alt="Pradipta & Mutia 1" class="img-fluid w-100 rounded">
-      </a>
-    </div>
-    <div class="col mt-3">
-      <a href="img/gallery/g2.jpg" data-toggle="lightbox" data-gallery="mygallery">
-        <img src="img/gallery/thumbnail/g2.png" alt="Pradipta & Mutia 2" class="img-fluid w-100 rounded">
-      </a>
-    </div>
-    <div class="col mt-3">
-      <a href="img/gallery/g3.jpg"  data-toggle="lightbox" data-gallery="mygallery">
-        <img src="img/gallery/thumbnail/g3.avif" alt="Pradipta & Mutia 3" class="img-fluid w-100 rounded">
-      </a>
-    </div>
-    <div class="col mt-3">
-      <a href="img/gallery/g4.jpg"  data-toggle="lightbox" data-gallery="mygallery">
-        <img src="img/gallery/thumbnail/g4.avif" alt="Pradipta & Mutia 4" class="img-fluid w-100 rounded">
-      </a>
-    </div>
-    <div class="col mt-3" >
-      <a href="img/gallery/g5.jpg" data-toggle="lightbox" data-gallery="mygallery">
-        <img src="img/gallery/thumbnail/g5.avif" alt="Pradipta & Mutia 5" class="img-fluid w-100 rounded">
-      </a>
-    </div>
-    <div class="col mt-3">
-      <a href="img/gallery/g6.jpg"  data-toggle="lightbox" data-gallery="mygallery">
-        <img src="img/gallery/thumbnail/g6.avif" alt="Pradipta & Mutia 6" class="img-fluid w-100 rounded">
-      </a>
-    </div>
-    <div class="col mt-3">
-      <a href="img/gallery/g7.jpg" data-toggle="lightbox" data-gallery="mygallery">
-        <img src="img/gallery/thumbnail/g7.avif" alt="Pradipta & Mutia 7" class="img-fluid w-100 rounded">
-      </a>
-    </div>
-    <div class="col mt-3">
-      <a href="img/gallery/g8.jpg" data-toggle="lightbox" data-gallery="mygallery">
-        <img src="img/gallery/thumbnail/g8.avif" alt="Pradipta & Mutia 8" class="img-fluid w-100 rounded">
-      </a>
-    </div>
-  </div>
-  </div>
-</section>
-
-<section id="rsvp" class="rsvp">
-  <div class="container">
-    <div class="row justify-content-center">
-    <div class="col-md-8 col-10 text-center">
-      <h2>Konfirmasi Kehadiran</h2>
-      <p>Isi form di bawah ini untuk melakukan konfirmasi kehadiran.</p>
-    </div>
-    </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-2xl bg-[var(--ink-main)] text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+    <span id="toastText">Tersalin!</span>
   </div>
 
-  <form class="row row-cols-md-auto g-3 align-items-center justify-content-center"
-  method="POST" 
-  action="https://script.google.com/macros/s/AKfycbw8BdADaVtEsVIcXGluwDhO1QPZ1Zjrn4Dy3OfLXEuZEVvWsLKZ_v4Wt--xkMV-DYBCYQ/exec"
-  id="my-form">
-  <div class="col-12">
-    <div class="mb-3">
-      <label for="nama" class="form-label">Nama</label>
-      <input type="text" class="form-control" id="nama" name="nama">
-    </div>
-  </div>
-  <div class="col-12">
-    <div class="mb-3">
-      <label for="jumlah" class="form-label">jumlah</label>
-      <input type="number" class="form-control" id="jumlah" name="jumlah" min="1" max="5" length="1" value="1">
-    </div>
-  </div>
-  <div class="col-12">
-    <div class="mb-3">
-      <label for="jumlah" class="form-label">jumlah</label>
-      <select name="status" id="status" class="form-select">
-        <option selected>Pilih Salah Satu</option>
-        <option value="Hadir">Hadir</option>
-        <option value="Tidak Hadir">Tidak Hadir</option>
-      </select>
-    </div>
-  </div>
-  <div class="col-12" style="margin-top: 30px;">
-    <button class="btn btn-primary">Kirim</button>
-  </div>
-</form>
-<p></p>
-<div class="row justify-content-center">
-  <div class="col-md-6">
-    <div id="disqus_thread"></div>
-<script>
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://oktaryanyp.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-  </div>
-</div>
-</section>
-
-<section id="gifts" class="gifts">
-  <div class="container">
-    <div class="row justify-content-center">
-    <div class="col-md-8 col-10 text-center">
-      <span>Ungkapan tanda kasih</span>
-      <h2>Kirim Hadiah</h2>
-      <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odio quam deserunt nulla.</p>
-    </div>
-    </div>
-
-    <div class="row justify-content-center text-center">
-      <div class="col-md-6">
-        <ul class="list-group">
-          <li class="list-group-item">
-            <div class="fw-bold">BCA</div>
-            12341234 - Oktaryan Yoga Pradipta
-          </li>
-          <li class="list-group-item">
-            <div class="fw-bold">Mandiri</div>
-            12341234 - Oktaryan Yoga Pradipta
-          </li>
-          <li class="list-group-item">
-            <div class="fw-bold">Saweria</div>
-            <img src="img/qr.png" alt="QR Saweria" class="img-thumbnail" width="150">
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col text-center">
-        <small class="block">&copy 2028 P&M Wedding</small>
-        <ul class="mt-3">
-          <li><a href="https:instagram.com"><i class="bi bi-instagram"></i></a></li>
-          <li><a href=""><i class="bi bi-twitter-x"></i></a></li>
-          <li><a href=""><i class="bi bi-tiktok"></i></a></li>
-          <li><a href=""><i class="bi bi-threads"></i></a></li>
-          <li><a href=""><i class="bi bi-facebook"></i></a></li>
-        </ul>
-      </div>
-    </div>    
-</div> 
-</footer>
-
-<div id="audio-container">
-  <audio id="bgm" autoplay loop>
-    <source src="audio/Nadin Amizah - Berpayung Tuhan.mp3" type="audio/mp3">
-  </audio>
-
-  <div class="audio-icon-wrapper" style="display: none;">
-    <i class="bi bi-disc"></i>
-  </div>
-
-</div>
-
-
-<script>
-      window.addEventListener("load", function() {
-        const form = document.getElementById('my-form');
-        form.addEventListener("submit", function(e) {
-          e.preventDefault();
-          const data = new FormData(form);
-          const action = e.target.action;
-          fetch(action, {
-            method: 'POST',
-            body: data,
-          })
-          .then(() => {
-            alert("Konfirmasi kehadiran berhasil terkirim!");
-          })
-        });
-      });
-    
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.5/dist/index.bundle.min.js"></script>
-  
-<script>
-    simplyCountdown(".simply-countdown", {
-      year: 2028, // Target year (required)
-      month: 9, // Target month [1-12] (required)
-      day: 21, // Target day [1-31] (required)
-      hours: 8, // Target hour [0-23], default: 0
-      words: { // Custom labels, with lambda for plurals
-        days: { root: ' hari', lambda: (root, n) => n > 1 ? root + '' : root },
-        hours: { root: ' jam', lambda: (root, n) => n > 1 ? root + '' : root },
-        minutes: { root: ' menit', lambda: (root, n) => n > 1 ? root + '' : root },
-        seconds: { root: ' detik', lambda: (root, n) => n > 1 ? root + '' : root }
-      },
-    });
-</script>
-             
-<script>
-    const stickyTop = document.querySelector('.sticky-top');
-    const offcanvas =  document.querySelector('.offcanvas');
-
-    offcanvas.addEventListener('show.bs.offcanvas', function() {
-      stickyTop.style.overflow = 'visible';
-    });
-
-    offcanvas.addEventListener('hidden.bs.offcanvas', function () {
-      stickyTop.style.overflow = 'hidden';
-    });
-
-</script>            
-  
-<script>
-    const rootElement = document.querySelector (":root");
-    const audioIconWrapper = document.querySelector('.audio-icon-wrapper');
-    const audioIcon = document.querySelector('.audio-icon-wrapper i')
-    const bgm = document.querySelector('#bgm');
-    let isPlaying = false;
-
-    function disableScroll () {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
-
-      window.onscroll = function () {
-        window.scrollTo(scrollTop, scrollLeft);  
-      }
-
-      rootElement.style.scrollBehavior = 'auto';
-
-    }
-
-    function enableScroll() {
-      window.onscroll = function() {}
-      rootElement.style.scrollBehavior = 'smooth';
-      //localStorage.setItem('opened', 'true');
-      playAuduio();
-    }
-
-    function playAuduio() {
-      bgm.volume = 0.5;
-      audioIconWrapper.style.display = 'flex';
-      bgm.play();
-      isPlaying = true;
-    }
-
-
-    audioIconWrapper.onclick = function() {
-     if (isPlaying) {
-      bgm.pause();
-      audioIcon.classList.remove('bi-disc');
-      audioIcon.classList.add('bi-pause-circle');
-    } else {
-      bgm.play();
-      audioIcon.classList.add('bi-disc');
-      audioIcon.classList.remove('bi-pause-circle');
-     }
-
-     isPlaying = !isPlaying;
-    }
-  
-    disableScroll();
-    
-    
-</script>
-  
-
-  <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    const nama = urlParams.get('n') || '';
-    const pronoun = urlParams.get('p') || 'Bapak/Ibu/Saudara/i';
-    const namaContainer = document.querySelector('.hero h4 span');
-    namaContainer.innerText = `${pronoun} ${nama},` .replace(/ ,$/, ',');
-
-    document.querySelector('#nama').value = nama;
-  </script>
-
-  </body>
+  <script src="script.js"></script>
+</body>
 </html>
