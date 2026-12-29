@@ -191,9 +191,35 @@
       background-color: var(--accent-primary);
       color: #FFFFFF;
       border-color: transparent;
-      transform: translateX(6px);
       box-shadow: 0 14px 32px -10px rgba(124, 92, 230, 0.45);
     }
+    @media (min-width: 1024px) {
+      .process-row.is-active {
+        transform: translateX(6px);
+      }
+    }
+    .process-mobile-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-top 0.32s ease;
+    }
+    .process-row.is-active .process-mobile-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.75rem;
+    }
+    .process-mobile-body > div {
+      overflow: hidden;
+    }
+    /* Services active highlight for mobile scroll & tap */
+    .service-row.is-active {
+      background: rgba(244, 239, 255, 0.75);
+    }
+    .service-row.is-active .service-num {
+      color: var(--service-accent);
+    }
+
     .process-row.is-active .process-num {
       background-color: rgba(255, 255, 255, 0.22);
       color: #FFFFFF;

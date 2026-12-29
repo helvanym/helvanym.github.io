@@ -1147,53 +1147,142 @@ document.addEventListener('DOMContentLoaded', () => {
         projectModal.classList.remove('flex');
       });
 
-      // ================= MY PROCESS (Starts Highlighted at Step 01) =================
-      const processListEl = document.getElementById('processList');
-      const processDetailTitle = document.getElementById('processDetailTitle');
-      const processDetailDesc = document.getElementById('processDetailDesc');
-      let activeProcessIdx = 0;
+      // ================= SERVICES MOBILE SCROLL & TAP HIGHLIGHT =================
+      const serviceRows = Array.from(document.querySelectorAll('.service-row'));
+      let serviceTapLockedUntil = 0;
 
-      function renderProcess() {
-        processListEl.innerHTML = processSteps.map((step, idx) => `
-          <button type="button" data-proc-idx="${idx}" class="process-row w-full text-left px-4 sm:px-7 py-4 sm:py-5 rounded-3xl sm:rounded-full bg-white border border-purple-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 active:scale-[0.99] ${idx === activeProcessIdx ? 'is-active' : ''}">
+      function setActiveServiceRow(targetRow) {
+        serviceRows.forEach(row => row.classList.toggle('is-active', row === targetRow));
+      }
+
+      function updateActiveServiceOnScroll() {
+        const isTouchOrMobile = window.innerWidth < 768 || window.matchMedia('(hover: none)').matches;
+        if (!isTouchOrMobile) {
+          serviceRows.forEach(row => row.classList.remove('is-active'));
+          return;
+        }
+        if (Date.now() < serviceTapLockedUntil) return;
+        const viewportMid = window.innerHeight * 0.48;
+        let closestRow = null;
+        let closestDist = Infinity;
+        serviceRows.forEach(row => {
+          const rect = row.getBoundingClientRect();
+          if (rect.bottom > 80 && rect.top < window.innerHeight - 60) {
+            const rowMid = rect.top + rect.height / 2;
+            const dist = Math.abs(rowMid - viewportMid);
+            if (dist < closestDist) {
+              closestDist = dist;
+              closestRow = row;
+            }
+          }
+        });
+        if (closestRow) setActiveServiceRow(closestRow);
+      }
+
+      serviceRows.forEach(row => {
+        row.addEventListener('click', () => {
+          const isTouchOrMobile = window.innerWidth < 768 || window.matchMedia('(hover: none)').matches;
+          if (!isTouchOrMobile) return;
+          serviceTapLockedUntil = Date.now() + 900;
+          setActiveServiceRow(row);
+        });
+      });
+
+      let serviceScrollTicking = false;
+      window.addEventListener('scroll', () => {
+        if (!serviceScrollTicking) {
+          serviceScrollTicking = true;
+          requestAnimationFrame(() => {
+            updateActiveServiceOnScroll();
+            serviceScrollTicking = false;
+          });
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateActiveServiceOnScroll, { passive: true });
+      updateActiveServiceOnScroll();
+
+      // ================= MY PROCESS (Unified Inline Accordion: Hover on PC, Scroll/Tap on Mobile) =================
+      const processListEl = document.getElementById('processList');
+      let activeProcessIdx = -1;
+      let processTapLockedUntil = 0;
+
+      processListEl.innerHTML = processSteps.map((step, idx) => `
+        <button type="button" data-proc-idx="${idx}" class="process-row w-full text-left px-4 sm:px-7 py-4 sm:py-5 rounded-[1.75rem] bg-white border border-purple-200/70 active:scale-[0.99] transition-all duration-300">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">
             <div class="flex items-center gap-3.5 sm:gap-5">
-              <span class="process-num w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-purple-200 flex items-center justify-center font-display font-bold text-xs shrink-0">${step.num}</span>
+              <span class="process-num w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-purple-200 flex items-center justify-center font-display font-bold text-xs shrink-0 transition-colors duration-300">${step.num}</span>
               <span class="font-display font-extrabold text-base sm:text-xl">${step.title}</span>
             </div>
             <span class="process-sub text-[11px] sm:text-xs font-medium text-[var(--ink-muted)] pl-12 sm:pl-0 sm:text-right">${step.sub}</span>
-          </button>
-        `).join('');
+          </div>
+          <div class="process-mobile-body">
+            <div>
+              <p class="text-xs sm:text-sm leading-relaxed text-white/95 border-t border-white/20 pt-2.5 sm:pt-3 pl-12 sm:pl-[3.75rem] pr-1">${step.desc}</p>
+            </div>
+          </div>
+        </button>
+      `).join('');
 
-        const activeStep = processSteps[activeProcessIdx];
-        processDetailTitle.textContent = `${activeStep.num} · ${activeStep.title}`;
-        processDetailDesc.textContent = activeStep.desc;
+      const processRowEls = Array.from(processListEl.querySelectorAll('.process-row'));
 
-        processListEl.querySelectorAll('.process-row').forEach(row => {
-          row.addEventListener('click', () => {
-            activeProcessIdx = Number(row.getAttribute('data-proc-idx'));
-            renderProcess();
-          });
-        });
+      function setActiveProcess(idx) {
+        if (idx === activeProcessIdx || idx < 0 || idx >= processSteps.length) return;
+        activeProcessIdx = idx;
+        processRowEls.forEach((row, i) => row.classList.toggle('is-active', i === idx));
       }
-      renderProcess();
 
-      // ================= CLICKABLE CERTIFICATES (Preview & Download) =================
-      const certListEl = document.getElementById('certList');
+      processRowEls.forEach((row, idx) => {
+        row.addEventListener('mouseenter', () => {
+          setActiveProcess(idx);
+        });
+        row.addEventListener('focus', () => {
+          setActiveProcess(idx);
+        });
+        row.addEventListener('click', () => {
+          processTapLockedUntil = Date.now() + 1200;
+          setActiveProcess(idx);
+        });
+      });
+
+      function updateProcessOnScroll() {
+        const isTouchOrMobile = window.innerWidth < 1024 || window.matchMedia('(hover: none)').matches;
+        if (!isTouchOrMobile) return;
+        if (Date.now() < processTapLockedUntil) return;
+        const vh = window.innerHeight;
+        const focalY = vh * 0.46;
+        let closestIdx = -1;
+        let closestDist = Infinity;
+        processRowEls.forEach((row, idx) => {
+          const rect = row.getBoundingClientRect();
+          if (rect.bottom > 80 && rect.top < vh - 60) {
+            const mid = rect.top + rect.height / 2;
+            const dist = Math.abs(mid - focalY);
+            if (dist < closestDist) {
+              closestDist = dist;
+              closestIdx = idx;
+            }
+          }
+        });
+        if (closestIdx !== -1) setActiveProcess(closestIdx);
+      }
+
+      setActiveProcess(0);
+      let processScrollTicking = false;
+      window.addEventListener('scroll', () => {
+        if (!processScrollTicking) {
+          processScrollTicking = true;
+          requestAnimationFrame(() => {
+            updateProcessOnScroll();
+            processScrollTicking = false;
+          });
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateProcessOnScroll, { passive: true });
+
+      // ================= CLICKABLE CERTIFICATES MODAL =================
       const certModal = document.getElementById('certModal');
       const certModalContent = document.getElementById('certModalContent');
       let currentCert = null;
-
-      certListEl.innerHTML = certificates.map(c => `
-        <button type="button" data-cert-id="${c.id}" class="cert-item w-full text-left p-3.5 rounded-2xl bg-[var(--bg-base)] hover:bg-[#EDE6FF]/70 border border-transparent hover:border-purple-200 transition-all flex items-center justify-between gap-3 active:scale-[0.99]">
-          <div>
-            <p class="font-bold text-[var(--ink-main)] leading-snug">${c.issuer} <span class="font-normal text-[var(--ink-muted)]">(${c.date})</span></p>
-            <p class="text-xs text-[var(--ink-muted)] mt-0.5">${c.title}</p>
-          </div>
-          <span class="w-8 h-8 rounded-full bg-white border border-purple-200/70 flex items-center justify-center shrink-0">
-            <i data-lucide="eye" class="w-3.5 h-3.5 text-[var(--accent-primary)]"></i>
-          </span>
-        </button>
-      `).join('');
       if (window.lucide) lucide.createIcons();
 
       function openCertModal(id) {
@@ -1250,8 +1339,9 @@ document.addEventListener('DOMContentLoaded', () => {
         cvModal.classList.remove('hidden');
         cvModal.classList.add('flex');
       }
-      ['heroCvBtn', 'expCvBtn', 'footerCvBtn'].forEach(id => {
-        document.getElementById(id).addEventListener('click', openCvModal);
+      ['footerCvBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', openCvModal);
       });
       document.getElementById('closeCvModal').addEventListener('click', () => {
         cvModal.classList.add('hidden');
@@ -1285,7 +1375,7 @@ document.addEventListener('DOMContentLoaded', () => {
         contactModal.classList.remove('hidden');
         contactModal.classList.add('flex');
       }
-      ['navContactBtn', 'heroContactBtn', 'footerMessageBtn'].forEach(id => {
+      ['navContactBtn', 'footerMessageBtn'].forEach(id => {
         document.getElementById(id).addEventListener('click', openContactModal);
       });
       document.getElementById('closeContactModal').addEventListener('click', () => {
