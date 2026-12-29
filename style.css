@@ -1,239 +1,217 @@
 :root {
-  --bg-base: #FFFBF5;
-  --bg-soft: #F5F0FF;
-  --bg-card: #FFFFFF;
-  --bg-dark: #262135;
-  --bg-dark-card: #322C45;
-  --ink-main: #221D2E;
-  --ink-muted: #625B75;
-  --accent-primary: #8B7CF6;
-  --accent-primary-soft: #EDE9FE;
-  --accent-secondary: #F48C8C;
-  --accent-secondary-soft: #FCE7F3;
-  --accent-mint: #52B788;
-  --accent-mint-soft: #DCFCE7;
-  --accent-sky: #60A5FA;
-  --accent-sky-soft: #E0F2FE;
-  --accent-butter: #FEF3C7;
-  --border-soft: rgba(34, 29, 46, 0.08);
-}
+      --bg-base: #FFFBF5;
+      --bg-soft: #F5F0FF;
+      --bg-card: #FFFFFF;
+      --bg-dark: #262135;
+      --bg-dark-card: #322C45;
+      --ink-main: #221D2E;
+      --ink-muted: #625B75;
+      --accent-primary: #8B7CF6;
+      --accent-primary-soft: #EDE9FE;
+      --accent-secondary: #F48C8C;
+      --accent-secondary-soft: #FCE7F3;
+      --accent-mint: #52B788;
+      --accent-mint-soft: #DCFCE7;
+      --accent-sky: #60A5FA;
+      --accent-sky-soft: #E0F2FE;
+      --accent-butter: #FEF3C7;
+      --border-soft: rgba(34, 29, 46, 0.08);
+    }
 
-[data-theme="peach"] {
-  --bg-base: #FFF9F5;
-  --bg-soft: #FFEFE6;
-  --bg-dark: #33252A;
-  --bg-dark-card: #423137;
-  --accent-primary: #F28482;
-  --accent-primary-soft: #FFE5E5;
-  --accent-secondary: #F6BD60;
-  --accent-secondary-soft: #FEF3C7;
-  --accent-mint: #84A59D;
-  --accent-mint-soft: #E3F2EE;
-}
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-[data-theme="mint"] {
-  --bg-base: #F7FCF9;
-  --bg-soft: #E6F7F0;
-  --bg-dark: #1F2E2B;
-  --bg-dark-card: #2A3D39;
-  --accent-primary: #43AA8B;
-  --accent-primary-soft: #D8F3E8;
-  --accent-secondary: #8B7CF6;
-  --accent-secondary-soft: #EDE9FE;
-  --accent-mint: #60A5FA;
-  --accent-mint-soft: #E0F2FE;
-}
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
 
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg-base);
-  color: var(--ink-main);
-  overflow-x: hidden;
-  transition: background-color 0.4s ease, color 0.4s ease;
-  -webkit-tap-highlight-color: transparent;
-}
+    /* Ambient Pastel Purple Orbs */
+    .pastel-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 11s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(16px, -18px) scale(1.06); }
+    }
 
-h1, h2, h3, .font-display {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-}
+    /* Floating Badges & Stickers (Identical Mobile & Desktop) */
+    .float-slow {
+      animation: floatY 4.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .float-delayed {
+      animation: floatY 5.8s ease-in-out 1.2s infinite;
+      will-change: transform;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-6px) rotate(var(--rot, 0deg)); }
+    }
 
-/* Ambient Pastel Orbs */
-.pastel-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(64px);
-  opacity: 0.55;
-  pointer-events: none;
-  z-index: 0;
-  animation: floatOrb 10s ease-in-out infinite alternate;
-  will-change: transform;
-}
+    .animate-bounce-soft {
+      animation: bounceSoft 2.4s ease-in-out infinite;
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
 
-@keyframes floatOrb {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(16px, -18px) scale(1.06); }
-}
+    /* Glassmorphic Nav & Mobile Drawer */
+    .glass-nav {
+      background: rgba(255, 251, 245, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-soft);
+    }
 
-/* Floating Badges & Stickers (Aktif di HP & Desktop) */
-.float-slow {
-  animation: floatY 4.8s ease-in-out infinite;
-  will-change: transform;
-}
-.float-delayed {
-  animation: floatY 5.8s ease-in-out 1.2s infinite;
-  will-change: transform;
-}
-@keyframes floatY {
-  0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
-  50% { transform: translateY(-8px) rotate(var(--rot, 0deg)); }
-}
+    .mobile-drawer {
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .mobile-drawer.is-open {
+      max-height: 320px;
+      opacity: 1;
+    }
 
-.animate-bounce-soft {
-  animation: bounceSoft 2.4s ease-in-out infinite;
-}
-@keyframes bounceSoft {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
-}
+    /* Scroll Entrance Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-/* Glassmorphic Nav & Animated Mobile Drawer */
-.glass-nav {
-  background: rgba(255, 251, 245, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-soft);
-}
+    /* Fanned 3D Cards — Smooth, Reliable Tap & Swipe (Mobile & Desktop) */
+    .fan-stage {
+      perspective: 1200px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .fan-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+      will-change: transform;
+    }
+    .fan-card[data-rel="left"] {
+      transform: translateX(-44%) translateY(14px) rotate(-10deg) scale(0.86);
+      z-index: 10;
+      opacity: 0.88;
+    }
+    .fan-card[data-rel="center"] {
+      transform: translateX(0%) translateY(-6px) rotate(0deg) scale(1);
+      z-index: 30;
+      opacity: 1;
+      box-shadow: 0 24px 48px -12px rgba(35, 27, 54, 0.24);
+    }
+    .fan-card[data-rel="right"] {
+      transform: translateX(44%) translateY(14px) rotate(10deg) scale(0.86);
+      z-index: 15;
+      opacity: 0.88;
+    }
+    .fan-card[data-rel="hidden"] {
+      transform: translateX(0%) translateY(24px) rotate(0deg) scale(0.75);
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      .fan-card[data-rel="left"] {
+        transform: translateX(-48%) translateY(16px) rotate(-11deg) scale(0.88);
+      }
+      .fan-card[data-rel="right"] {
+        transform: translateX(48%) translateY(16px) rotate(11deg) scale(0.88);
+      }
+    }
 
-.mobile-drawer {
-  max-height: 0;
-  opacity: 0;
-  transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-}
-.mobile-drawer.is-open {
-  max-height: 320px;
-  opacity: 1;
-}
+    /* Kinetic Scroll-Reveal Bio */
+    .kinetic-word {
+      color: rgba(33, 25, 54, 0.2);
+      transition: color 0.3s ease;
+      display: inline;
+    }
+    .kinetic-word.is-lit {
+      color: var(--ink-main);
+    }
+    .kinetic-word.is-accent.is-lit {
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+    .kinetic-word.is-coral.is-lit {
+      color: var(--accent-secondary);
+      font-weight: 700;
+    }
 
-/* Scroll Entrance Reveal (Aktif di HP & Desktop) */
-.reveal-up {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal-up.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+    /* Stacking Sticky Project Cards (Unified Mobile & Desktop) */
+    .stack-card {
+      position: sticky;
+      top: calc(4.5rem + var(--stack-idx, 0) * 0.55rem);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+    .stack-card:hover {
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+    }
+    @media (min-width: 768px) {
+      .stack-card {
+        top: calc(4.9rem + var(--stack-idx, 0) * 0.8rem);
+      }
+    }
 
-/* Fanned 3D Cards — Responsif untuk HP dan Desktop */
-.fan-stage {
-  perspective: 1200px;
-  touch-action: pan-y;
-}
-.fan-card {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-  cursor: pointer;
-  will-change: transform;
-}
+    /* Smooth View Transition (Project Page <-> Home Sections) */
+    .view-transition {
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .view-fade-out {
+      opacity: 0 !important;
+      transform: translateY(10px) !important;
+    }
 
-/* Sudut & Jarak Mobile */
-.fan-card[data-pos="0"] {
-  transform: translateX(-22%) translateY(12px) rotate(-9deg) scale(0.9);
-  z-index: 10;
-}
-.fan-card[data-pos="1"] {
-  transform: translateX(0%) translateY(-4px) rotate(0deg) scale(1);
-  z-index: 20;
-}
-.fan-card[data-pos="2"] {
-  transform: translateX(22%) translateY(14px) rotate(9deg) scale(0.9);
-  z-index: 15;
-}
+    /* Process Pill Row */
+    .process-row {
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .process-row.is-active {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: transparent;
+      transform: translateX(6px);
+      box-shadow: 0 14px 32px -10px rgba(124, 92, 230, 0.45);
+    }
+    .process-row.is-active .process-num {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .process-row.is-active .process-sub {
+      color: rgba(255, 255, 255, 0.9);
+    }
 
-/* Sudut & Jarak Desktop */
-@media (min-width: 640px) {
-  .fan-card[data-pos="0"] {
-    transform: translateX(-28%) translateY(14px) rotate(-11deg) scale(0.92);
-  }
-  .fan-card[data-pos="2"] {
-    transform: translateX(28%) translateY(18px) rotate(11deg) scale(0.92);
-  }
-}
+    /* Modal & Lightbox Pop-In */
+    .modal-panel {
+      animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-.fan-card.is-active {
-  transform: translateX(0%) translateY(-12px) rotate(0deg) scale(1.04) !important;
-  z-index: 30 !important;
-  box-shadow: 0 24px 48px -12px rgba(34, 29, 46, 0.2);
-}
-
-/* Kinetic Scroll-Reveal Bio */
-.kinetic-word {
-  color: rgba(34, 29, 46, 0.2);
-  transition: color 0.3s ease;
-  display: inline;
-}
-.kinetic-word.is-lit {
-  color: var(--ink-main);
-}
-.kinetic-word.is-accent.is-lit {
-  color: var(--accent-primary);
-  font-weight: 700;
-}
-.kinetic-word.is-coral.is-lit {
-  color: var(--accent-secondary);
-  font-weight: 700;
-}
-
-/* Stacking Sticky Project Cards — AKTIF DI HP & DESKTOP */
-.stack-card {
-  position: sticky;
-  top: calc(4.75rem + var(--stack-idx, 0) * 0.85rem);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-}
-@media (min-width: 768px) {
-  .stack-card {
-    top: calc(5.5rem + var(--stack-idx, 0) * 1.5rem);
-  }
-}
-
-/* Process Pill Row */
-.process-row {
-  transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.process-row.is-active {
-  background-color: var(--accent-primary);
-  color: #FFFFFF;
-  border-color: transparent;
-  transform: translateX(6px);
-  box-shadow: 0 14px 32px -10px rgba(139, 124, 246, 0.45);
-}
-.process-row.is-active .process-num {
-  background-color: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.35);
-}
-.process-row.is-active .process-sub {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Modal Pop-In Animation */
-.modal-panel {
-  animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes modalPop {
-  from { opacity: 0; transform: translateY(16px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* Scroll Progress Bar */
-#scrollProgress {
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-mint));
-}
-
-/* Print CV Support */
-@media print {
-  body > *:not(#cvModal) { display: none !important; }
-  #cvModal { position: static !important; background: #fff !important; padding: 0 !important; display: block !important; }
-  #cvModal .no-print { display: none !important; }
-  #cvSheet { box-shadow: none !important; max-height: none !important; overflow: visible !important; }
-}
+    #scrollProgress {
+      background: linear-gradient(90deg, #8B7CF6 0%, #F48C8C 35%, #52B788 70%, #60A5FA 100%);
+    }

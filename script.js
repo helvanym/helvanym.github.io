@@ -1,548 +1,1335 @@
 document.addEventListener('DOMContentLoaded', () => {
-  if (window.lucide) lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
 
-  // ================= DATA CV & DUMMY PROJECTS =================
-  const bioTokens = [
-    { text: "Lulusan", type: "" },
-    { text: "Ilmu", type: "accent" },
-    { text: "Komunikasi", type: "accent" },
-    { text: "(Broadcasting)", type: "accent" },
-    { text: "Universitas", type: "" },
-    { text: "Mercu", type: "" },
-    { text: "Buana", type: "" },
-    { text: "Yogyakarta", type: "" },
-    { text: "dengan", type: "" },
-    { text: "fondasi", type: "" },
-    { text: "kuat", type: "" },
-    { text: "dalam", type: "" },
-    { text: "komunikasi", type: "coral" },
-    { text: "efektif,", type: "coral" },
-    { text: "produksi", type: "" },
-    { text: "konten", type: "" },
-    { text: "digital,", type: "" },
-    { text: "dan", type: "" },
-    { text: "jurnalistik.", type: "" },
-    { text: "Berpengalaman", type: "" },
-    { text: "2", type: "accent" },
-    { text: "tahun", type: "accent" },
-    { text: "di", type: "" },
-    { text: "Customer", type: "coral" },
-    { text: "Support", type: "coral" },
-    { text: "pasar", type: "" },
-    { text: "internasional,", type: "" },
-    { text: "terbiasa", type: "" },
-    { text: "memberikan", type: "" },
-    { text: "solusi", type: "" },
-    { text: "akurat", type: "" },
-    { text: "dan", type: "" },
-    { text: "konsisten", type: "" },
-    { text: "melampaui", type: "" },
-    { text: "target", type: "accent" },
-    { text: "kualitas.", type: "accent" }
-  ];
+      // ================= DATA =================
+      const bioTokens = [
+        { text: "Bachelor", type: "" },
+        { text: "of", type: "" },
+        { text: "Communication", type: "accent" },
+        { text: "Science", type: "accent" },
+        { text: "(Broadcasting)", type: "accent" },
+        { text: "from", type: "" },
+        { text: "Universitas", type: "" },
+        { text: "Mercu", type: "" },
+        { text: "Buana", type: "" },
+        { text: "Yogyakarta,", type: "" },
+        { text: "passionate", type: "" },
+        { text: "about", type: "" },
+        { text: "digital", type: "plum" },
+        { text: "media,", type: "plum" },
+        { text: "storytelling,", type: "" },
+        { text: "and", type: "" },
+        { text: "broadcasting.", type: "" },
+        { text: "With", type: "" },
+        { text: "2", type: "accent" },
+        { text: "years", type: "accent" },
+        { text: "as", type: "" },
+        { text: "a", type: "" },
+        { text: "Customer", type: "plum" },
+        { text: "Service", type: "plum" },
+        { text: "Expert", type: "plum" },
+        { text: "serving", type: "" },
+        { text: "international", type: "" },
+        { text: "markets,", type: "" },
+        { text: "I", type: "" },
+        { text: "deliver", type: "" },
+        { text: "accurate", type: "" },
+        { text: "solutions,", type: "" },
+        { text: "creative", type: "" },
+        { text: "content,", type: "" },
+        { text: "and", type: "" },
+        { text: "consistent", type: "accent" },
+        { text: "quality.", type: "accent" }
+      ];
 
-  // Ganti isi array ini ketika proyek asli Helvany sudah siap
-  const dummyProjects = [
-    {
-      id: "proj-01",
-      num: "01",
-      category: "content",
-      categoryLabel: "Content & Social",
-      title: "Daily Short-Form Video Campaign",
-      subtitle: "Sample Dummy · Terinspirasi Pengalaman Everest Project",
-      accentBg: "#FCE7F3",
-      accentText: "#9D174D",
-      mainImg: "assets/content-creator.jpg",
-      sideImg1: "assets/broadcasting.jpg",
-      summary: "Contoh studi kasus produksi konten video harian (4 video/hari) untuk 2 lini produk sekaligus, mulai dari ideasi skrip, pengambilan gambar, editing CapCut, hingga laporan analitik mingguan.",
-      deliverables: ["Content Calendar 4 Video/Hari", "Editing CapCut & Desain Canva", "Weekly Audience Analytics Report"],
-      tools: ["CapCut", "Canva", "Social Media Analytics", "Excel Reporting"],
-      metric: "4 Videos / Day · 2 Managed Products"
-    },
-    {
-      id: "proj-02",
-      num: "02",
-      category: "broadcasting",
-      categoryLabel: "Broadcasting",
-      title: "Live Studio Rundown & Voice-Over Reel",
-      subtitle: "Sample Dummy · Terinspirasi Pengalaman TVRI Yogyakarta",
-      accentBg: "#EDE9FE",
-      accentText: "#5B21B6",
-      mainImg: "assets/broadcasting.jpg",
-      sideImg1: "assets/content-creator.jpg",
-      summary: "Contoh dokumentasi pengelolaan alur siaran langsung sebagai Floor Director, kategorisasi hard & soft news, naskah produksi TV (KOMINFO), serta sampel voice-over segmen berita.",
-      deliverables: ["Live Studio Floor Direction Sheet", "Hard & Soft News Categorization", "News Voice-Over & On-Site Interview"],
-      tools: ["TV Scriptwriting", "Broadcast Rundown", "Voice-Over", "Live Reporting"],
-      metric: "Live Broadcast · KOMINFO Certified"
-    },
-    {
-      id: "proj-03",
-      num: "03",
-      category: "support",
-      categoryLabel: "Customer Experience",
-      title: "Global Customer Care SOP & Resolution Flow",
-      subtitle: "Sample Dummy · Terinspirasi Pengalaman PT Teleperformance",
-      accentBg: "#E0F2FE",
-      accentText: "#1E40AF",
-      mainImg: "assets/customer-support.jpg",
-      sideImg1: "assets/content-creator.jpg",
-      summary: "Contoh studi kasus alur penanganan tiket pelanggan internasional lintas bahasa melalui email & in-app report yang menjaga kepatuhan SOP sekaligus kecepatan penyelesaian harian.",
-      deliverables: ["Multilingual Response Templates", "SOP Escalation Checklist", "Daily High-Volume Case Workflow"],
-      tools: ["CRM Tools", "Email & In-App Support", "Quality Assurance", "Bilingual ID/EN"],
-      metric: "100–200 Daily Cases · Global Market"
-    },
-    {
-      id: "proj-04",
-      num: "04",
-      category: "content",
-      categoryLabel: "Content & Social",
-      title: "Pastel Social Media Brand Kit & Weekly Digest",
-      subtitle: "Sample Dummy · Template Visual & Laporan Konten",
-      accentBg: "#DCFCE7",
-      accentText: "#166534",
-      mainImg: "assets/content-creator.jpg",
-      sideImg1: "assets/customer-support.jpg",
-      summary: "Contoh kit identitas visual media sosial bernuansa pastel untuk menjaga konsistensi feed, carousel edukatif, serta ringkasan metrik pertumbuhan mingguan.",
-      deliverables: ["Canva Carousel System", "Tone-of-Voice Copywriting Guide", "Weekly KPI Summary Deck"],
-      tools: ["Canva", "PowerPoint", "Copywriting", "Content Strategy"],
-      metric: "Consistent Visual Identity · Ready to Swap"
-    }
-  ];
+      // 8 Real Projects with 100% Matched Project-Specific Cropped Images
+      const PORTO_IMG = {
+        p1_palsu: "assets/p1_palsu.jpg",
+        p1_ranau: "assets/p1_ranau.jpg",
+        p2_work1: "assets/p2_work1.jpg",
+        p2_work2: "assets/p2_work2.jpg",
+        p2_work3: "assets/p2_work3.jpg",
+        p2_work4: "assets/p2_work4.jpg",
+        p3_omonyi_red: "assets/p3_omonyi_red.jpg",
+        p3_omonyi_yellow: "assets/p3_omonyi_yellow.jpg",
+        p4_or1: "assets/p4_or1.jpg",
+        p4_or2: "assets/p4_or2.jpg",
+        p4_tv1: "assets/p4_tv1.jpg",
+        p4_tv2: "assets/p4_tv2.jpg",
+        p5_gamplong_vo: "assets/p5_gamplong_vo.jpg",
+        p5_tvri_vo: "assets/p5_tvri_vo.jpg",
+        p6_everest: "assets/p6_everest.jpg",
+        p6_vayluvblog: "assets/p6_vayluvblog.jpg",
+        p7_kkn_grid: "assets/p7_kkn_grid.jpg",
+        p7_kkn_phone: "assets/p7_kkn_phone.jpg",
+        p8_work1: "assets/p8_work1.jpg",
+        p8_work2: "assets/p8_work2.jpg",
+        p8_work3: "assets/p8_work3.jpg",
+        p8_work4: "assets/p8_work4.jpg",
+      };
 
-  const processSteps = [
-    {
-      num: "01",
-      title: "Discover & Listen",
-      sub: "Audience Research / Brief / Case Investigation",
-      desc: "Memahami audiens, tujuan brand, atau akar permasalahan pelanggan secara mendalam sebelum menyusun strategi komunikasi."
-    },
-    {
-      num: "02",
-      title: "Plan & Script",
-      sub: "Content Calendar / TV Scriptwriting / SOP Alignment",
-      desc: "Merancang struktur pesan, naskah visual, atau alur penyelesaian yang jelas, terstruktur, dan sesuai standar kualitas."
-    },
-    {
-      num: "03",
-      title: "Produce & Execute",
-      sub: "Video Editing / Live Direction / Case Resolution",
-      desc: "Eksekusi cepat dan teliti—baik saat mengedit 4 video harian, mengarahkan studio siaran, maupun menangani ratusan tiket global."
-    },
-    {
-      num: "04",
-      title: "Analyze & Report",
-      sub: "Audience Analytics / QA Standards / Weekly Report",
-      desc: "Mengevaluasi performa konten atau tingkat kepuasan pelanggan dan merangkumnya menjadi laporan mingguan yang mudah ditindaklanjuti."
-    }
-  ];
+      const projects = [
+        {
+          id: "proj-01",
+          num: "01",
+          category: "design",
+          categoryLabel: "Design & Photo",
+          title: "Poster Design — Short Movie & Tourism",
+          subtitle: "PALSU Short Movie & Come and Visit Danau Ranau",
+          mainImg: PORTO_IMG.p1_ranau,
+          sideImg: PORTO_IMG.p1_palsu,
+          mainCaption: "Tourism Advertising Poster — Come and Visit Danau Ranau",
+          sideCaption: "Short Movie Poster — PALSU (Cinematography Course)",
+          summary: "Designed promotional posters for university coursework: a monochrome short movie poster ('PALSU') for Cinematography and a destination advertising poster for Danau Ranau, South Sumatra.",
+          deliverables: ["Short Movie Poster (PALSU)", "Tourism Advertising Poster (Danau Ranau)", "Visual Hierarchy & Typography"],
+          tools: ["Canva", "Adobe Lightroom", "Visual Communication"],
+          metric: "2 Individual Posters",
+          works: [
+            {
+              title: "Come and Visit Danau Ranau",
+              tag: "Tourism Poster",
+              img: PORTO_IMG.p1_ranau,
+              desc: "Destination advertising poster for Danau Ranau, South Sumatra created for Tourism Communication Science."
+            },
+            {
+              title: "PALSU — Short Movie Poster",
+              tag: "Film Poster",
+              img: PORTO_IMG.p1_palsu,
+              desc: "Monochrome cinematic short movie promotional poster designed for Cinematography coursework."
+            }
+          ]
+        },
+        {
+          id: "proj-02",
+          num: "02",
+          category: "design",
+          categoryLabel: "Design & Photo",
+          title: "Human Interest Journalism Photography",
+          subtitle: "4-Frame Documentary Photo Series · Journalism Coursework",
+          mainImg: PORTO_IMG.p2_work1,
+          sideImg: PORTO_IMG.p2_work2,
+          mainCaption: "Human Interest Documentary — Traditional Craftsmanship",
+          sideCaption: "Human Interest Documentary — Local Artisans",
+          summary: "Captured candid 'Human Interest' photojournalism stories highlighting everyday resilience—from traditional clay brick-makers working over woodsmoke to local home bakers shaping dough.",
+          deliverables: ["4 Individual Documentary Frames", "Natural Lighting & Candid Framing", "Editorial Color Grading"],
+          tools: ["Digital Photography", "Adobe Lightroom", "Photojournalism"],
+          metric: "4 Documentary Works",
+          works: [
+            {
+              title: "Traditional Clay Brick-Maker",
+              tag: "Photojournalism",
+              img: PORTO_IMG.p2_work1,
+              desc: "Candid documentary frame capturing the smoky atmosphere of traditional clay brick production."
+            },
+            {
+              title: "Local Home Baker",
+              tag: "Photojournalism",
+              img: PORTO_IMG.p2_work2,
+              desc: "Close-up storytelling frame of hand-shaped bread dough prepared by a neighborhood artisan."
+            },
+            {
+              title: "Everyday Resilience I",
+              tag: "Documentary Portrait",
+              img: PORTO_IMG.p2_work3,
+              desc: "Human-interest street portrait emphasizing authentic expression and natural ambient light."
+            },
+            {
+              title: "Everyday Resilience II",
+              tag: "Documentary Portrait",
+              img: PORTO_IMG.p2_work4,
+              desc: "Observational documentary photograph highlighting community routines and craftsmanship."
+            }
+          ]
+        },
+        {
+          id: "proj-03",
+          num: "03",
+          category: "design",
+          categoryLabel: "Design & Photo",
+          title: "UMKM Food Promotional Banners (Omonyi)",
+          subtitle: "Commercial Stand Banners for Indomart UMKM",
+          mainImg: PORTO_IMG.p3_omonyi_red,
+          sideImg: PORTO_IMG.p3_omonyi_yellow,
+          mainCaption: "Omonyi Promotional Banner — Red Edition",
+          sideCaption: "Omonyi Menu Banner — Yellow Edition",
+          summary: "Created eye-catching vertical promotional food banners for 'Omonyi' (Indomart UMKM, Martapura Delivery), spotlighting menu items like Tteokbokki, Tomyam, and Bakso Buldak with clear pricing callouts.",
+          deliverables: ["2 Vertical Print & Stand Banners", "Menu & Price Callout Layout", "Brand Color & Product Cutouts"],
+          tools: ["Canva", "Commercial Layout", "Food Branding"],
+          metric: "2 Print-Ready Banners",
+          works: [
+            {
+              title: "Omonyi Promotional Banner — Red Edition",
+              tag: "Stand Banner",
+              img: PORTO_IMG.p3_omonyi_red,
+              desc: "Bold red retail stand banner highlighting the 'Only 12.000' value offer and delivery contact."
+            },
+            {
+              title: "Omonyi Menu Banner — Yellow Edition",
+              tag: "Menu Banner",
+              img: PORTO_IMG.p3_omonyi_yellow,
+              desc: "Warm yellow menu showcase featuring Tteokbokki (12k) and Tomyam (15k) with appetizing cutouts."
+            }
+          ]
+        },
+        {
+          id: "proj-04",
+          num: "04",
+          hasVideo: true,
+          mediaType: "TV News Editing",
+          mediaBadge: "2 YouTube Videos",
+          category: "video",
+          categoryLabel: "Video & Voice-Over",
+          title: "Video Editing — TV News Segments",
+          subtitle: "Broadcast News Interviews & Lower-Thirds (Yogyakarta & Sleman)",
+          mainImg: PORTO_IMG.p4_tv1,
+          sideImg: PORTO_IMG.p4_tv2,
+          mainCaption: "Yogyakarta TV News Interview Package",
+          sideCaption: "Sleman Field Interview Editing",
+          summary: "Edited broadcast-ready television news packages featuring on-site interviews across Yogyakarta and Sleman, complete with clean news lower-thirds, pacing cuts, and clear audio synchronization.",
+          deliverables: ["2 Broadcast News Interview Packages", "TV Lower-Thirds & Location Tags", "Dialogue Cleanup & Audio Sync"],
+          tools: ["CapCut", "VN Video Editor", "Broadcast Editing"],
+          metric: "2 Broadcast News Cuts",
+          works: [
+            {
+              title: "TV News Interview — Segment 01 (Yogyakarta)",
+              tag: "YouTube Video",
+              img: PORTO_IMG.p4_tv1,
+              embedType: "youtube",
+              embedUrl: "https://www.youtube.com/embed/sY3sB8Au0u4?rel=0",
+              videoUrl: "https://www.youtube.com/watch?v=sY3sB8Au0u4",
+              desc: "Broadcast television news interview package edited with standard lower-thirds and crisp audio."
+            },
+            {
+              title: "TV News Interview — Segment 02 (Sleman)",
+              tag: "YouTube Video",
+              img: PORTO_IMG.p4_tv2,
+              embedType: "youtube",
+              embedUrl: "https://www.youtube.com/embed/9Nb6lrKIlNM?rel=0",
+              videoUrl: "https://www.youtube.com/watch?v=9Nb6lrKIlNM",
+              desc: "Field reporting interview cut edited for television broadcast pacing and visual clarity."
+            }
+          ]
+        },
+        {
+          id: "proj-05",
+          num: "05",
+          hasVideo: true,
+          mediaType: "Beverage Ad",
+          mediaBadge: "2 Playable Videos",
+          category: "video",
+          categoryLabel: "Video & Voice-Over",
+          title: "Video Editing — Orenji Beverage Ad",
+          subtitle: "Creative Video Competition · Short-Form Brand Commercials",
+          mainImg: PORTO_IMG.p4_or1,
+          sideImg: PORTO_IMG.p4_or2,
+          mainCaption: "Orenji Beverage Commercial — Cut 01",
+          sideCaption: "Orenji Beverage Commercial — Cut 02",
+          summary: "Concepted, shot, and edited two refreshing short-form promotional commercials for beverage brand 'Orenji' for a creative video competition—highlighting fresh pouring shots, upbeat rhythm, and product appeal.",
+          deliverables: ["2 Short-Form Commercial Cuts", "Dynamic Product Transitions", "Upbeat Rhythm & Color Grading"],
+          tools: ["CapCut", "VN Video Editor", "Commercial Editing"],
+          metric: "2 Commercial Cuts · Competition",
+          works: [
+            {
+              title: "Orenji Beverage Ad — Commercial 01",
+              tag: "Google Drive Video",
+              img: PORTO_IMG.p4_or1,
+              embedType: "drive",
+              embedUrl: "https://drive.google.com/file/d/1EM8RuR7mx7TwMlfl3SdZ1ZcLpJvGpA-D/preview",
+              videoUrl: "https://drive.google.com/file/d/1EM8RuR7mx7TwMlfl3SdZ1ZcLpJvGpA-D/view",
+              desc: "Primary promotional reel showcasing Orenji's signature beverage with vibrant cuts and pacing."
+            },
+            {
+              title: "Orenji Beverage Ad — Commercial 02",
+              tag: "Google Drive Video",
+              img: PORTO_IMG.p4_or2,
+              embedType: "drive",
+              embedUrl: "https://drive.google.com/file/d/1hwPF5tbDdgb_8ZUnxdPKzo5K2oK8T_79/preview",
+              videoUrl: "https://drive.google.com/file/d/1hwPF5tbDdgb_8ZUnxdPKzo5K2oK8T_79/view",
+              desc: "Second creative video competition entry featuring citrus freshness transitions and crisp audio."
+            }
+          ]
+        },
+        {
+          id: "proj-06",
+          num: "06",
+          hasVideo: true,
+          mediaType: "Voice-Over",
+          mediaBadge: "3 Media Works",
+          category: "video",
+          categoryLabel: "Video & Voice-Over",
+          title: "Voice-Over Production & Broadcast Reels",
+          subtitle: "TVRI Yogyakarta (Jogja Hari Ini) & Tourism Narration",
+          mainImg: PORTO_IMG.p5_tvri_vo,
+          sideImg: PORTO_IMG.p5_gamplong_vo,
+          mainCaption: "TVRI Yogyakarta — Jogja Hari Ini News Reel Voice-Over",
+          sideCaption: "Studio Alam Gamplong Feature Voice-Over",
+          summary: "Delivered clear, expressive voice-overs for TVRI Yogyakarta's 'Jogja Hari Ini' news reels, Studio Alam Gamplong highlights, and scenic travel storytelling videos.",
+          deliverables: ["TVRI News Segment Voice-Over", "Studio Alam Gamplong Feature VO", "Google Drive Voice-Over Archive"],
+          tools: ["Voice-Over", "TV Scriptwriting", "Audio Pacing"],
+          metric: "TVRI Yogyakarta · 3 VO Works",
+          works: [
+            {
+              title: "Broadcast Voice-Over 01 — Instagram Video",
+              tag: "Instagram Video",
+              img: PORTO_IMG.p5_tvri_vo,
+              embedType: "instagram",
+              embedUrl: "https://www.instagram.com/tv/CirJgidD3zG/embed/",
+              videoUrl: "https://www.instagram.com/tv/CirJgidD3zG/?stkn=NGg0MnV6b2VseTZu",
+              desc: "Broadcast narration reel featuring clear articulation and television news cadence."
+            },
+            {
+              title: "Broadcast Voice-Over 02 — Instagram Reel",
+              tag: "Instagram Reel",
+              img: PORTO_IMG.p5_gamplong_vo,
+              embedType: "instagram",
+              embedUrl: "https://www.instagram.com/reel/DTDb1_SkmJN/embed/",
+              videoUrl: "https://www.instagram.com/reel/DTDb1_SkmJN/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA%3D%3D",
+              desc: "Storytelling voice-over reel highlighting local destinations with warm narrative pacing."
+            },
+            {
+              title: "Complete Voice-Over Archive",
+              tag: "Google Drive Folder",
+              embedType: "folder",
+              embedUrl: "https://drive.google.com/embeddedfolderview?id=181bTWRCogo7ZC-hJI1cjTqgd4tyxPyp8#grid",
+              videoUrl: "https://drive.google.com/drive/folders/181bTWRCogo7ZC-hJI1cjTqgd4tyxPyp8",
+              desc: "Full collection of broadcast voice-over recordings and narration clips stored in Google Drive."
+            }
+          ]
+        },
+        {
+          id: "proj-07",
+          num: "07",
+          mediaBadge: "TikTok Profile",
+          externalUrl: "https://www.tiktok.com/@vay_luvblog",
+          category: "content",
+          categoryLabel: "Content & Editorial",
+          title: "TikTok Content Creator — @Vay_luvblog",
+          subtitle: "Viral Yogyakarta Culinary & Hidden-Gem Tourism Content",
+          mainImg: PORTO_IMG.p6_vayluvblog,
+          sideImg: "",
+          mainCaption: "@Vay_luvblog — Yogyakarta Culinary & Tourism (668.0K & 180.2K Views)",
+          sideCaption: "",
+          summary: "Built and grew personal TikTok blog @Vay_luvblog spotlighting Yogyakarta culinary discoveries, cozy cafes, and local travel guides—reaching up to 668.0K and 180.2K organic views through engaging hooks and relatable storytelling.",
+          deliverables: ["Short-Form Culinary & Travel Reels", "Hook & Storytelling Scriptwriting", "Organic Audience Growth"],
+          tools: ["CapCut", "TikTok Studio", "Storytelling"],
+          metric: "668.0K & 180.2K Organic Views",
+          works: [
+            {
+              title: "@Vay_luvblog — Viral Culinary & Travel Feed",
+              tag: "TikTok Channel",
+              img: PORTO_IMG.p6_vayluvblog,
+              videoUrl: "https://www.tiktok.com/@vay_luvblog",
+              ctaLabel: "Visit @vay_luvblog on TikTok",
+              desc: "Personal TikTok channel showcasing Yogyakarta food spots and tourism gems, achieving 668.0K and 180.2K organic views."
+            }
+          ]
+        },
+        {
+          id: "proj-08",
+          num: "08",
+          hasVideo: true,
+          mediaType: "TikTok Brand",
+          mediaBadge: "3 Videos · 3 Slides",
+          externalUrl: "https://www.tiktok.com/@everestproject_",
+          category: "content",
+          categoryLabel: "Content & Editorial",
+          title: "TikTok Content Creator — @TheEverestProject",
+          subtitle: "Daily Laser-Cutting Product Campaigns & Social Media Management",
+          mainImg: PORTO_IMG.p6_everest,
+          sideImg: "",
+          mainCaption: "@everestproject_ — Laser-Cutting Product Content (57.8K Top Views)",
+          sideCaption: "",
+          summary: "Managed daily content planning (4 videos/day) across 2 product lines for laser-cutting brand Everest Project (@everestproject_), producing product showcase videos, photo carousels, and weekly analytics reports.",
+          deliverables: ["4 Videos/Day Content Calendar", "3 Featured TikTok Videos", "3 TikTok Photo Carousels"],
+          tools: ["CapCut", "TikTok Insights", "Content Planning"],
+          metric: "57.8K Views · 6 TikTok Works",
+          works: [
+            {
+              title: "Everest Project — TikTok Video 01",
+              tag: "TikTok Video",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/embed/v2/7281889869582880006",
+              videoUrl: "https://www.tiktok.com/@everestproject_/video/7281889869582880006?is_from_webapp=1&sender_device=pc",
+              desc: "Short-form laser-cutting product showcase video produced for @everestproject_."
+            },
+            {
+              title: "Everest Project — TikTok Video 02",
+              tag: "TikTok Video",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/embed/v2/7285231774672686341",
+              videoUrl: "https://www.tiktok.com/@everestproject_/video/7285231774672686341?_r=1&_t=ZS-9AEyUSU6Lrw",
+              desc: "Daily brand campaign video highlighting custom acrylic & laser-cut details."
+            },
+            {
+              title: "Everest Project — TikTok Video 03",
+              tag: "TikTok Video",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/embed/v2/7278227638710324485",
+              videoUrl: "https://www.tiktok.com/@everestproject_/video/7278227638710324485?_r=1&_t=ZS-9AEyRefMXC9",
+              desc: "Product storytelling reel crafted to drive engagement and inquiries."
+            },
+            {
+              title: "Everest Project — Photo Carousel 01",
+              tag: "TikTok Photo Slide",
+              img: PORTO_IMG.p6_everest,
+              videoUrl: "https://www.tiktok.com/@everestproject_/photo/7284139952105934085?is_from_webapp=1&sender_device=pc",
+              ctaLabel: "Open Photo Slide on TikTok",
+              desc: "Multi-slide TikTok photo post showcasing custom product designs (opens directly on TikTok)."
+            },
+            {
+              title: "Everest Project — Photo Carousel 02",
+              tag: "TikTok Photo Slide",
+              videoUrl: "https://www.tiktok.com/@everestproject_/photo/7278576775725141253?is_from_webapp=1&sender_device=pc",
+              ctaLabel: "Open Photo Slide on TikTok",
+              desc: "Swipeable product catalog carousel created for @everestproject_ TikTok audience."
+            },
+            {
+              title: "Everest Project — Photo Carousel 03",
+              tag: "TikTok Photo Slide",
+              videoUrl: "https://www.tiktok.com/@everestproject_/photo/7281943085884493062?is_from_webapp=1&sender_device=pc",
+              ctaLabel: "Open Photo Slide on TikTok",
+              desc: "Promotional photo slideshow highlighting custom gift ideas and product finishes."
+            }
+          ]
+        },
+        {
+          id: "proj-09",
+          num: "09",
+          category: "design",
+          categoryLabel: "Design & Photo",
+          title: "Instagram Feeds Design — @kkn.umby.21",
+          subtitle: "Publication, Documentation & Cohesive Grid System",
+          mainImg: PORTO_IMG.p7_kkn_grid,
+          sideImg: PORTO_IMG.p7_kkn_phone,
+          mainCaption: "@kkn.umby.21 — Daily Activity Documentation Grid",
+          sideCaption: "@kkn.umby.21 — Profile Feed & Team Structure Layout",
+          summary: "Served on the Publication & Documentation team for Universitas Mercu Buana Yogyakarta's Kuliah Kerja Nyata (KKN Kelompok 21), designing a cohesive Instagram feed, member introductions, and daily activity recap grids.",
+          deliverables: ["Cohesive 3-Column Instagram Grid", "Daily Activity Documentation Posts", "Team & Timeline Announcement Cards"],
+          tools: ["Canva", "Social Media Design", "Visual Documentation"],
+          metric: "2 Feed Systems · @kkn.umby.21",
+          works: [
+            {
+              title: "Daily Activity Documentation Grid",
+              tag: "Instagram Grid",
+              img: PORTO_IMG.p7_kkn_grid,
+              desc: "Cohesive 3-column Instagram feed documenting daily community service programs and events."
+            },
+            {
+              title: "Profile Feed & Team Structure",
+              tag: "Profile Layout",
+              img: PORTO_IMG.p7_kkn_phone,
+              desc: "Branded team introduction cards, program highlights, and consistent visual identity."
+            }
+          ]
+        },
+        {
+          id: "proj-10",
+          num: "10",
+          category: "content",
+          categoryLabel: "Content & Editorial",
+          title: "Content Writer & Editorial Design — Ruang Perubahan",
+          subtitle: "Visual Journalism & Narrative News Carousels",
+          mainImg: PORTO_IMG.p8_work1,
+          sideImg: PORTO_IMG.p8_work3,
+          mainCaption: "Ruang Perubahan — Environmental & Investigative Carousels",
+          sideCaption: "Ruang Perubahan — Legislation & National Policy Carousels",
+          summary: "Part of the Ruang Perubahan editorial team, researching verified current affairs (environmental conservation, legislation, and constitutional rulings) and transforming them into accessible narrative carousel posts.",
+          deliverables: ["Fact-Checked Narrative Copy", "4 Featured Editorial Carousels", "Headline & Visual Layout Editing"],
+          tools: ["Editorial Writing", "Research & Sourcing", "Canva"],
+          metric: "4 Editorial Carousels",
+          mediaBadge: "4 IG Carousels",
+          works: [
+            {
+              title: "Ruang Perubahan — Editorial Post 01",
+              tag: "Instagram Carousel",
+              img: PORTO_IMG.p8_work1,
+              embedType: "instagram",
+              embedUrl: "https://www.instagram.com/p/C5QzmfrPG7f/embed/",
+              videoUrl: "https://www.instagram.com/p/C5QzmfrPG7f/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA%3D%3D",
+              desc: "Researched and authored narrative news carousel published on Ruang Perubahan Instagram."
+            },
+            {
+              title: "Ruang Perubahan — Editorial Post 02",
+              tag: "Instagram Carousel",
+              img: PORTO_IMG.p8_work2,
+              embedType: "instagram",
+              embedUrl: "https://www.instagram.com/p/C5gQmQOvGpA/embed/",
+              videoUrl: "https://www.instagram.com/p/C5gQmQOvGpA/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA%3D%3D",
+              desc: "Fact-checked visual journalism summary designed for clear social media readability."
+            },
+            {
+              title: "Ruang Perubahan — Editorial Post 03",
+              tag: "Instagram Carousel",
+              img: PORTO_IMG.p8_work3,
+              embedType: "instagram",
+              embedUrl: "https://www.instagram.com/p/C5Fe2CUoSEa/embed/",
+              videoUrl: "https://www.instagram.com/p/C5Fe2CUoSEa/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA%3D%3D",
+              desc: "Accessible narrative breakdown of current affairs and public policy updates."
+            },
+            {
+              title: "Ruang Perubahan — Editorial Post 04",
+              tag: "Instagram Carousel",
+              img: PORTO_IMG.p8_work4,
+              embedType: "instagram",
+              embedUrl: "https://www.instagram.com/p/C6YoxWJvEJ0/embed/",
+              videoUrl: "https://www.instagram.com/p/C6YoxWJvEJ0/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA%3D%3D",
+              desc: "Civic journalism carousel translating complex national issues into digestible takeaways."
+            }
+          ]
+        }
+      ];
+      const certificates = [
+        {
+          id: "cert-kominfo",
+          title: "Scriptwriting for Television Production Program",
+          issuer: "Digitaltalent by KOMINFO",
+          date: "August 2023",
+          category: "Professional Certification",
+          details: "Completed national digital talent training focused on television program scriptwriting, broadcast storytelling structure, and production-ready rundown formatting.",
+          filename: "Helvany-Mutia-Certificate-KOMINFO-2023.html"
+        },
+        {
+          id: "cert-video",
+          title: "Favorite Winner — Video Contest",
+          issuer: "HMPHS - SI Universitas Mercu Buana Yogyakarta",
+          date: "August 2021",
+          category: "Competition Award",
+          details: "Awarded Favorite Winner for the creative video competition themed 'Restore The Morals Of The Nation's Successor'.",
+          filename: "Helvany-Mutia-Award-Video-Contest-2021.html"
+        },
+        {
+          id: "cert-english",
+          title: "English Skills Program",
+          issuer: "Global English Pare Course",
+          date: "November 2018",
+          category: "Language Course",
+          details: "Completed intensive English proficiency training covering Speaking, Pronunciation, Grammar, Vocabulary, Reading, Writing, and Listening.",
+          filename: "Helvany-Mutia-Certificate-Global-English-2018.html"
+        }
+      ];
 
-  // ================= TOAST HELPER =================
-  let toastTimer = null;
-  const toastEl = document.getElementById('toast');
-  const toastText = document.getElementById('toastText');
-  function showToast(msg) {
-    toastText.textContent = msg;
-    toastEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
-    }, 2800);
-  }
+      const processSteps = [
+        {
+          num: "01",
+          title: "Discover & Listen",
+          sub: "Audience Research / Policy Review / Empathy First",
+          desc: "Understanding user needs, platform policies, or audience intent thoroughly before crafting a communication strategy or case resolution."
+        },
+        {
+          num: "02",
+          title: "Plan & Script",
+          sub: "Content Calendar / TV Scriptwriting / SOP Alignment",
+          desc: "Structuring clear messages, visual storyboards, and SOP-compliant workflows so every deliverable stays accurate and on-brand."
+        },
+        {
+          num: "03",
+          title: "Produce & Execute",
+          sub: "Video Editing / Voice-Over / Global Case Resolution",
+          desc: "Executing with speed and precision—whether editing daily short-form videos, directing live broadcasts, or resolving high-volume global tickets."
+        },
+        {
+          num: "04",
+          title: "Analyze & Refine",
+          sub: "Low DSAT / Stable AHT / Weekly Analytics",
+          desc: "Tracking audience engagement, CSAT/DSAT, and handling time to continuously refine content impact and service quality."
+        }
+      ];
 
-  // ================= SCROLL-REVEAL OBSERVER (HP & DESKTOP) =================
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
+      // ================= TOAST HELPER =================
+      let toastTimer = null;
+      const toastEl = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 2800);
       }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 
-  document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
+      // ================= SCROLL-REVEAL OBSERVER =================
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
 
-  // ================= THEME SWITCHER =================
-  const themeBtns = document.querySelectorAll('[data-theme-btn]');
-  function applyTheme(theme) {
-    if (theme === 'lavender') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', theme);
-    }
-    themeBtns.forEach(btn => {
-      const active = btn.getAttribute('data-theme-btn') === theme;
-      btn.classList.toggle('ring-2', active);
-      btn.classList.toggle('scale-110', active);
-    });
-    try { localStorage.setItem('helvany_pastel_theme', theme); } catch (e) {}
-  }
-  themeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const t = btn.getAttribute('data-theme-btn');
-      applyTheme(t);
-      showToast(`Tema pastel diubah ke ${t.charAt(0).toUpperCase() + t.slice(1)}`);
-    });
-  });
-  try {
-    const savedTheme = localStorage.getItem('helvany_pastel_theme');
-    if (savedTheme) applyTheme(savedTheme);
-  } catch (e) {}
+      document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
 
-  // ================= ANIMATED MOBILE MENU =================
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  mobileMenuBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('is-open');
-  });
-  document.querySelectorAll('.mobile-nav-link').forEach(link => {
-    link.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
-  });
+      // ================= MOBILE MENU =================
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('is-open'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
+      });
 
-  // ================= HERO PHOTO UPLOADER =================
-  const photoInput = document.getElementById('heroPhotoInput');
-  const photoPreview = document.getElementById('heroPhotoPreview');
-  const photoPlaceholder = document.getElementById('heroPhotoPlaceholder');
-  const resetPhotoBtn = document.getElementById('resetPhotoBtn');
-  const uploadPhotoLabel = document.getElementById('uploadPhotoLabel');
-  const dropzone = document.getElementById('heroPhotoDropzone');
+      // ================= HERO PHOTO UPLOADER =================
+      const photoInput = document.getElementById('heroPhotoInput');
+      const photoPreview = document.getElementById('heroPhotoPreview');
+      const photoPlaceholder = document.getElementById('heroPhotoPlaceholder');
+      const resetPhotoBtn = document.getElementById('resetPhotoBtn');
+      const uploadPhotoLabel = document.getElementById('uploadPhotoLabel');
+      const dropzone = document.getElementById('heroPhotoDropzone');
 
-  function setHeroPhoto(dataUrl) {
-    photoPreview.src = dataUrl;
-    photoPreview.classList.remove('hidden');
-    photoPlaceholder.classList.add('hidden');
-    resetPhotoBtn.classList.remove('hidden');
-    uploadPhotoLabel.textContent = 'Ganti Foto';
-  }
+      function setHeroPhoto(dataUrl) {
+        photoPreview.src = dataUrl;
+        photoPreview.classList.remove('hidden');
+        photoPlaceholder.classList.add('hidden');
+        resetPhotoBtn.classList.remove('hidden');
+        uploadPhotoLabel.textContent = 'Change';
+      }
 
-  function handlePhotoFile(file) {
-    if (!file || !file.type.startsWith('image/')) {
-      showToast('Pilih file gambar (JPG, PNG, WebP)');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      setHeroPhoto(ev.target.result);
-      showToast('Foto profil berhasil dipasang di Hero!');
-    };
-    reader.readAsDataURL(file);
-  }
+      function handlePhotoFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please select an image file (JPG, PNG, or WebP)');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          setHeroPhoto(ev.target.result);
+          showToast('Profile photo updated in Hero!');
+        };
+        reader.readAsDataURL(file);
+      }
 
-  photoInput.addEventListener('change', (e) => {
-    if (e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
-  });
+      photoInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
+      });
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('ring-4', 'ring-purple-300');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('ring-4', 'ring-purple-300'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('ring-4', 'ring-purple-300');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]);
+      });
+      resetPhotoBtn.addEventListener('click', () => {
+        photoPreview.src = '';
+        photoPreview.classList.add('hidden');
+        photoPlaceholder.classList.remove('hidden');
+        resetPhotoBtn.classList.add('hidden');
+        uploadPhotoLabel.textContent = 'Upload';
+        photoInput.value = '';
+        showToast('Hero portrait reset');
+      });
 
-  dropzone.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    dropzone.classList.add('ring-4', 'ring-purple-300');
-  });
-  dropzone.addEventListener('dragleave', () => {
-    dropzone.classList.remove('ring-4', 'ring-purple-300');
-  });
-  dropzone.addEventListener('drop', (e) => {
-    e.preventDefault();
-    dropzone.classList.remove('ring-4', 'ring-purple-300');
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]);
-  });
+      // ================= IMAGE ZOOM LIGHTBOX =================
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
 
-  resetPhotoBtn.addEventListener('click', () => {
-    photoPreview.src = '';
-    photoPreview.classList.add('hidden');
-    photoPlaceholder.classList.remove('hidden');
-    resetPhotoBtn.classList.add('hidden');
-    uploadPhotoLabel.textContent = 'Upload Foto';
-    photoInput.value = '';
-    showToast('Foto profil dikembalikan ke slot default');
-  });
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption || '';
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      }
 
-  // ================= FANNED 3D CARDS (TAP + SWIPE DI HP) =================
-  const fanCards = Array.from(document.querySelectorAll('.fan-card'));
-  const fanStage = document.getElementById('fanStage');
-  let activeFanIdx = 1;
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
 
-  function setActiveFan(idx) {
-    activeFanIdx = (idx + fanCards.length) % fanCards.length;
-    fanCards.forEach((c, i) => c.classList.toggle('is-active', i === activeFanIdx));
-  }
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
 
-  fanCards.forEach((card, i) => {
-    card.addEventListener('click', () => setActiveFan(i));
-  });
+      // ================= IMPROVED HIGHLIGHTS FANNED 3D CAROUSEL =================
+      const fanCards = Array.from(document.querySelectorAll('.fan-card'));
+      const fanDots = Array.from(document.querySelectorAll('[data-fan-dot]'));
+      const fanStage = document.getElementById('fanStage');
+      let activeFanIdx = 1;
 
-  // Dukungan swipe jari kiri/kanan di HP
-  let touchStartX = 0;
-  fanStage.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-  fanStage.addEventListener('touchend', (e) => {
-    const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 36) {
-      setActiveFan(diff < 0 ? activeFanIdx + 1 : activeFanIdx - 1);
-    }
-  }, { passive: true });
+      function renderFan() {
+        const n = fanCards.length;
+        const leftIdx = (activeFanIdx - 1 + n) % n;
+        const rightIdx = (activeFanIdx + 1) % n;
+        fanCards.forEach((card, i) => {
+          if (i === activeFanIdx) card.setAttribute('data-rel', 'center');
+          else if (i === leftIdx) card.setAttribute('data-rel', 'left');
+          else if (i === rightIdx) card.setAttribute('data-rel', 'right');
+          else card.setAttribute('data-rel', 'hidden');
+        });
+        fanDots.forEach((dot, i) => {
+          const isAct = i === activeFanIdx;
+          dot.className = isAct
+            ? 'h-2 w-6 rounded-full bg-[#8B7CF6] transition-all'
+            : 'h-2 w-2 rounded-full bg-purple-200 hover:bg-purple-300 transition-all';
+        });
+      }
 
-  // ================= KINETIC SCROLL-REVEAL BIO =================
-  const kineticBioEl = document.getElementById('kineticBio');
-  kineticBioEl.innerHTML = bioTokens.map(tok => {
-    const cls = tok.type === 'accent' ? 'kinetic-word is-accent' : tok.type === 'coral' ? 'kinetic-word is-coral' : 'kinetic-word';
-    return `<span class="${cls}">${tok.text}</span> `;
-  }).join('');
-  const kineticWordEls = kineticBioEl.querySelectorAll('.kinetic-word');
+      function setActiveFan(idx) {
+        activeFanIdx = (idx + fanCards.length) % fanCards.length;
+        renderFan();
+      }
 
-  function updateScrollEffects() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    document.getElementById('scrollProgress').style.width = pct + '%';
+      fanCards.forEach((card, i) => {
+        card.addEventListener('click', () => {
+          if (i === activeFanIdx) {
+            const img = card.querySelector('img');
+            if (img) openLightbox(img.src, img.alt);
+          } else {
+            setActiveFan(i);
+          }
+        });
+      });
 
-    // Kinetic bio illumination (kalibrasi nyaman untuk layar HP & Desktop)
-    const rect = kineticBioEl.getBoundingClientRect();
-    const winH = window.innerHeight;
-    const start = winH * 0.92;
-    const end = winH * 0.25;
-    const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-    const litCount = Math.floor(progress * kineticWordEls.length);
-    kineticWordEls.forEach((el, idx) => {
-      el.classList.toggle('is-lit', idx <= litCount);
-    });
-  }
-  window.addEventListener('scroll', updateScrollEffects, { passive: true });
-  updateScrollEffects();
+      document.getElementById('fanPrevBtn').addEventListener('click', () => setActiveFan(activeFanIdx - 1));
+      document.getElementById('fanNextBtn').addEventListener('click', () => setActiveFan(activeFanIdx + 1));
+      fanDots.forEach((dot, i) => dot.addEventListener('click', () => setActiveFan(i)));
 
-  // ================= PROJECTS RENDER & FILTER =================
-  const projectsContainer = document.getElementById('projectsContainer');
-  const filterBtns = document.querySelectorAll('.filter-btn');
+      // Clean Horizontal Swipe Gesture (No conflict with vertical scrolling)
+      let startX = 0, startY = 0, isDragging = false;
+      fanStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        isDragging = true;
+      }, { passive: true });
 
-  function renderProjects(filter = 'all') {
-    const list = filter === 'all' ? dummyProjects : dummyProjects.filter(p => p.category === filter);
-    projectsContainer.innerHTML = list.map((p, idx) => `
-      <article class="stack-card rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-7 border border-white/10 shadow-2xl" style="--stack-idx:${idx}; background: var(--bg-dark-card);">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 sm:pb-5 border-b border-white/10">
-          <div class="flex items-center gap-3 sm:gap-4">
-            <span class="font-display font-extrabold text-3xl sm:text-5xl text-white/30">${p.num}</span>
-            <div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold" style="background:${p.accentBg}; color:${p.accentText};">${p.categoryLabel}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-white/75">Dummy</span>
+      fanStage.addEventListener('touchend', (e) => {
+        if (!isDragging || !e.changedTouches.length) return;
+        isDragging = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 28) {
+          setActiveFan(dx < 0 ? activeFanIdx + 1 : activeFanIdx - 1);
+        }
+      }, { passive: true });
+
+      renderFan();
+
+      // ================= KINETIC SCROLL-REVEAL BIO =================
+      const kineticBioEl = document.getElementById('kineticBio');
+      kineticBioEl.innerHTML = bioTokens.map(tok => {
+        const cls = tok.type === 'accent' ? 'kinetic-word is-accent' : tok.type === 'plum' ? 'kinetic-word is-coral' : 'kinetic-word';
+        return `<span class="${cls}">${tok.text}</span> `;
+      }).join('');
+      const kineticWordEls = kineticBioEl.querySelectorAll('.kinetic-word');
+
+      function updateScrollEffects() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        document.getElementById('scrollProgress').style.width = pct + '%';
+
+        const rect = kineticBioEl.getBoundingClientRect();
+        const winH = window.innerHeight;
+        const start = winH * 0.92;
+        const end = winH * 0.25;
+        const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+        const litCount = Math.floor(progress * kineticWordEls.length);
+        kineticWordEls.forEach((el, idx) => el.classList.toggle('is-lit', idx <= litCount));
+      }
+      window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      updateScrollEffects();
+
+      // ================= PROJECTS RENDER (Tap Card = Modal, Tap Image = Zoom Lightbox, No "View Project" or "Details") =================
+      const projectsContainer = document.getElementById('projectsContainer');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      function renderProjects(filter = 'all') {
+        const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+        projectsContainer.innerHTML = list.map((p, idx) => {
+          const workImgs = Array.isArray(p.works) ? p.works.filter(w => w.img) : [];
+          const mainImg = p.mainImg || (workImgs[0] && workImgs[0].img) || '';
+          const mainCap = p.mainCaption || p.title;
+          const secondImg = (workImgs[1] && workImgs[1].img) || p.sideImg || '';
+          const secondCap = (workImgs[1] && workImgs[1].title) || p.sideCaption || p.title;
+          const thirdImg = (workImgs[2] && workImgs[2].img) || '';
+          const thirdCap = (workImgs[2] && workImgs[2].title) || p.subtitle;
+
+          let mediaGridHtml = '';
+          if (secondImg && thirdImg) {
+            // 3+ visuals: 2 stacked left + 1 large right
+            mediaGridHtml = `
+              <div class="grid grid-cols-12 gap-2 sm:gap-2.5">
+                <div class="col-span-5 sm:col-span-4 flex flex-col gap-2 sm:gap-2.5">
+                  <div data-zoom-src="${secondImg}" data-zoom-caption="${secondCap}" class="zoom-trigger relative h-[94px] sm:h-[136px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
+                    <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500" />
+                  </div>
+                  <div data-zoom-src="${thirdImg}" data-zoom-caption="${thirdCap}" class="zoom-trigger relative h-[94px] sm:h-[136px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
+                    <img src="${thirdImg}" alt="${thirdCap}" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500" />
+                  </div>
+                </div>
+                <div data-zoom-src="${mainImg}" data-zoom-caption="${mainCap}" class="zoom-trigger col-span-7 sm:col-span-8 relative h-[196px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
+                  <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover group-hover/img:scale-[1.03] transition-transform duration-500" />
+                  <span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
+                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
               </div>
-              <h3 class="font-display font-extrabold text-lg sm:text-2xl text-white mt-1 leading-snug">${p.title}</h3>
+            `;
+          } else if (secondImg) {
+            // 2 visuals: clean asymmetric full-height 2-photo showcase (zero Highlight box)
+            mediaGridHtml = `
+              <div class="grid grid-cols-12 gap-2 sm:gap-2.5">
+                <div data-zoom-src="${secondImg}" data-zoom-caption="${secondCap}" class="zoom-trigger col-span-5 relative h-[196px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
+                  <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500" />
+                </div>
+                <div data-zoom-src="${mainImg}" data-zoom-caption="${mainCap}" class="zoom-trigger col-span-7 relative h-[196px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
+                  <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover group-hover/img:scale-[1.03] transition-transform duration-500" />
+                  <span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
+                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+              </div>
+            `;
+          } else {
+            // 1 visual: clean full-width rounded showcase
+            mediaGridHtml = `
+              <div data-zoom-src="${mainImg}" data-zoom-caption="${mainCap}" class="zoom-trigger relative h-[200px] sm:h-[282px] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#3E355C] border border-white/10 cursor-zoom-in group/img">
+                <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover group-hover/img:scale-[1.03] transition-transform duration-500" />
+                <span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
+                  <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            `;
+          }
+
+          return `
+          <article data-open-project="${p.id}" class="project-card stack-card group rounded-[2rem] sm:rounded-[2.35rem] p-3.5 sm:p-5 border border-purple-200/30 hover:border-purple-200/60 shadow-[0_22px_54px_rgba(24,18,44,0.45)] transition-all duration-300 cursor-pointer" style="--stack-idx:${idx}; background: #332B4C;">
+            <!-- Minimalist Header -->
+            <div class="flex items-center justify-between gap-3 mb-3 sm:mb-3.5 px-1">
+              <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                <span class="font-display font-black text-3xl sm:text-5xl text-white leading-none tracking-tighter shrink-0">${p.num}</span>
+                <div class="min-w-0">
+                  <p class="text-[8px] sm:text-[10px] font-medium uppercase tracking-[0.18em] text-purple-200/65 truncate">${p.categoryLabel}</p>
+                  <h3 class="font-display font-semibold uppercase tracking-[0.05em] text-xs sm:text-base md:text-lg text-white leading-tight mt-0.5 truncate">${p.title}</h3>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-3 sm:px-4 py-1.5 rounded-full border border-purple-200/40 group-hover:bg-white group-hover:text-[#27213B] text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-white/90 transition-all shrink-0">
+                View Project
+              </span>
             </div>
-          </div>
-          <button type="button" data-open-project="${p.id}" class="open-project-btn px-3.5 py-2 rounded-full text-xs font-bold border border-white/25 hover:bg-white hover:text-[#262135] active:scale-95 transition-all inline-flex items-center gap-1.5">
-            <span>View Project</span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
 
-        <div class="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4">
-          <div class="sm:col-span-5 grid grid-cols-2 sm:grid-cols-1 gap-3 sm:gap-4">
-            <div class="rounded-2xl overflow-hidden bg-white/5 p-3.5 sm:p-4 flex flex-col justify-between min-h-[96px] border border-white/10">
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-purple-200">Highlight Metric</span>
-              <p class="font-display font-bold text-sm sm:text-lg text-white mt-1.5">${p.metric}</p>
-            </div>
-            <div class="rounded-2xl overflow-hidden h-24 sm:h-32 border border-white/10 bg-white/5">
-              <img src="${p.sideImg1}" alt="${p.title} preview" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
-            </div>
-          </div>
-          <div class="sm:col-span-7 rounded-2xl overflow-hidden h-44 sm:h-64 border border-white/10 relative group bg-gradient-to-br from-purple-900/40 to-pink-900/30">
-            <img src="${p.mainImg}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
-            <div class="absolute inset-x-2.5 bottom-2.5 px-3 py-2 rounded-xl bg-black/55 backdrop-blur-md text-[11px] sm:text-xs text-white/90 flex items-center justify-between">
-              <span class="truncate">${p.subtitle}</span>
-              <span class="font-bold text-purple-200 shrink-0 ml-2">Detail →</span>
-            </div>
-          </div>
-        </div>
-      </article>
-    `).join('');
+            <!-- Pure Visual Bento (iOS Concentric Curves, Tight Spacing, Zero Highlight Box) -->
+            ${mediaGridHtml}
+          </article>
+        `;
+        }).join('');
+        if (window.lucide) lucide.createIcons();
 
-    if (window.lucide) lucide.createIcons();
-    document.querySelectorAll('.open-project-btn').forEach(btn => {
-      btn.addEventListener('click', () => openProjectModal(btn.getAttribute('data-open-project')));
-    });
-  }
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter');
-      filterBtns.forEach(b => {
-        const active = b === btn;
-        b.className = active
-          ? 'filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white text-[var(--bg-dark)] active:scale-95 transition-all'
-          : 'filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 text-white/80 hover:bg-white/20 active:scale-95 transition-all';
-      });
-      renderProjects(filter);
-    });
-  });
-  renderProjects('all');
-
-  // ================= PROJECT MODAL =================
-  const projectModal = document.getElementById('projectModal');
-  const projectModalContent = document.getElementById('projectModalContent');
-  function openProjectModal(id) {
-    const p = dummyProjects.find(item => item.id === id);
-    if (!p) return;
-    projectModalContent.innerHTML = `
-      <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:${p.accentBg}; color:${p.accentText};">${p.categoryLabel}</span>
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Contoh Dummy Project</span>
-      </div>
-      <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-[var(--ink-main)]">${p.title}</h3>
-      <p class="text-xs font-semibold text-[var(--ink-muted)] mt-1">${p.subtitle}</p>
-      <div class="w-full h-48 sm:h-56 rounded-2xl mt-5 overflow-hidden bg-gradient-to-br from-purple-100 to-pink-100 border border-black/5">
-        <img src="${p.mainImg}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
-      </div>
-      <p class="text-sm text-[var(--ink-muted)] mt-5 leading-relaxed">${p.summary}</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
-        <div class="p-4 rounded-2xl bg-[var(--bg-base)] border border-black/5">
-          <p class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Deliverables</p>
-          <ul class="space-y-1.5 text-xs font-medium text-[var(--ink-main)]">
-            ${p.deliverables.map(d => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>${d}</li>`).join('')}
-          </ul>
-        </div>
-        <div class="p-4 rounded-2xl bg-[var(--bg-base)] border border-black/5">
-          <p class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Tools &amp; Skills</p>
-          <div class="flex flex-wrap gap-1.5">
-            ${p.tools.map(t => `<span class="px-2.5 py-1 rounded-full bg-white border border-black/5 text-xs font-semibold">${t}</span>`).join('')}
-          </div>
-        </div>
-      </div>
-    `;
-    projectModal.classList.remove('hidden');
-    projectModal.classList.add('flex');
-    if (window.lucide) lucide.createIcons();
-  }
-
-  document.getElementById('closeProjectModal').addEventListener('click', () => {
-    projectModal.classList.add('hidden');
-    projectModal.classList.remove('flex');
-  });
-  projectModal.addEventListener('click', (e) => {
-    if (e.target === projectModal) {
-      projectModal.classList.add('hidden');
-      projectModal.classList.remove('flex');
-    }
-  });
-
-  // ================= MY PROCESS INTERACTIVE PILLS =================
-  const processListEl = document.getElementById('processList');
-  const processDetailTitle = document.getElementById('processDetailTitle');
-  const processDetailDesc = document.getElementById('processDetailDesc');
-  let activeProcessIdx = 2;
-
-  function renderProcess() {
-    processListEl.innerHTML = processSteps.map((step, idx) => `
-      <button type="button" data-proc-idx="${idx}" class="process-row w-full text-left px-4 sm:px-7 py-4 sm:py-5 rounded-3xl sm:rounded-full bg-white border border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 active:scale-[0.99] ${idx === activeProcessIdx ? 'is-active' : ''}">
-        <div class="flex items-center gap-3.5 sm:gap-5">
-          <span class="process-num w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-black/15 flex items-center justify-center font-display font-bold text-xs shrink-0">${step.num}</span>
-          <span class="font-display font-extrabold text-base sm:text-xl">${step.title}</span>
-        </div>
-        <span class="process-sub text-[11px] sm:text-xs font-medium text-[var(--ink-muted)] pl-12 sm:pl-0 sm:text-right">${step.sub}</span>
-      </button>
-    `).join('');
-
-    const activeStep = processSteps[activeProcessIdx];
-    processDetailTitle.textContent = `${activeStep.num} · ${activeStep.title}`;
-    processDetailDesc.textContent = activeStep.desc;
-
-    processListEl.querySelectorAll('.process-row').forEach(row => {
-      row.addEventListener('click', () => {
-        activeProcessIdx = Number(row.getAttribute('data-proc-idx'));
-        renderProcess();
-      });
-    });
-  }
-  renderProcess();
-
-  // ================= CV MODAL =================
-  const cvModal = document.getElementById('cvModal');
-  function openCvModal() {
-    cvModal.classList.remove('hidden');
-    cvModal.classList.add('flex');
-  }
-  ['heroCvBtn', 'expCvBtn', 'footerCvBtn'].forEach(id => {
-    document.getElementById(id).addEventListener('click', openCvModal);
-  });
-  document.getElementById('closeCvModal').addEventListener('click', () => {
-    cvModal.classList.add('hidden');
-    cvModal.classList.remove('flex');
-  });
-  cvModal.addEventListener('click', (e) => {
-    if (e.target === cvModal) {
-      cvModal.classList.add('hidden');
-      cvModal.classList.remove('flex');
-    }
-  });
-  document.getElementById('printCvBtn').addEventListener('click', () => window.print());
-
-  // ================= CONTACT MODAL =================
-  const contactModal = document.getElementById('contactModal');
-  const contactModalTag = document.getElementById('contactModalTag');
-  const senderTopic = document.getElementById('senderTopic');
-
-  function openContactModal(mode) {
-    if (mode === 'project') {
-      contactModalTag.textContent = 'Discuss a Project';
-      senderTopic.value = 'Content Creation';
-    } else {
-      contactModalTag.textContent = 'Send a Message';
-      senderTopic.value = 'General Message';
-    }
-    contactModal.classList.remove('hidden');
-    contactModal.classList.add('flex');
-  }
-
-  ['navContactBtn', 'heroContactBtn', 'footerMessageBtn'].forEach(id => {
-    document.getElementById(id).addEventListener('click', () => openContactModal('message'));
-  });
-  document.getElementById('footerDiscussBtn').addEventListener('click', () => openContactModal('project'));
-
-  document.getElementById('closeContactModal').addEventListener('click', () => {
-    contactModal.classList.add('hidden');
-    contactModal.classList.remove('flex');
-  });
-  contactModal.addEventListener('click', (e) => {
-    if (e.target === contactModal) {
-      contactModal.classList.add('hidden');
-      contactModal.classList.remove('flex');
-    }
-  });
-
-  document.getElementById('contactForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('senderName').value.trim();
-    contactModal.classList.add('hidden');
-    contactModal.classList.remove('flex');
-    e.target.reset();
-    showToast(`Terima kasih, ${name}! Pesan prototype terkirim ke Helvany.`);
-  });
-
-  // ================= COPY TO CLIPBOARD & SOCIAL =================
-  document.querySelectorAll('.copy-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const text = btn.getAttribute('data-copy');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(`Berhasil disalin: ${text}`)).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.addEventListener('click', () => openProjectModal(card.getAttribute('data-open-project')));
+        });
+        document.querySelectorAll('.zoom-trigger').forEach(el => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLightbox(el.getAttribute('data-zoom-src'), el.getAttribute('data-zoom-caption'));
+          });
+        });
       }
-    });
-  });
 
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); showToast(`Berhasil disalin: ${text}`); }
-    catch (err) { showToast(`Kontak: ${text}`); }
-    document.body.removeChild(ta);
-  }
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white text-[var(--bg-dark)] active:scale-95 transition-all'
+              : 'filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 text-purple-100 hover:bg-white/20 active:scale-95 transition-all';
+          });
+          renderProjects(filter);
+        });
+      });
+      renderProjects('all');
 
-  document.querySelectorAll('.social-placeholder-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const platform = btn.getAttribute('data-platform');
-      showToast(`Tautan ${platform} siap dihubungkan ke akun asli Helvany`);
+      // ================= DEDICATED PROJECT DETAIL TAB / VIEW + PLAYABLE VIDEO PLAYER =================
+      const homeView = document.getElementById('homeView');
+      const projectDetailView = document.getElementById('projectDetailView');
+      const projectDetailBody = document.getElementById('projectDetailBody');
+      const projectModal = document.getElementById('projectModal');
+      let currentProjectIdx = 0;
+      let reelTimer = null;
+      let reelPlaying = false;
+      let reelProgress = 0;
+      const uploadedVideos = {};
+
+      function stopReelTimer() {
+        if (reelTimer) {
+          clearInterval(reelTimer);
+          reelTimer = null;
+        }
+        reelPlaying = false;
+      }
+
+      function closeProjectView(scrollToTarget = true, targetId = 'projects') {
+        stopReelTimer();
+        closeAllDetailIframes();
+        projectDetailView.classList.add('view-fade-out');
+        setTimeout(() => {
+          projectDetailView.classList.add('hidden');
+          projectDetailView.classList.remove('view-fade-out');
+          homeView.classList.add('view-fade-out');
+          homeView.classList.remove('hidden');
+          if (scrollToTarget) {
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'instant' });
+            } else {
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+          }
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              homeView.classList.remove('view-fade-out');
+              updateScrollEffects();
+            });
+          });
+        }, 190);
+      }
+
+      function formatSec(sec) {
+        const s = Math.floor(sec);
+        return `0:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      function closeAllDetailIframes() {
+        projectDetailBody.querySelectorAll('iframe').forEach(fr => {
+          fr.src = 'about:blank';
+        });
+      }
+
+      function openProjectModal(id) {
+        const idx = projects.findIndex(item => item.id === id);
+        if (idx === -1) return;
+        stopReelTimer();
+        closeAllDetailIframes();
+        currentProjectIdx = idx;
+        const p = projects[idx];
+        const works = Array.isArray(p.works) ? p.works : [];
+
+        const counterEl = document.getElementById('projectDetailCounter');
+        if (counterEl) counterEl.textContent = `Project ${p.num} / ${projects.length}`;
+
+        const renderWorkMedia = (w, wIdx) => {
+          if (w.embedType === 'drive') {
+            return `
+              <div class="relative aspect-video bg-black overflow-hidden">
+                <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              </div>
+            `;
+          }
+          if (w.embedType === 'youtube') {
+            return `
+              <div id="ytWrap-${wIdx}" class="relative aspect-video bg-[#161024] overflow-hidden group">
+                <img src="${w.img}" alt="${w.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20 flex flex-col items-center justify-center p-4 text-center gap-3">
+                  <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="w-16 h-16 rounded-full bg-[#FF0000] hover:bg-[#DC2626] text-white shadow-2xl flex items-center justify-center active:scale-95 transition-all" aria-label="Watch on YouTube">
+                    <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                  </a>
+                  <div class="flex flex-wrap items-center justify-center gap-2">
+                    <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-md transition-all">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                      <span>Watch on YouTube</span>
+                    </a>
+                    <button type="button" data-yt-inline="${wIdx}" data-yt-src="${w.embedUrl}" class="yt-inline-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs font-bold border border-white/20 transition-all">
+                      <i data-lucide="monitor-play" class="w-3.5 h-3.5"></i>
+                      <span>Try Inline Player</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          if (w.embedType === 'instagram') {
+            return `
+              <div class="relative h-[480px] sm:h-[520px] bg-white overflow-hidden">
+                <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+              </div>
+            `;
+          }
+          if (w.embedType === 'folder') {
+            return `
+              <div class="relative h-[400px] sm:h-[440px] bg-white overflow-hidden">
+                <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0"></iframe>
+              </div>
+            `;
+          }
+          if (w.embedType === 'tiktok') {
+            return `
+              <div class="relative h-[540px] sm:h-[580px] bg-[#120D1D] flex justify-center overflow-hidden">
+                <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="encrypted-media;" allowfullscreen></iframe>
+              </div>
+            `;
+          }
+          if (w.img) {
+            return `
+              <div data-modal-zoom="${w.img}" data-modal-cap="${w.title} — ${w.desc}" class="modal-zoom-img relative h-72 sm:h-80 bg-[#F6F3FC] p-4 flex items-center justify-center overflow-hidden cursor-zoom-in group">
+                <img src="${w.img}" alt="${w.title}" class="max-w-full max-h-full object-contain rounded-xl group-hover:scale-[1.03] transition-transform duration-500 shadow-sm" />
+                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#1D162E]/75 text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                </span>
+              </div>
+            `;
+          }
+          return `
+            <div class="p-6 bg-[#FAF8FF] flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background: var(--accent-primary-soft); color: var(--accent-primary);">
+                  <i data-lucide="images" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-[var(--ink-main)]">TikTok Photo Slideshow</p>
+                  <p class="text-xs text-[var(--ink-muted)]">Swipeable photo carousel on @everestproject_</p>
+                </div>
+              </div>
+              <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shrink-0 transition-all">
+                <span>${w.ctaLabel || 'Open'}</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          `;
+        };
+
+        const workColsClass = works.length === 1
+          ? 'grid-cols-1 max-w-2xl mx-auto'
+          : (works.some(w => w.embedType === 'tiktok' || w.embedType === 'instagram' || w.embedType === 'folder')
+              ? 'grid-cols-1 lg:grid-cols-2'
+              : 'grid-cols-1 md:grid-cols-2');
+
+        projectDetailBody.innerHTML = `
+          <div class="space-y-8">
+            <!-- Structured Project Header & Overview Card -->
+            <div class="p-6 sm:p-8 rounded-[2rem] bg-white border border-purple-100 shadow-sm space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-primary-soft); color: var(--accent-primary);">${p.categoryLabel}</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#F8F6FC] border border-purple-100 text-[var(--ink-main)]">Project ${p.num}</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-mint-soft); color: #166534;">${p.metric}</span>
+                  </div>
+                  <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-[var(--ink-main)] leading-tight">${p.title}</h1>
+                  <p class="text-sm sm:text-base font-medium text-[var(--ink-muted)] mt-1.5">${p.subtitle}</p>
+                </div>
+                ${p.externalUrl ? `
+                  <a href="${p.externalUrl}" target="_blank" rel="noopener noreferrer" class="self-start inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#1D162E] hover:opacity-90 text-white text-xs font-bold shadow-sm shrink-0 transition-all">
+                    <span>Visit Profile</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>
+                ` : ''}
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-5 border-t border-purple-100">
+                <div class="lg:col-span-7">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-primary)] mb-2">Project Overview</p>
+                  <p class="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed">${p.summary}</p>
+                </div>
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                  <div class="p-4 rounded-2xl bg-[#FAF8FF] border border-purple-100">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Deliverables</p>
+                    <ul class="space-y-1.5 text-xs sm:text-sm font-medium text-[var(--ink-main)]">
+                      ${p.deliverables.map(d => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8B7CF6] mt-1.5 shrink-0"></span><span>${d}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-[#FAF8FF] border border-purple-100">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Tools &amp; Skills</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${p.tools.map(t => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-purple-100 text-[#5B21B6]">${t}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Per-Work Showcase ("Per Karya") -->
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">Individual Works Showcase</p>
+                  <h2 class="font-display font-extrabold text-xl sm:text-2xl text-[var(--ink-main)] mt-0.5">${works.length} ${works.length > 1 ? 'Works' : 'Work'} in This Project</h2>
+                </div>
+              </div>
+
+              <div class="grid ${workColsClass} gap-6">
+                ${works.map((w, wIdx) => `
+                  <article class="rounded-3xl overflow-hidden bg-white border border-purple-100 shadow-sm flex flex-col ${w.embedType === 'folder' && works.length % 2 === 1 ? 'lg:col-span-2' : ''}">
+                    <!-- Per-Work Header -->
+                    <div class="px-5 py-4 border-b border-purple-100 flex items-center justify-between gap-3 bg-[#FCFBFD]">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EDE6FF] text-[#5B21B6]">Work 0${wIdx + 1}</span>
+                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCE7F3] text-[#9D174D]">${w.tag}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-[var(--ink-main)] mt-1.5 leading-snug">${w.title}</h3>
+                      </div>
+                      ${w.videoUrl ? `
+                        <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${w.title}" class="w-9 h-9 rounded-full bg-white border border-purple-200 hover:bg-[var(--accent-primary)] hover:text-white text-[var(--accent-primary)] flex items-center justify-center shrink-0 transition-all shadow-xs">
+                          <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                      ` : ''}
+                    </div>
+
+                    <!-- Per-Work Media / Visual -->
+                    ${renderWorkMedia(w, wIdx)}
+
+                    <!-- Per-Work Description & CTA -->
+                    <div class="px-5 py-4 bg-white border-t border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-auto">
+                      <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">${w.desc}</p>
+                      ${w.img && w.videoUrl && !w.embedType ? `
+                        <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shrink-0 transition-all">
+                          <span>${w.ctaLabel || 'Open Link'}</span>
+                          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                      ` : ''}
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        homeView.classList.add('hidden');
+        projectDetailView.classList.add('view-fade-out');
+        projectDetailView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            projectDetailView.classList.remove('view-fade-out');
+          });
+        });
+        if (window.lucide) lucide.createIcons();
+
+        // Bind Lightbox Zoom on Gallery Images
+        projectDetailBody.querySelectorAll('.modal-zoom-img').forEach(el => {
+          el.addEventListener('click', () => openLightbox(el.getAttribute('data-modal-zoom'), el.getAttribute('data-modal-cap')));
+        });
+
+        // Bind Inline YouTube Switcher (avoids Error 153 by default while allowing 1-click inline playback)
+        projectDetailBody.querySelectorAll('.yt-inline-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const wIdx = btn.getAttribute('data-yt-inline');
+            const ytSrc = btn.getAttribute('data-yt-src');
+            const wrap = document.getElementById(`ytWrap-${wIdx}`);
+            if (wrap && ytSrc) {
+              wrap.innerHTML = `<iframe src="${ytSrc}" title="YouTube Video" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+            }
+          });
+        });
+      }
+      document.getElementById('backToPortfolioBtn').addEventListener('click', () => closeProjectView(true));
+      document.getElementById('prevProjectBtn').addEventListener('click', () => {
+        const prevIdx = (currentProjectIdx - 1 + projects.length) % projects.length;
+        openProjectModal(projects[prevIdx].id);
+      });
+      document.getElementById('nextProjectBtn').addEventListener('click', () => {
+        const nextIdx = (currentProjectIdx + 1) % projects.length;
+        openProjectModal(projects[nextIdx].id);
+      });
+
+      // Clicking any top nav link while inside Project Detail View transitions smoothly directly to the target section
+      document.querySelectorAll('header a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (!projectDetailView.classList.contains('hidden')) {
+            e.preventDefault();
+            const href = link.getAttribute('href') || '#hero';
+            const targetId = href.replace(/^#/, '');
+            if (typeof mobileMenu !== 'undefined' && mobileMenu) {
+              mobileMenu.classList.remove('open');
+            }
+            closeProjectView(true, targetId);
+          }
+        });
+      });
+
+      document.getElementById('closeProjectModal').addEventListener('click', () => {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      });
+
+      // ================= MY PROCESS (Starts Highlighted at Step 01) =================
+      const processListEl = document.getElementById('processList');
+      const processDetailTitle = document.getElementById('processDetailTitle');
+      const processDetailDesc = document.getElementById('processDetailDesc');
+      let activeProcessIdx = 0;
+
+      function renderProcess() {
+        processListEl.innerHTML = processSteps.map((step, idx) => `
+          <button type="button" data-proc-idx="${idx}" class="process-row w-full text-left px-4 sm:px-7 py-4 sm:py-5 rounded-3xl sm:rounded-full bg-white border border-purple-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 active:scale-[0.99] ${idx === activeProcessIdx ? 'is-active' : ''}">
+            <div class="flex items-center gap-3.5 sm:gap-5">
+              <span class="process-num w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-purple-200 flex items-center justify-center font-display font-bold text-xs shrink-0">${step.num}</span>
+              <span class="font-display font-extrabold text-base sm:text-xl">${step.title}</span>
+            </div>
+            <span class="process-sub text-[11px] sm:text-xs font-medium text-[var(--ink-muted)] pl-12 sm:pl-0 sm:text-right">${step.sub}</span>
+          </button>
+        `).join('');
+
+        const activeStep = processSteps[activeProcessIdx];
+        processDetailTitle.textContent = `${activeStep.num} · ${activeStep.title}`;
+        processDetailDesc.textContent = activeStep.desc;
+
+        processListEl.querySelectorAll('.process-row').forEach(row => {
+          row.addEventListener('click', () => {
+            activeProcessIdx = Number(row.getAttribute('data-proc-idx'));
+            renderProcess();
+          });
+        });
+      }
+      renderProcess();
+
+      // ================= CLICKABLE CERTIFICATES (Preview & Download) =================
+      const certListEl = document.getElementById('certList');
+      const certModal = document.getElementById('certModal');
+      const certModalContent = document.getElementById('certModalContent');
+      let currentCert = null;
+
+      certListEl.innerHTML = certificates.map(c => `
+        <button type="button" data-cert-id="${c.id}" class="cert-item w-full text-left p-3.5 rounded-2xl bg-[var(--bg-base)] hover:bg-[#EDE6FF]/70 border border-transparent hover:border-purple-200 transition-all flex items-center justify-between gap-3 active:scale-[0.99]">
+          <div>
+            <p class="font-bold text-[var(--ink-main)] leading-snug">${c.issuer} <span class="font-normal text-[var(--ink-muted)]">(${c.date})</span></p>
+            <p class="text-xs text-[var(--ink-muted)] mt-0.5">${c.title}</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-white border border-purple-200/70 flex items-center justify-center shrink-0">
+            <i data-lucide="eye" class="w-3.5 h-3.5 text-[var(--accent-primary)]"></i>
+          </span>
+        </button>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+
+      function openCertModal(id) {
+        const c = certificates.find(item => item.id === id);
+        if (!c) return;
+        currentCert = c;
+        certModalContent.innerHTML = `
+          <div class="rounded-3xl p-6 sm:p-8 text-center border-2 border-purple-200 relative overflow-hidden" style="background: linear-gradient(150deg, #FAF7FF 0%, #EDE6FF 55%, #FFFFFF 100%);">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white text-[var(--accent-primary)] shadow-sm">${c.category}</span>
+            <p class="text-xs font-semibold uppercase tracking-widest text-[var(--ink-muted)] mt-5">Certificate of Achievement</p>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-[var(--ink-main)] mt-2">Helvany Mutia</h3>
+            <p class="text-sm font-bold text-[var(--accent-primary)] mt-3">${c.title}</p>
+            <p class="text-xs font-semibold text-[var(--ink-muted)] mt-1">${c.issuer} · ${c.date}</p>
+            <p class="text-xs text-[var(--ink-muted)] mt-4 max-w-md mx-auto leading-relaxed">${c.details}</p>
+          </div>
+        `;
+        certModal.classList.remove('hidden');
+        certModal.classList.add('flex');
+      }
+
+      document.querySelectorAll('.cert-item').forEach(btn => {
+        btn.addEventListener('click', () => openCertModal(btn.getAttribute('data-cert-id')));
+      });
+
+      document.getElementById('closeCertModal').addEventListener('click', () => {
+        certModal.classList.add('hidden');
+        certModal.classList.remove('flex');
+      });
+      certModal.addEventListener('click', (e) => {
+        if (e.target === certModal) {
+          certModal.classList.add('hidden');
+          certModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('downloadCertBtn').addEventListener('click', () => {
+        if (!currentCert) return;
+        const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${currentCert.title}</title><style>body{font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#FAF7FF;margin:0;padding:24px}.card{max-width:680px;width:100%;background:#fff;border:3px solid #7C5CE6;border-radius:24px;padding:48px;text-align:center}h1{color:#211936;margin:16px 0 8px}h2{color:#7C5CE6;font-size:18px;margin:8px 0}p{color:#5F547A;font-size:14px;line-height:1.6}</style></head><body><div class="card"><p style="text-transform:uppercase;letter-spacing:2px;font-weight:700">${currentCert.category}</p><h1>Helvany Mutia</h1><h2>${currentCert.title}</h2><p><strong>${currentCert.issuer}</strong> — ${currentCert.date}</p><p>${currentCert.details}</p></div></body></html>`;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = currentCert.filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Certificate downloaded (${currentCert.filename})`);
+      });
+
+      // ================= CV MODAL (Download Only) =================
+      const cvModal = document.getElementById('cvModal');
+      function openCvModal() {
+        cvModal.classList.remove('hidden');
+        cvModal.classList.add('flex');
+      }
+      ['heroCvBtn', 'expCvBtn', 'footerCvBtn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', openCvModal);
+      });
+      document.getElementById('closeCvModal').addEventListener('click', () => {
+        cvModal.classList.add('hidden');
+        cvModal.classList.remove('flex');
+      });
+      cvModal.addEventListener('click', (e) => {
+        if (e.target === cvModal) {
+          cvModal.classList.add('hidden');
+          cvModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('downloadCvBtn').addEventListener('click', () => {
+        const cvBody = document.getElementById('cvContentBody').innerHTML;
+        const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Helvany Mutia - CV 2026</title><style>body{font-family:Arial,sans-serif;max-width:780px;margin:32px auto;padding:0 24px;color:#1e293b;line-height:1.5}h3{margin:0;font-size:22px}h4{margin:18px 0 6px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}p{margin:4px 0;font-size:12px}</style></head><body>${cvBody}</body></html>`;
+        const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Helvany-Mutia-CV-2026.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('CV downloaded (Helvany-Mutia-CV-2026.html)');
+      });
+
+      // ================= CONTACT MODAL =================
+      const contactModal = document.getElementById('contactModal');
+      function openContactModal() {
+        contactModal.classList.remove('hidden');
+        contactModal.classList.add('flex');
+      }
+      ['navContactBtn', 'heroContactBtn', 'footerMessageBtn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', openContactModal);
+      });
+      document.getElementById('closeContactModal').addEventListener('click', () => {
+        contactModal.classList.add('hidden');
+        contactModal.classList.remove('flex');
+      });
+      contactModal.addEventListener('click', (e) => {
+        if (e.target === contactModal) {
+          contactModal.classList.add('hidden');
+          contactModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const message = document.getElementById('senderMessage').value.trim();
+        const text = `Hello Helvany, I am ${name} (${email}).%0A%0A${encodeURIComponent(message)}`;
+        window.open(`https://wa.me/6281368689492?text=${text}`, '_blank', 'noopener,noreferrer');
+        contactModal.classList.add('hidden');
+        contactModal.classList.remove('flex');
+        e.target.reset();
+        showToast('Opening WhatsApp with your message...');
+      });
+
+      document.getElementById('sendEmailBtn').addEventListener('click', () => {
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const message = document.getElementById('senderMessage').value.trim();
+        if (!name || !email || !message) {
+          showToast('Please fill in your name, email, and message first.');
+          return;
+        }
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(`Hello Helvany,\n\n${message}\n\nBest regards,\n${name}\nReply-to: ${email}`);
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=helvanyymutia@gmail.com&su=${subject}&body=${body}`;
+        const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        if (!opened) {
+          window.location.href = `mailto:helvanyymutia@gmail.com?subject=${subject}&body=${body}`;
+        }
+        contactModal.classList.add('hidden');
+        contactModal.classList.remove('flex');
+        document.getElementById('contactForm').reset();
+        showToast('Opening Gmail compose with your message...');
+      });
     });
-  });
-});
