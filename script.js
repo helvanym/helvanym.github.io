@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
           navProjects: 'Proyek',
           navContact: 'Kontak',
           navContactBtn: 'Hubungi Saya',
-          heroHeadline: 'HALO. SAYA HEL<span style="color: var(--accent-primary);">VANY</span><br />MUTIA',
+          heroHeadline: '<span class="block text-[clamp(2.05rem,8.2vw,4.75rem)] lg:text-[clamp(3.8rem,7.4vw,5.75rem)] leading-[0.96] lg:leading-[0.92]">HALO. SAYA<br class="lg:hidden" /><span class="hidden lg:inline"> </span><span class="whitespace-nowrap lg:whitespace-normal">HEL<span style="color: var(--accent-primary);">VANY</span><br class="hidden lg:inline" /><span class="lg:hidden"> </span>MUTIA</span></span>',
           badge1: 'Layanan Pelanggan',
           badge2: 'Pengisi Suara',
           badge3: 'Penyiaran',
@@ -301,9 +301,9 @@ document.addEventListener('DOMContentLoaded', () => {
           title: 'Desain Feed Instagram — @kknumby.21',
           cat: 'Desain & Foto',
           subtitle: 'Identitas Visual & Dokumentasi Program KKN',
-          summary: 'Merancang tampilan feed Instagram yang rapi, serasi, dan informatif untuk mendokumentasikan seluruh rangkaian kegiatan pengabdian masyarakat KKN Universitas Mercu Buana Yogyakarta.',
-          metric: 'Desain Grid Terpadu',
-          deliverables: ['Desain Grid Instagram Terpadu', 'Template Informasi & Dokumentasi', 'Palet Warna Konsisten']
+          summary: 'Bertugas di tim Publikasi & Dokumentasi KKN Kelompok 21 Universitas Mercu Buana Yogyakarta dengan merancang Daily Activity Documentation Grid 3 kolom yang serasi untuk mendokumentasikan rangkaian kegiatan harian dan program pengabdian masyarakat, sekaligus menata Profile Feed & Team Structure yang memuat kartu pengenalan anggota tim, sorotan program, serta identitas visual yang konsisten.',
+          metric: 'Feed IG Langsung · @kknumby.21',
+          deliverables: ['Daily Activity Documentation Grid (3 Kolom)', 'Profile Feed & Struktur Tim', 'Identitas Visual & Palet Warna Konsisten']
         },
         'proj-11': {
           title: 'Penulis Konten & Editorial — Ruang Perubahan',
@@ -368,19 +368,12 @@ document.addEventListener('DOMContentLoaded', () => {
         p3_omonyi_red: "assets/p3_omonyi_red.jpg",
         p3_omonyi_yellow: "assets/p3_omonyi_yellow.jpg",
         p4_or1: "assets/p4_or1.jpg",
-        p4_or2: "assets/p4_or2.jpg",
         p4_tv1: "assets/p4_tv1.jpg",
-        p4_tv2: "assets/p4_tv2.jpg",
-        p5_gamplong_vo: "assets/p5_gamplong_vo.jpg",
         p5_tvri_vo: "assets/p5_tvri_vo.jpg",
         p6_everest: "assets/p6_everest.jpg",
         p6_vayluvblog: "assets/p6_vayluvblog.jpg",
         p7_kkn_grid: "assets/p7_kkn_grid.jpg",
-        p7_kkn_phone: "assets/p7_kkn_phone.jpg",
         p8_work1: "assets/p8_work1.jpg",
-        p8_work2: "assets/p8_work2.jpg",
-        p8_work3: "assets/p8_work3.jpg",
-        p8_work4: "assets/p8_work4.jpg",
       };
 
       const projects = [
@@ -524,7 +517,6 @@ document.addEventListener('DOMContentLoaded', () => {
           subtitle: "Broadcast News Interviews & Lower-Thirds (Yogyakarta & Sleman)",
           mainImg: "https://i.ytimg.com/vi/sY3sB8Au0u4/mqdefault.jpg",
           fallbackImg: PORTO_IMG.p4_tv1,
-          sideImg: PORTO_IMG.p4_tv2,
           mainCaption: "Yogyakarta TV News Interview Package",
           sideCaption: "Sleman Field Interview Editing",
           summary: "Edited broadcast-ready television news packages featuring on-site interviews across Yogyakarta and Sleman, complete with clean news lower-thirds, pacing cuts, and clear audio synchronization.",
@@ -563,7 +555,6 @@ document.addEventListener('DOMContentLoaded', () => {
           title: "Video Editing — Orenji Beverage Ad",
           subtitle: "Creative Video Competition · Short-Form Brand Commercials",
           mainImg: PORTO_IMG.p4_or1,
-          sideImg: PORTO_IMG.p4_or2,
           mainCaption: "Orenji Beverage Commercial — Cut 01",
           sideCaption: "Orenji Beverage Commercial — Cut 02",
           summary: "Concepted, shot, and edited two refreshing short-form promotional commercials for beverage brand 'Orenji' for a creative video competition—highlighting fresh pouring shots, upbeat rhythm, and product appeal.",
@@ -583,7 +574,6 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               title: "Orenji Beverage Ad — Commercial 02",
               tag: "Google Drive Video",
-              img: PORTO_IMG.p4_or2,
               embedType: "drive",
               embedUrl: "https://drive.google.com/file/d/1hwPF5tbDdgb_8ZUnxdPKzo5K2oK8T_79/preview",
               videoUrl: "https://drive.google.com/file/d/1hwPF5tbDdgb_8ZUnxdPKzo5K2oK8T_79/view",
@@ -602,7 +592,6 @@ document.addEventListener('DOMContentLoaded', () => {
           title: "Voice-Over Production & Broadcast Reels",
           subtitle: "TVRI Yogyakarta (Jogja Hari Ini) & Tourism Narration",
           mainImg: PORTO_IMG.p5_tvri_vo,
-          sideImg: PORTO_IMG.p5_gamplong_vo,
           mainCaption: "TVRI Yogyakarta — Jogja Hari Ini News Reel Voice-Over",
           sideCaption: "Studio Alam Gamplong Feature Voice-Over",
           summary: "Delivered clear, expressive voice-overs for TVRI Yogyakarta's 'Jogja Hari Ini' news reels, Studio Alam Gamplong highlights, and scenic travel storytelling videos.",
@@ -622,7 +611,6 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               title: "Broadcast Voice-Over 02 — Instagram Reel",
               tag: "Instagram Reel",
-              img: PORTO_IMG.p5_gamplong_vo,
               embedType: "instagram",
               embedUrl: "https://www.instagram.com/reel/DTDb1_SkmJN/embed/",
               videoUrl: "https://www.instagram.com/reel/DTDb1_SkmJN/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA%3D%3D",
@@ -749,6 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               title: "Everest Project — Custom CD Case Showcase",
               tag: "TikTok Video",
+              views: "3.8K+ Views",
               embedType: "tiktok",
               embedUrl: "https://www.tiktok.com/player/v1/7281889869582880006?autoplay=0&rel=0",
               videoUrl: "https://www.tiktok.com/@everestproject_/video/7281889869582880006?is_from_webapp=1&sender_device=pc",
@@ -768,6 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               title: "Everest Project — Suga (Yoongi) Custom CD Box",
               tag: "TikTok Video",
+              statBadge: "74 Likes · 65 Shares",
               embedType: "tiktok",
               embedUrl: "https://www.tiktok.com/player/v1/7280431566273154309?autoplay=0&rel=0",
               videoUrl: "https://www.tiktok.com/@everestproject_/video/7280431566273154309",
@@ -794,13 +784,12 @@ document.addEventListener('DOMContentLoaded', () => {
           title: "Instagram Feeds Design — @kknumby.21",
           subtitle: "Publication, Documentation & Cohesive Grid System",
           mainImg: PORTO_IMG.p7_kkn_grid,
-          sideImg: PORTO_IMG.p7_kkn_phone,
           mainCaption: "@kknumby.21 — Daily Activity Documentation Grid",
           sideCaption: "@kknumby.21 — Profile Feed & Team Structure Layout",
-          summary: "Served on the Publication & Documentation team for Universitas Mercu Buana Yogyakarta's Kuliah Kerja Nyata (KKN Kelompok 21), designing a cohesive Instagram feed, member introductions, and daily activity recap grids.",
-          deliverables: ["Cohesive 3-Column Instagram Grid", "Daily Activity Documentation Posts", "Team & Timeline Announcement Cards"],
+          summary: "Served on the Publication & Documentation team for Universitas Mercu Buana Yogyakarta's Kuliah Kerja Nyata (KKN Kelompok 21), designing a cohesive 3-column Daily Activity Documentation Grid for daily community service programs and events, alongside a structured Profile Feed & Team Structure featuring branded member introduction cards, program highlights, and a consistent visual identity.",
+          deliverables: ["Daily Activity Documentation Grid (3-Column)", "Profile Feed & Team Structure Cards", "Consistent Visual Identity & Highlights"],
           tools: ["Canva", "Social Media Design", "Visual Documentation"],
-          metric: "Live IG Feed & 2 Grid Systems · @kknumby.21",
+          metric: "Live IG Profile Feed · @kknumby.21",
           works: [
             {
               title: "Live Instagram Profile Feed — @kknumby.21",
@@ -808,23 +797,8 @@ document.addEventListener('DOMContentLoaded', () => {
               embedType: "instagram",
               embedUrl: "https://www.instagram.com/kknumby.21/embed/",
               videoUrl: "https://www.instagram.com/kknumby.21/",
-              img: PORTO_IMG.p7_kkn_phone,
-              fullSpan: true,
               desc: "Direct live feed preview from the official @kknumby.21 Instagram account showcasing published KKN Kelompok 21 documentation posts.",
               descId: "Pratinjau langsung feed Instagram resmi @kknumby.21 yang menampilkan unggahan dokumentasi KKN Kelompok 21 UMBY."
-            },
-            {
-              title: "Daily Activity Documentation Grid",
-              tag: "Instagram Grid",
-              img: PORTO_IMG.p7_kkn_grid,
-              desc: "Cohesive 3-column Instagram feed documenting daily community service programs and events.",
-              descId: "Desain grid Instagram 3 kolom yang serasi untuk mendokumentasikan rangkaian kegiatan harian KKN."
-            },
-            {
-              title: "Profile Feed & Team Structure",
-              tag: "Profile Layout",
-              img: PORTO_IMG.p7_kkn_phone,
-              desc: "Branded team introduction cards, program highlights, and consistent visual identity."
             }
           ]
         },
@@ -837,7 +811,6 @@ document.addEventListener('DOMContentLoaded', () => {
           subtitle: "Visual Journalism & Narrative News Carousels",
           mainImg: "https://www.instagram.com/p/C5QzmfrPG7f/media/?size=l",
           fallbackImg: PORTO_IMG.p8_work1,
-          sideImg: PORTO_IMG.p8_work3,
           mainCaption: "Ruang Perubahan — Environmental & Investigative Carousels",
           sideCaption: "Ruang Perubahan — Legislation & National Policy Carousels",
           summary: "Part of the Ruang Perubahan editorial team, researching verified current affairs (environmental conservation, legislation, and constitutional rulings) and transforming them into accessible narrative carousel posts.",
@@ -858,7 +831,6 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               title: "Ruang Perubahan — Editorial Post 02",
               tag: "Instagram Carousel",
-              img: PORTO_IMG.p8_work2,
               embedType: "instagram",
               embedUrl: "https://www.instagram.com/p/C5gQmQOvGpA/embed/",
               videoUrl: "https://www.instagram.com/p/C5gQmQOvGpA/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA%3D%3D",
@@ -867,7 +839,6 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               title: "Ruang Perubahan — Editorial Post 03",
               tag: "Instagram Carousel",
-              img: PORTO_IMG.p8_work3,
               embedType: "instagram",
               embedUrl: "https://www.instagram.com/p/C5Fe2CUoSEa/embed/",
               videoUrl: "https://www.instagram.com/p/C5Fe2CUoSEa/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA%3D%3D",
@@ -876,7 +847,6 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               title: "Ruang Perubahan — Editorial Post 04",
               tag: "Instagram Carousel",
-              img: PORTO_IMG.p8_work4,
               embedType: "instagram",
               embedUrl: "https://www.instagram.com/p/C6YoxWJvEJ0/embed/",
               videoUrl: "https://www.instagram.com/p/C6YoxWJvEJ0/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA%3D%3D",
@@ -1001,7 +971,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ? 'relative rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15 h-[84vh] w-auto aspect-[9/16] max-w-[92vw]'
           : 'relative rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15 w-[92vw] max-w-5xl aspect-video max-h-[84vh]';
         videoZoomStage.innerHTML = `
-          <iframe src="${src}" title="${title || 'Video'}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe src="${src}" title="${title || 'Video'}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           ${isDrive ? '<div class="absolute top-0 right-0 w-16 h-16 z-10 bg-transparent" aria-hidden="true"></div>' : ''}
         `;
         if (videoZoomTitle) videoZoomTitle.textContent = title || '';
@@ -1028,6 +998,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (closeVideoZoomBtn) closeVideoZoomBtn.addEventListener('click', closeVideoZoom);
+      if (!window.__tiktokPlayerSyncBound) {
+        window.__tiktokPlayerSyncBound = true;
+        window.addEventListener('message', (event) => {
+          if (!event.origin || !event.origin.includes('tiktok.com')) return;
+          const data = event.data;
+          if (!data || !data['x-tiktok-player']) return;
+          if (data.type === 'onStateChange' && data.value === 1) {
+            document.querySelectorAll('.tiktok-embed-iframe').forEach(frame => {
+              if (frame.contentWindow && frame.contentWindow !== event.source) {
+                try {
+                  frame.contentWindow.postMessage({ 'x-tiktok-player': true, type: 'pause' }, '*');
+                } catch (e) {}
+              }
+            });
+          }
+        });
+      }
       window.addEventListener('resize', () => {
         if (typeof window.__syncWorkCardHeaderHeights === 'function') {
           window.__syncWorkCardHeaderHeights();
@@ -1542,14 +1529,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const isProfileEmbed = !/\/(p|reel|tv)\//i.test(w.embedUrl || '');
             const igBoxClass = isProfileEmbed
-              ? 'w-full max-w-[540px] h-[540px]'
+              ? 'w-full max-w-[680px] h-[640px]'
               : (isVerticalReel
                   ? 'w-[340px] max-w-full h-[590px]'
                   : 'w-[380px] max-w-full h-[540px]');
             return `
               <div class="bg-[#FAF8FF] py-3 px-2 sm:px-3 flex flex-col items-center justify-center gap-2.5 overflow-hidden">
                 <div class="relative ${igBoxClass} rounded-2xl overflow-hidden bg-white shadow-xs border border-purple-100">
-                  <iframe src="${w.embedUrl}" title="${w.title}" scrolling="no" class="w-full h-full border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+                  <iframe src="${w.embedUrl}" title="${w.title}" scrolling="${isProfileEmbed ? 'auto' : 'no'}" class="w-full h-full border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
                   <button type="button" data-video-zoom-src="${w.embedUrl}" data-video-zoom-url="${directIg}" data-video-zoom-ratio="vertical" data-video-zoom-title="${w.title}" class="video-zoom-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shadow-xs transition-all">
@@ -1611,7 +1598,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return `
               <div class="tiktok-card-media bg-[#120D1D] p-2 flex flex-col items-center justify-center gap-2 overflow-hidden">
                 <div class="relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-black shadow-md">
-                  <iframe src="${initialSrc}" title="${w.title}" loading="lazy" scrolling="no" class="tiktok-embed-iframe w-full h-full border-0" allow="encrypted-media; fullscreen" allowfullscreen></iframe>
+                  <iframe src="${initialSrc}" title="${w.title}" scrolling="no" class="tiktok-embed-iframe w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-1.5 pb-1">
                   ${isCarousel ? `
@@ -1660,7 +1647,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const hasTiktok = works.some(w => w.embedType === 'tiktok');
         const workColsClass = works.length === 1
-          ? 'grid-cols-1 max-w-2xl mx-auto'
+          ? (works[0].embedType === 'instagram' ? 'grid-cols-1 max-w-3xl mx-auto' : 'grid-cols-1 max-w-2xl mx-auto')
           : (hasTiktok
               ? (works.length === 4 ? 'grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3')
               : (works.some(w => w.embedType === 'instagram' || w.embedType === 'folder')
@@ -1729,7 +1716,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="flex flex-wrap items-center gap-1.5">
                           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EDE6FF] text-[#5B21B6]">${currentLang === 'id' ? 'Karya' : 'Work'} 0${wIdx + 1}</span>
                           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCE7F3] text-[#9D174D]">${w.tag}</span>
-                          ${w.views ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#DCFCE7] text-[#166534]">&#9654; ${w.views}</span>` : ''}
+                          ${w.views ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#DCFCE7] text-[#166534]">&#9654; ${w.views}</span>` : (w.statBadge ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#DCFCE7] text-[#166534]">&#9829; ${w.statBadge}</span>` : '')}
                         </div>
                         <h3 class="font-heavy text-base sm:text-xl tracking-tight text-[var(--ink-main)] mt-1.5 leading-snug">${w.title}</h3>
                       </div>
