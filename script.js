@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
           fan0Title: 'TVRI Voice-Over & Floor Director',
           fan0Sub: 'Live Studio & News Highlights',
           fan1Tag: 'Content Creator',
-          fan1Title: '668K+ Viral TikTok Views',
+          fan1Title: '752K+ Viral TikTok Views',
           fan1Sub: '@Vay_luvblog · Culinary & Travel',
           fan2Tag: 'Editorial',
           fan2Title: 'Narrative Writer & Designer',
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
           fan0Title: 'Voice-Over & Floor Director TVRI',
           fan0Sub: 'Studio Langsung & Berita TV',
           fan1Tag: 'Kreator Konten',
-          fan1Title: '668K+ Penayangan Viral TikTok',
+          fan1Title: '752K+ Penayangan Viral TikTok',
           fan1Sub: '@Vay_luvblog · Kuliner & Wisata',
           fan2Tag: 'Editorial',
           fan2Title: 'Penulis Narasi & Desainer',
@@ -285,8 +285,8 @@ document.addEventListener('DOMContentLoaded', () => {
           title: 'Kreator Konten TikTok — @Vay_luvblog',
           cat: 'Konten & Editorial',
           subtitle: 'Konten Kuliner & Wisata Hidden-Gem Yogyakarta Viral',
-          summary: 'Membangun dan mengelola kanal TikTok pribadi @Vay_luvblog yang berfokus pada ulasan kuliner, tempat wisata menarik, dan gaya hidup Yogyakarta hingga menembus 668K+ penayangan organik.',
-          metric: '668K+ Penayangan Viral',
+          summary: 'Membangun dan mengelola kanal TikTok pribadi @Vay_luvblog yang berfokus pada ulasan tempat belanja, kuliner, dan wisata Yogyakarta hingga menembus 752K & 208.1K penayangan organik.',
+          metric: '752K & 208.1K Penayangan Viral',
           deliverables: ['Produksi Video Pendek Organik', 'Penulisan Hook & Storytelling', 'Pertumbuhan Audiens & Interaksi']
         },
         'proj-09': {
@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
           deliverables: ['Alur Produksi 4 Konten/Hari', 'Video & Slideshow Foto TikTok', 'Konsistensi Identitas Brand']
         },
         'proj-10': {
-          title: 'Desain Feed Instagram — @kkn.umby.21',
+          title: 'Desain Feed Instagram — @kknumby.21',
           cat: 'Desain & Foto',
           subtitle: 'Identitas Visual & Dokumentasi Program KKN',
           summary: 'Merancang tampilan feed Instagram yang rapi, serasi, dan informatif untuk mendokumentasikan seluruh rangkaian kegiatan pengabdian masyarakat KKN Universitas Mercu Buana Yogyakarta.',
@@ -640,37 +640,88 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           id: "proj-08",
           num: "08",
-          mediaBadge: "TikTok Profile",
+          mediaBadge: "TikTok Creator",
           externalUrl: "https://www.tiktok.com/@vay_luvblog",
           category: "content",
           categoryLabel: "Content & Editorial",
           title: "TikTok Content Creator — @Vay_luvblog",
-          subtitle: "Viral Yogyakarta Culinary & Hidden-Gem Tourism Content",
+          subtitle: "Viral Yogyakarta Lifestyle, Culinary & Hidden-Gem Content",
           mainImg: PORTO_IMG.p6_vayluvblog,
           sideImg: "",
-          mainCaption: "@Vay_luvblog — Yogyakarta Culinary & Tourism (668.0K & 180.2K Views)",
+          mainCaption: "@Vay_luvblog — Viral Yogyakarta Lifestyle & Travel (752K & 208.1K Views)",
           sideCaption: "",
-          summary: "Built and grew personal TikTok blog @Vay_luvblog spotlighting Yogyakarta culinary discoveries, cozy cafes, and local travel guides—reaching up to 668.0K and 180.2K organic views through engaging hooks and relatable storytelling.",
-          deliverables: ["Short-Form Culinary & Travel Reels", "Hook & Storytelling Scriptwriting", "Organic Audience Growth"],
+          summary: "Built and grew personal TikTok blog @Vay_luvblog spotlighting Yogyakarta shopping spots, culinary discoveries, cozy cafes, and regional getaways—reaching 752K and 208.1K organic views on pinned highlights through relatable hooks and crisp storytelling.",
+          deliverables: ["Viral Photo Carousels (752K & 208.1K Views)", "Short-Form Travel & Culinary Reels", "Hook & Storytelling Scriptwriting", "Organic Audience Growth"],
           tools: ["CapCut", "TikTok Studio", "Storytelling"],
-          metric: "668.0K & 180.2K Organic Views",
+          metric: "752K & 208.1K Organic Views",
           works: [
             {
-              title: "@Vay_luvblog — Viral Culinary & Travel Feed",
-              tag: "TikTok Channel",
-              img: PORTO_IMG.p6_vayluvblog,
-              videoUrl: "https://www.tiktok.com/@vay_luvblog",
-              ctaLabel: "Visit @vay_luvblog on TikTok",
-              desc: "Personal TikTok channel showcasing Yogyakarta food spots and tourism gems, achieving 668.0K and 180.2K organic views."
+              title: "Pasar Raya Malioboro — Yogyakarta Hidden Gem",
+              tag: "Pinned Photo",
+              views: "752K Views",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/player/v1/7267262312346701062?force_muted=1&autoplay=0&rel=0",
+              videoUrl: "https://www.tiktok.com/@vay_luvblog/photo/7267262312346701062",
+              desc: "Top viral pinned carousel spotlighting cute finds at Jogja Pasaraya Malioboro, reaching 752K organic views.",
+              descId: "Carousel foto viral teratas yang mengulas tempat belanja gemas di Jogja Pasaraya Malioboro, menembus 752K penayangan organik."
+            },
+            {
+              title: "Jolie Jogja — Complete Accessories Shopping Guide",
+              tag: "Pinned Photo",
+              views: "208.1K Views",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/player/v1/7279083225111203078?force_muted=1&autoplay=0&rel=0",
+              videoUrl: "https://www.tiktok.com/@vay_luvblog/photo/7279083225111203078",
+              desc: "Second highest-performing pinned photo series featuring aesthetic accessories shopping at Jolie Jogja with 208.1K organic views.",
+              descId: "Seri foto terpopuler kedua yang mengulas surganya aksesori di Jolie Jogja dengan 208.1K penayangan organik."
+            },
+            {
+              title: "Aesthetic Grocery Shopping — Yogyakarta",
+              tag: "TikTok Video",
+              views: "13.9K Views",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/player/v1/7659476442937412885?autoplay=0&rel=0",
+              videoUrl: "https://www.tiktok.com/@vay_luvblog/video/7659476442937412885",
+              desc: "Short-form aesthetic grocery tour in Yogyakarta showcasing clean visual pacing and cozy storytelling (13.9K views).",
+              descId: "Video pendek wisata belanja estetik di Yogyakarta dengan ritme visual rapi dan storytelling hangat (13.9K views)."
+            },
+            {
+              title: "Swimming with Fish — Umbul Kapilaler, Klaten",
+              tag: "Pinned Video",
+              views: "6.7K Views",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/player/v1/7581745448378027284?autoplay=0&rel=0",
+              videoUrl: "https://www.tiktok.com/@vay_luvblog/video/7581745448378027284",
+              desc: "Pinned nature getaway reel at Umbul Kapilaler, Klaten highlighting crystal-clear spring water and travel vibes (6.7K views).",
+              descId: "Video wisata alam yang disematkan di Umbul Kapilaler, Klaten menampilkan kejernihan mata air alami (6.7K views)."
+            },
+            {
+              title: "War Takjil — Sunmor UGM Yogyakarta",
+              tag: "TikTok Video",
+              views: "1.7K Views",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/player/v1/7612016558545571092?autoplay=0&rel=0",
+              videoUrl: "https://www.tiktok.com/@vay_luvblog/video/7612016558545571092",
+              desc: "Lively culinary hunting vlog around Sunmor UGM capturing local street food energy and relatable commentary (1.7K views).",
+              descId: "Vlog berburu kuliner ramai di kawasan Sunmor UGM dengan pembawaan santai dan dekat dengan audiens (1.7K views)."
+            },
+            {
+              title: "Cafe Hopping Getaway — Semarang",
+              tag: "TikTok Video",
+              views: "1.6K Views",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/player/v1/7652039321892998421?autoplay=0&rel=0",
+              videoUrl: "https://www.tiktok.com/@vay_luvblog/video/7652039321892998421",
+              desc: "Weekend cafe-hopping mini vlog in Semarang with curated framing and upbeat short-form edits (1.6K views).",
+              descId: "Mini vlog cafe hopping akhir pekan di Semarang dengan komposisi visual estetik dan editing dinamis (1.6K views)."
             }
-          ]
-        },
+          ]        },
         {
           id: "proj-09",
           num: "09",
           hasVideo: true,
           mediaType: "TikTok Brand",
-          mediaBadge: "3 Videos · 3 Slides",
+          mediaBadge: "3 TikTok Videos",
           externalUrl: "https://www.tiktok.com/@everestproject_",
           category: "content",
           categoryLabel: "Content & Editorial",
@@ -680,80 +731,73 @@ document.addEventListener('DOMContentLoaded', () => {
           sideImg: "",
           mainCaption: "@everestproject_ — Laser-Cutting Product Content (57.8K Top Views)",
           sideCaption: "",
-          summary: "Managed daily content planning (4 videos/day) across 2 product lines for laser-cutting brand Everest Project (@everestproject_), producing product showcase videos, photo carousels, and weekly analytics reports.",
-          deliverables: ["4 Videos/Day Content Calendar", "3 Featured TikTok Videos", "3 TikTok Photo Carousels"],
+          summary: "Managed daily content planning (4 videos/day) across 2 product lines for laser-cutting brand Everest Project (@everestproject_), producing product showcase videos, creative hooks, and weekly analytics reports.",
+          deliverables: ["4 Videos/Day Content Calendar", "3 Featured TikTok Videos", "Weekly Engagement Analytics"],
           tools: ["CapCut", "TikTok Insights", "Content Planning"],
-          metric: "57.8K Views · 6 TikTok Works",
+          metric: "57.8K Views · 3 TikTok Videos",
           works: [
             {
-              title: "Everest Project — TikTok Video 01",
+              title: "Everest Project — Custom CD Case Showcase",
               tag: "TikTok Video",
               embedType: "tiktok",
-              embedUrl: "https://www.tiktok.com/embed/v2/7281889869582880006",
+              embedUrl: "https://www.tiktok.com/player/v1/7281889869582880006?autoplay=0&rel=0",
               videoUrl: "https://www.tiktok.com/@everestproject_/video/7281889869582880006?is_from_webapp=1&sender_device=pc",
-              desc: "Short-form laser-cutting product showcase video produced for @everestproject_."
+              desc: "Short-form laser-cutting product showcase video featuring custom CD cases for @everestproject_.",
+              descId: "Video pendek produk laser-cutting yang menampilkan desain custom CD case untuk @everestproject_."
             },
             {
-              title: "Everest Project — TikTok Video 02",
+              title: "Everest Project — Box Lightstick Campaign",
               tag: "TikTok Video",
               embedType: "tiktok",
-              embedUrl: "https://www.tiktok.com/embed/v2/7285231774672686341",
+              embedUrl: "https://www.tiktok.com/player/v1/7285231774672686341?autoplay=0&rel=0",
               videoUrl: "https://www.tiktok.com/@everestproject_/video/7285231774672686341?_r=1&_t=ZS-9AEyUSU6Lrw",
-              desc: "Daily brand campaign video highlighting custom acrylic & laser-cut details."
+              desc: "Daily brand campaign video highlighting custom acrylic box lightstick details with relatable storytelling.",
+              descId: "Video kampanye harian yang menonjolkan detail box lightstick akrilik kustom dengan storytelling ringan."
             },
             {
-              title: "Everest Project — TikTok Video 03",
+              title: "Everest Project — K-Pop Lightstick Reel",
               tag: "TikTok Video",
               embedType: "tiktok",
-              embedUrl: "https://www.tiktok.com/embed/v2/7278227638710324485",
+              embedUrl: "https://www.tiktok.com/player/v1/7278227638710324485?autoplay=0&rel=0",
               videoUrl: "https://www.tiktok.com/@everestproject_/video/7278227638710324485?_r=1&_t=ZS-9AEyRefMXC9",
-              desc: "Product storytelling reel crafted to drive engagement and inquiries."
-            },
-            {
-              title: "Everest Project — Photo Carousel 01",
-              tag: "TikTok Photo Slide",
-              img: PORTO_IMG.p6_everest,
-              videoUrl: "https://www.tiktok.com/@everestproject_/photo/7284139952105934085?is_from_webapp=1&sender_device=pc",
-              ctaLabel: "Open Photo Slide on TikTok",
-              desc: "Multi-slide TikTok photo post showcasing custom product designs (opens directly on TikTok)."
-            },
-            {
-              title: "Everest Project — Photo Carousel 02",
-              tag: "TikTok Photo Slide",
-              videoUrl: "https://www.tiktok.com/@everestproject_/photo/7278576775725141253?is_from_webapp=1&sender_device=pc",
-              ctaLabel: "Open Photo Slide on TikTok",
-              desc: "Swipeable product catalog carousel created for @everestproject_ TikTok audience."
-            },
-            {
-              title: "Everest Project — Photo Carousel 03",
-              tag: "TikTok Photo Slide",
-              videoUrl: "https://www.tiktok.com/@everestproject_/photo/7281943085884493062?is_from_webapp=1&sender_device=pc",
-              ctaLabel: "Open Photo Slide on TikTok",
-              desc: "Promotional photo slideshow highlighting custom gift ideas and product finishes."
+              desc: "Engaging K-Pop themed product reel crafted to drive audience interaction and orders.",
+              descId: "Reel produk bertema K-Pop yang dirancang untuk mendorong interaksi audiens dan pemesanan."
             }
-          ]
-        },
+          ]        },
         {
           id: "proj-10",
           num: "10",
+          externalUrl: "https://www.instagram.com/kknumby.21/",
           category: "design",
           categoryLabel: "Design & Photo",
-          title: "Instagram Feeds Design — @kkn.umby.21",
+          title: "Instagram Feeds Design — @kknumby.21",
           subtitle: "Publication, Documentation & Cohesive Grid System",
           mainImg: PORTO_IMG.p7_kkn_grid,
           sideImg: PORTO_IMG.p7_kkn_phone,
-          mainCaption: "@kkn.umby.21 — Daily Activity Documentation Grid",
-          sideCaption: "@kkn.umby.21 — Profile Feed & Team Structure Layout",
+          mainCaption: "@kknumby.21 — Daily Activity Documentation Grid",
+          sideCaption: "@kknumby.21 — Profile Feed & Team Structure Layout",
           summary: "Served on the Publication & Documentation team for Universitas Mercu Buana Yogyakarta's Kuliah Kerja Nyata (KKN Kelompok 21), designing a cohesive Instagram feed, member introductions, and daily activity recap grids.",
           deliverables: ["Cohesive 3-Column Instagram Grid", "Daily Activity Documentation Posts", "Team & Timeline Announcement Cards"],
           tools: ["Canva", "Social Media Design", "Visual Documentation"],
-          metric: "2 Feed Systems · @kkn.umby.21",
+          metric: "Live IG Feed & 2 Grid Systems · @kknumby.21",
           works: [
+            {
+              title: "Live Instagram Profile Feed — @kknumby.21",
+              tag: "Live Instagram",
+              embedType: "instagram",
+              embedUrl: "https://www.instagram.com/kknumby.21/embed/",
+              videoUrl: "https://www.instagram.com/kknumby.21/",
+              img: PORTO_IMG.p7_kkn_phone,
+              fullSpan: true,
+              desc: "Direct live feed preview from the official @kknumby.21 Instagram account showcasing published KKN Kelompok 21 documentation posts.",
+              descId: "Pratinjau langsung feed Instagram resmi @kknumby.21 yang menampilkan unggahan dokumentasi KKN Kelompok 21 UMBY."
+            },
             {
               title: "Daily Activity Documentation Grid",
               tag: "Instagram Grid",
               img: PORTO_IMG.p7_kkn_grid,
-              desc: "Cohesive 3-column Instagram feed documenting daily community service programs and events."
+              desc: "Cohesive 3-column Instagram feed documenting daily community service programs and events.",
+              descId: "Desain grid Instagram 3 kolom yang serasi untuk mendokumentasikan rangkaian kegiatan harian KKN."
             },
             {
               title: "Profile Feed & Team Structure",
@@ -912,6 +956,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
       // ================= IMAGE ZOOM LIGHTBOX =================
+      const videoZoomModal = document.getElementById('videoZoomModal');
+      const videoZoomStage = document.getElementById('videoZoomStage');
+      const videoZoomTitle = document.getElementById('videoZoomTitle');
+      const closeVideoZoomBtn = document.getElementById('closeVideoZoomBtn');
+
+      function closeVideoZoom() {
+        if (!videoZoomModal) return;
+        videoZoomModal.classList.add('hidden');
+        videoZoomModal.classList.remove('flex');
+        if (videoZoomStage) videoZoomStage.innerHTML = '';
+      }
+
+      function openVideoZoom(src, ratio, title, isDrive, directUrl) {
+        if (window.location.protocol === 'file:') {
+          if (directUrl) window.open(directUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        if (!videoZoomModal || !videoZoomStage || !src) return;
+        const isVert = ratio === 'vertical';
+        videoZoomStage.className = isVert
+          ? 'relative rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15 h-[84vh] w-auto aspect-[9/16] max-w-[92vw]'
+          : 'relative rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15 w-[92vw] max-w-5xl aspect-video max-h-[84vh]';
+        videoZoomStage.innerHTML = `
+          <iframe src="${src}" title="${title || 'Video'}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          ${isDrive ? '<div class="absolute top-0 right-0 w-16 h-16 z-10 bg-transparent" aria-hidden="true"></div>' : ''}
+        `;
+        if (videoZoomTitle) videoZoomTitle.textContent = title || '';
+        videoZoomModal.classList.remove('hidden');
+        videoZoomModal.classList.add('flex');
+      }
+
+      function bindVideoZoomButtons(root) {
+        if (!root) return;
+        root.querySelectorAll('.video-zoom-btn').forEach(btn => {
+          if (btn.dataset.vzBound) return;
+          btn.dataset.vzBound = '1';
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openVideoZoom(
+              btn.getAttribute('data-video-zoom-src'),
+              btn.getAttribute('data-video-zoom-ratio'),
+              btn.getAttribute('data-video-zoom-title'),
+              btn.getAttribute('data-video-zoom-drive') === '1',
+              btn.getAttribute('data-video-zoom-url')
+            );
+          });
+        });
+      }
+
+      if (closeVideoZoomBtn) closeVideoZoomBtn.addEventListener('click', closeVideoZoom);
+      if (videoZoomModal) {
+        videoZoomModal.addEventListener('click', (e) => {
+          if (e.target === videoZoomModal) closeVideoZoom();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && videoZoomModal && !videoZoomModal.classList.contains('hidden')) {
+          closeVideoZoom();
+        }
+      });
+
       const lightboxModal = document.getElementById('lightboxModal');
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxCaption = document.getElementById('lightboxCaption');
@@ -1063,12 +1168,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let lastProjectColCount = 0;
 
+      function balanceProjectMasonry() {
+        const colCount = window.innerWidth >= 1024 ? 3 : 2;
+        lastProjectColCount = colCount;
+        const cards = Array.from(projectsContainer.querySelectorAll('.project-card'));
+        if (!cards.length) return;
+
+        // Sort back to original DOM order (data-order-idx) before balanced distribution
+        cards.sort((a, b) => Number(a.dataset.orderIdx || 0) - Number(b.dataset.orderIdx || 0));
+
+        // Measure each card's natural height at current column width
+        const containerW = projectsContainer.clientWidth || 960;
+        const gapPx = window.innerWidth >= 640 ? 20 : 10;
+        const colW = Math.max(120, (containerW - gapPx * (colCount - 1)) / colCount);
+
+        const colHeights = new Array(colCount).fill(0);
+        const colNodes = Array.from({ length: colCount }, () => {
+          const col = document.createElement('div');
+          col.className = 'flex-1 min-w-0 flex flex-col gap-2.5 sm:gap-5';
+          return col;
+        });
+
+        cards.forEach((card) => {
+          const img = card.querySelector('img');
+          let estH = card.offsetHeight || 280;
+          if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+            const headerEl = card.querySelector('.project-card-hdr');
+            const hdrH = headerEl ? headerEl.offsetHeight : 68;
+            const imgH = (colW - 24) * (img.naturalHeight / img.naturalWidth);
+            estH = hdrH + imgH + 28;
+          }
+          let shortestIdx = 0;
+          for (let c = 1; c < colCount; c++) {
+            if (colHeights[c] < colHeights[shortestIdx]) shortestIdx = c;
+          }
+          colNodes[shortestIdx].appendChild(card);
+          colHeights[shortestIdx] += estH + gapPx;
+        });
+
+        projectsContainer.innerHTML = '';
+        colNodes.forEach(col => projectsContainer.appendChild(col));
+      }
+
       function renderProjects(filter = 'all') {
         const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
         const colCount = window.innerWidth >= 1024 ? 3 : 2;
         lastProjectColCount = colCount;
-        const columns = Array.from({ length: colCount }, () => []);
 
+        // Render initial columns so images can load & measure cleanly
+        const cols = Array.from({ length: colCount }, () => []);
         list.forEach((p, idx) => {
           const workImgs = Array.isArray(p.works) ? p.works.filter(w => w.img) : [];
           const mainImg = p.mainImg || (workImgs[0] && workImgs[0].img) || '';
@@ -1076,15 +1224,12 @@ document.addEventListener('DOMContentLoaded', () => {
           const titleDisplay = currentLang === 'id' && p.titleId ? p.titleId : p.title;
           const catDisplay = currentLang === 'id' && p.categoryLabelId ? p.categoryLabelId : p.categoryLabel;
 
-          const cardHtml = `
-          <article data-open-project="${p.id}" class="project-card group w-full rounded-[1.25rem] sm:rounded-[1.6rem] p-2 sm:p-3 border border-purple-200/25 hover:border-purple-200/65 flex flex-col transition-colors duration-300 cursor-pointer" style="background: #332B4C; box-shadow: 0 10px 26px -12px rgba(10, 7, 22, 0.45);">
-            <!-- Compact Bold Card Header (No View Project Button) -->
-            <div class="flex items-start gap-2 sm:gap-3 mb-2 sm:mb-2.5 px-0.5 sm:px-1 pt-0.5 min-w-0">
-              <span class="font-heavy text-2xl sm:text-4xl lg:text-[2.5rem] text-white leading-[0.88] tracking-tighter shrink-0">${p.num}</span>
-              <div class="min-w-0">
-                <p class="text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-purple-200/75 truncate">${catDisplay}</p>
-                <h3 class="font-heavy uppercase tracking-tight text-xs sm:text-base lg:text-[1.1rem] text-white leading-[1.1] mt-0.5">${titleDisplay}</h3>
-              </div>
+          cols[idx % colCount].push(`
+          <article data-open-project="${p.id}" data-order-idx="${idx}" class="project-card group w-full rounded-[1.25rem] sm:rounded-[1.6rem] p-2 sm:p-3 border border-purple-200/25 hover:border-purple-200/65 flex flex-col transition-colors duration-300 cursor-pointer" style="background: #332B4C; box-shadow: 0 10px 26px -12px rgba(10, 7, 22, 0.45);">
+            <!-- Compact Bold Card Header (No Number, No View Project Button) -->
+            <div class="project-card-hdr mb-2 sm:mb-2.5 px-1 pt-0.5 min-w-0">
+              <p class="text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-purple-200/75 truncate">${catDisplay}</p>
+              <h3 class="font-heavy uppercase tracking-tight text-xs sm:text-base lg:text-[1.15rem] text-white leading-[1.12] mt-0.5">${titleDisplay}</h3>
             </div>
 
             <!-- Natural Aspect-Ratio Full-Bleed Thumbnail (Landscape Stays Landscape, Portrait Stays Portrait) -->
@@ -1092,15 +1237,34 @@ document.addEventListener('DOMContentLoaded', () => {
               <img src="${mainImg}" alt="${mainCap}" class="w-full h-auto block" />
             </div>
           </article>
-        `;
-          columns[idx % colCount].push(cardHtml);
+        `);
         });
 
-        projectsContainer.innerHTML = columns.map(colCards => `
+        projectsContainer.innerHTML = cols.map(colCards => `
           <div class="flex-1 min-w-0 flex flex-col gap-2.5 sm:gap-5">
             ${colCards.join('')}
           </div>
         `).join('');
+
+        // Dynamically balance shortest columns immediately and once all cover images finish loading
+        let pending = 0;
+        const imgs = Array.from(projectsContainer.querySelectorAll('img'));
+        imgs.forEach((img) => {
+          if (!img.complete) {
+            pending++;
+            const onDone = () => {
+              pending--;
+              if (pending <= 0) balanceProjectMasonry();
+            };
+            img.addEventListener('load', onDone, { once: true });
+            img.addEventListener('error', onDone, { once: true });
+          }
+        });
+        if (pending === 0) {
+          balanceProjectMasonry();
+        } else {
+          requestAnimationFrame(balanceProjectMasonry);
+        }
         if (window.lucide) lucide.createIcons();
 
         document.querySelectorAll('.project-card').forEach(card => {
@@ -1162,7 +1326,7 @@ document.addEventListener('DOMContentLoaded', () => {
           (detailView && !detailView.classList.contains('hidden')) ||
           (contactModal && !contactModal.classList.contains('hidden')) ||
           (cvModal && !cvModal.classList.contains('hidden')) ||
-          (lightbox && !lightbox.classList.contains('hidden'));
+          (lightbox && !lightbox.classList.contains('hidden')) || (videoZoomModal && !videoZoomModal.classList.contains('hidden'));
         if (isOverlayOpen) return;
         const heroEl = document.getElementById('hero');
         if (heroEl && window.scrollY < heroEl.offsetHeight * 0.85) {
@@ -1244,7 +1408,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderProjects('all');
       window.addEventListener('resize', () => {
         const nextCols = window.innerWidth >= 1024 ? 3 : 2;
-        if (nextCols !== lastProjectColCount) renderProjects(currentFilter);
+        if (nextCols !== lastProjectColCount) balanceProjectMasonry();
       }, { passive: true });
 
       // ================= DEDICATED PROJECT DETAIL TAB / VIEW + PLAYABLE VIDEO PLAYER =================
@@ -1315,23 +1479,40 @@ document.addEventListener('DOMContentLoaded', () => {
         const counterEl = document.getElementById('projectDetailCounter');
         if (counterEl) counterEl.textContent = `${currentLang === 'id' ? 'Proyek' : 'Project'} ${p.num} / ${projects.length}`;
 
+        const isFileProtocol = window.location.protocol === 'file:';
+
         const renderWorkMedia = (w, wIdx) => {
           if (w.embedType === 'drive') {
-            return `
-              <div class="bg-[#120D1D] py-4 px-3 flex items-center justify-center">
-                <div id="driveWrap-${wIdx}" class="relative w-full max-w-[330px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-lg group">
-                  ${w.img ? `
-                    <img src="${w.img}" alt="${w.title}" class="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/15 flex flex-col items-center justify-center gap-3 p-4">
-                      <button type="button" data-drive-play="${wIdx}" data-drive-src="${w.embedUrl}" class="drive-play-btn w-16 h-16 rounded-full bg-[var(--accent-primary)] hover:opacity-95 text-white shadow-2xl flex items-center justify-center active:scale-95 transition-all" aria-label="Play ${w.title}">
+            const directDrive = w.videoUrl || (w.embedUrl || '').replace('/preview', '/view');
+            if (isFileProtocol && w.img) {
+              return `
+                <div class="bg-[#120D1D] py-4 px-3 flex flex-col items-center justify-center gap-2.5">
+                  <div class="relative w-full max-w-[330px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-lg group">
+                    <img src="${w.img}" alt="${w.title}" class="w-full h-full object-cover opacity-90 block" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col items-center justify-center gap-3 p-4">
+                      <a href="${directDrive}" target="_blank" rel="noopener noreferrer" class="w-16 h-16 rounded-full bg-[var(--accent-primary)] hover:opacity-95 text-white shadow-2xl flex items-center justify-center transition-all" aria-label="Play ${w.title}">
                         <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
-                      </button>
-                      <span class="px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-semibold">${currentLang === 'id' ? 'Ketuk untuk Putar Video' : 'Tap to Play Video'}</span>
+                      </a>
+                      <a href="${directDrive}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-md transition-all">${currentLang === 'id' ? 'Buka Video di Drive' : 'Open Video in Drive'}</a>
                     </div>
-                  ` : `
-                    <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    <div class="absolute top-0 right-0 w-16 h-16 z-10 bg-transparent" aria-hidden="true"></div>
-                  `}
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <div class="bg-[#120D1D] py-4 px-3 flex flex-col items-center justify-center gap-2.5">
+                <div id="driveWrap-${wIdx}" class="relative w-full max-w-[330px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-lg">
+                  <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  <div class="absolute top-0 right-0 w-16 h-16 z-10 bg-transparent" aria-hidden="true"></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                  <button type="button" data-video-zoom-src="${w.embedUrl}" data-video-zoom-url="${directDrive}" data-video-zoom-ratio="vertical" data-video-zoom-title="${w.title}" data-video-zoom-drive="1" class="video-zoom-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-sm transition-all">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    <span>${currentLang === 'id' ? 'Perbesar Video' : 'Zoom Video'}</span>
+                  </button>
+                  <a href="${directDrive}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-all">
+                    <span>${currentLang === 'id' ? 'Buka di Drive' : 'Open in Drive'}</span>
+                  </a>
                 </div>
               </div>
             `;
@@ -1341,11 +1522,11 @@ document.addEventListener('DOMContentLoaded', () => {
               <div id="ytWrap-${wIdx}" class="relative aspect-video bg-[#161024] overflow-hidden group">
                 <img src="${w.img}" alt="${w.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20 flex flex-col items-center justify-center p-4 text-center gap-3">
-                  <button type="button" data-yt-inline="${wIdx}" data-yt-src="${w.embedUrl}" class="yt-inline-btn w-16 h-16 rounded-full bg-[#FF0000] hover:bg-[#DC2626] text-white shadow-2xl flex items-center justify-center active:scale-95 transition-all" aria-label="Play ${w.title}">
+                  <button type="button" data-yt-inline="${wIdx}" data-yt-src="${w.embedUrl}" data-yt-url="${w.videoUrl}" data-yt-title="${w.title}" class="yt-inline-btn w-16 h-16 rounded-full bg-[#FF0000] hover:bg-[#DC2626] text-white shadow-2xl flex items-center justify-center active:scale-95 transition-all" aria-label="Play ${w.title}">
                     <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
                   </button>
                   <div class="flex flex-wrap items-center justify-center gap-2">
-                    <button type="button" data-yt-inline="${wIdx}" data-yt-src="${w.embedUrl}" class="yt-inline-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-md transition-all">
+                    <button type="button" data-yt-inline="${wIdx}" data-yt-src="${w.embedUrl}" data-yt-url="${w.videoUrl}" data-yt-title="${w.title}" class="yt-inline-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-md transition-all">
                       <i data-lucide="monitor-play" class="w-3.5 h-3.5"></i>
                       <span>${currentLang === 'id' ? 'Putar Video' : 'Play Video'}</span>
                     </button>
@@ -1358,19 +1539,63 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
           }
           if (w.embedType === 'instagram') {
+            const directIg = w.videoUrl || (w.embedUrl || '').replace(/\/embed\/?$/, '/');
             const isVerticalReel = /\/(reel|tv)\//i.test(w.embedUrl || '');
-            const igBoxClass = isVerticalReel
-              ? 'w-full max-w-[380px] h-[680px] sm:h-[740px]'
-              : 'w-full max-w-[420px] h-[600px] sm:h-[660px]';
+            if (isFileProtocol && (w.img || p.mainImg)) {
+              const previewImg = w.img || p.mainImg;
+              return `
+                <div class="bg-[#FAF8FF] p-3 sm:p-4 flex flex-col items-center justify-center gap-3">
+                  <div class="relative w-full max-w-[380px] rounded-2xl overflow-hidden bg-[#1D162E] shadow-sm group">
+                    <img src="${previewImg}" alt="${w.title}" class="w-full h-auto max-h-[520px] object-cover block" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-end justify-center p-4">
+                      <a href="${directIg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-lg transition-all">
+                        <i data-lucide="instagram" class="w-4 h-4 text-[#E1306C]"></i>
+                        <span>${currentLang === 'id' ? 'Buka di Instagram' : 'Open on Instagram'}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+            const isProfileEmbed = !/\/(p|reel|tv)\//i.test(w.embedUrl || '');
+            const igBoxClass = isProfileEmbed
+              ? 'w-full max-w-[540px] h-[540px]'
+              : (isVerticalReel
+                  ? 'w-[340px] max-w-full h-[590px]'
+                  : 'w-[380px] max-w-full h-[540px]');
             return `
-              <div class="bg-[#FAF8FF] py-3 px-2 sm:px-3 flex items-center justify-center overflow-hidden">
-                <div class="relative ${igBoxClass} rounded-2xl overflow-hidden bg-white shadow-xs">
+              <div class="bg-[#FAF8FF] py-3 px-2 sm:px-3 flex flex-col items-center justify-center gap-2.5 overflow-hidden">
+                <div class="relative ${igBoxClass} rounded-2xl overflow-hidden bg-white shadow-xs border border-purple-100">
                   <iframe src="${w.embedUrl}" title="${w.title}" scrolling="no" class="w-full h-full border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                  <button type="button" data-video-zoom-src="${w.embedUrl}" data-video-zoom-url="${directIg}" data-video-zoom-ratio="vertical" data-video-zoom-title="${w.title}" class="video-zoom-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shadow-xs transition-all">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    <span>${currentLang === 'id' ? 'Perbesar' : 'Zoom'}</span>
+                  </button>
+                  <a href="${directIg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white hover:bg-purple-50 border border-purple-200 text-xs font-bold text-[var(--ink-main)] transition-all">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5 text-[#E1306C]"></i>
+                    <span>${currentLang === 'id' ? 'Buka di Instagram' : 'Open on Instagram'}</span>
+                  </a>
                 </div>
               </div>
             `;
           }
           if (w.embedType === 'folder') {
+            const directFolder = w.videoUrl || w.embedUrl;
+            if (isFileProtocol) {
+              return `
+                <div class="p-8 bg-[#FAF8FF] flex flex-col items-center justify-center text-center gap-3">
+                  <span class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: var(--accent-primary-soft); color: var(--accent-primary);">
+                    <i data-lucide="folder-open" class="w-7 h-7"></i>
+                  </span>
+                  <p class="text-sm font-bold text-[var(--ink-main)]">${w.title}</p>
+                  <a href="${directFolder}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shadow-sm transition-all">
+                    <span>${currentLang === 'id' ? 'Buka Folder Google Drive' : 'Open Google Drive Folder'}</span>
+                  </a>
+                </div>
+              `;
+            }
             return `
               <div class="relative h-[460px] sm:h-[520px] bg-white overflow-hidden">
                 <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0"></iframe>
@@ -1378,10 +1603,47 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
           }
           if (w.embedType === 'tiktok') {
+            if (isFileProtocol) {
+              const previewImg = w.img || p.mainImg || '';
+              return `
+                <div class="bg-[#120D1D] p-4 flex flex-col items-center justify-center gap-3">
+                  <div class="relative w-full max-w-[330px] rounded-2xl overflow-hidden bg-[#1D162E] shadow-lg">
+                    ${previewImg ? `<img src="${previewImg}" alt="${w.title}" class="w-full h-auto max-h-[460px] object-cover opacity-85 block" />` : '<div class="h-64 bg-[#1D162E]"></div>'}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex items-center justify-center p-4">
+                      <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-lg transition-all">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        <span>${currentLang === 'id' ? 'Tonton di TikTok' : 'Watch on TikTok'}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+            const isCarousel = (w.videoUrl || '').includes('/photo/');
+            const soundSrc = w.embedUrl.replace(/([?&])force_muted=1&?/, '$1').replace(/[?&]$/, '');
+            const mutedSrc = w.embedUrl.includes('force_muted=1')
+              ? w.embedUrl
+              : (w.embedUrl.includes('?') ? `${w.embedUrl}&force_muted=1` : `${w.embedUrl}?force_muted=1`);
+            const initialSrc = isCarousel ? mutedSrc : w.embedUrl;
             return `
-              <div class="bg-[#120D1D] py-4 px-3 flex items-center justify-center overflow-hidden">
-                <div class="relative w-full max-w-[340px] h-[640px] sm:h-[700px] rounded-2xl overflow-hidden bg-[#120D1D]">
-                  <iframe src="${w.embedUrl}" title="${w.title}" scrolling="no" class="w-full h-full border-0" allow="encrypted-media; fullscreen" allowfullscreen></iframe>
+              <div class="tiktok-card-media bg-[#120D1D] p-2 flex flex-col items-center justify-center gap-2 overflow-hidden">
+                <div class="relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-black shadow-md">
+                  <iframe src="${initialSrc}" title="${w.title}" loading="lazy" scrolling="no" class="tiktok-embed-iframe w-full h-full border-0" allow="encrypted-media; fullscreen" allowfullscreen></iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-1.5 pb-1">
+                  ${isCarousel ? `
+                    <button type="button" data-muted="1" data-muted-src="${mutedSrc}" data-sound-src="${soundSrc}" class="carousel-mute-toggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 transition-all">
+                      <i data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+                      <span>${currentLang === 'id' ? 'Suara Mati' : 'Muted'}</span>
+                    </button>
+                  ` : ''}
+                  <button type="button" data-video-zoom-src="${initialSrc}" data-video-zoom-url="${w.videoUrl}" data-video-zoom-ratio="vertical" data-video-zoom-title="${w.title}" class="video-zoom-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-[11px] font-bold shadow-sm transition-all">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    <span>${currentLang === 'id' ? 'Perbesar' : 'Zoom'}</span>
+                  </button>
+                  <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold border border-white/15 transition-all">
+                    <span>${currentLang === 'id' ? 'Buka di TikTok' : 'Open on TikTok'}</span>
+                  </a>
                 </div>
               </div>
             `;
@@ -1393,30 +1655,34 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             `;
           }
+          const handleName = (w.videoUrl || '').includes('vay_luvblog') ? '@vay_luvblog' : '@everestproject_';
+          const btnText = (currentLang === 'id' && w.ctaLabelId) ? w.ctaLabelId : (w.ctaLabel || (currentLang === 'id' ? 'Buka' : 'Open'));
           return `
-            <div class="p-6 bg-[#FAF8FF] flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background: var(--accent-primary-soft); color: var(--accent-primary);">
+            <div class="p-6 sm:p-7 bg-gradient-to-br from-[#FAF8FF] via-white to-[#FDF2F8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <span class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-xs" style="background: var(--accent-primary-soft); color: var(--accent-primary);">
                   <i data-lucide="images" class="w-5 h-5"></i>
                 </span>
                 <div>
-                  <p class="text-sm font-bold text-[var(--ink-main)]">TikTok Photo Slideshow</p>
-                  <p class="text-xs text-[var(--ink-muted)]">Swipeable photo carousel on @everestproject_</p>
+                  <p class="text-sm font-extrabold text-[var(--ink-main)]">${w.views ? `${w.views} · ` : ''}${currentLang === 'id' ? 'Carousel Foto TikTok' : 'TikTok Photo Carousel'}</p>
+                  <p class="text-xs text-[var(--ink-muted)] mt-0.5">${currentLang === 'id' ? 'Galeri foto interaktif di' : 'Swipeable photo carousel on'} ${handleName}</p>
                 </div>
               </div>
-              <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shrink-0 transition-all">
-                <span>${w.ctaLabel || 'Open'}</span>
-                
+              <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shrink-0 shadow-xs transition-all">
+                <span>${btnText}</span>
               </a>
             </div>
           `;
         };
 
+        const hasTiktok = works.some(w => w.embedType === 'tiktok');
         const workColsClass = works.length === 1
           ? 'grid-cols-1 max-w-2xl mx-auto'
-          : (works.some(w => w.embedType === 'tiktok' || w.embedType === 'instagram' || w.embedType === 'folder')
-              ? 'grid-cols-1 lg:grid-cols-2'
-              : 'grid-cols-1 md:grid-cols-2');
+          : (hasTiktok
+              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+              : (works.some(w => w.embedType === 'instagram' || w.embedType === 'folder')
+                  ? 'grid-cols-1 lg:grid-cols-2'
+                  : 'grid-cols-1 md:grid-cols-2'));
 
         projectDetailBody.innerHTML = `
           <div class="space-y-8">
@@ -1473,13 +1739,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
               <div class="grid ${workColsClass} gap-6">
                 ${works.map((w, wIdx) => `
-                  <article class="rounded-3xl overflow-hidden bg-white border border-purple-100 shadow-sm flex flex-col ${w.embedType === 'folder' && works.length % 2 === 1 ? 'lg:col-span-2' : ''}">
+                  <article class="rounded-3xl overflow-hidden bg-white border border-purple-100 shadow-sm flex flex-col ${(w.fullSpan || (w.embedType === 'folder' && works.length % 2 === 1)) ? 'lg:col-span-2' : ''}">
                     <!-- Per-Work Header -->
                     <div class="px-5 py-4 border-b border-purple-100 flex items-center justify-between gap-3 bg-[#FCFBFD]">
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
                           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EDE6FF] text-[#5B21B6]">${currentLang === 'id' ? 'Karya' : 'Work'} 0${wIdx + 1}</span>
                           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCE7F3] text-[#9D174D]">${w.tag}</span>
+                          ${w.views ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#DCFCE7] text-[#166534]">&#9654; ${w.views}</span>` : ''}
                         </div>
                         <h3 class="font-heavy text-base sm:text-xl tracking-tight text-[var(--ink-main)] mt-1.5 leading-snug">${w.title}</h3>
                       </div>
@@ -1532,33 +1799,92 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         }
 
-        // Bind Lightbox Zoom on Gallery Images
+        // Bind Lightbox Zoom on Gallery Images & Video Zoom on Embedded Videos
         projectDetailBody.querySelectorAll('.modal-zoom-img').forEach(el => {
           el.addEventListener('click', () => openLightbox(el.getAttribute('data-modal-zoom'), el.getAttribute('data-modal-cap')));
         });
+        bindVideoZoomButtons(projectDetailBody);
 
-        // Bind Click-to-Play Google Drive Inline Video (avoids multi-iframe race & blocks Drive pop-out redirect)
+        // Bind Carousel Mute / Unmute Toggle (enforces TikTok force_muted=1 at start)
+        projectDetailBody.querySelectorAll('.carousel-mute-toggle').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const card = btn.closest('.tiktok-card-media');
+            const frame = card ? card.querySelector('.tiktok-embed-iframe') : null;
+            const zoomBtn = card ? card.querySelector('.video-zoom-btn') : null;
+            if (!frame) return;
+            const currentlyMuted = btn.getAttribute('data-muted') === '1';
+            const nextSrc = currentlyMuted ? btn.getAttribute('data-sound-src') : btn.getAttribute('data-muted-src');
+            if (!nextSrc) return;
+            frame.setAttribute('src', nextSrc);
+            if (zoomBtn) zoomBtn.setAttribute('data-video-zoom-src', nextSrc);
+            if (currentlyMuted) {
+              btn.setAttribute('data-muted', '0');
+              btn.classList.remove('bg-white/15', 'hover:bg-white/25', 'text-white', 'border-white/20');
+              btn.classList.add('bg-[#8B7CF6]', 'hover:bg-[#7A6BE5]', 'text-white', 'border-transparent');
+              btn.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>${currentLang === 'id' ? 'Bisukan' : 'Mute'}</span>`;
+            } else {
+              btn.setAttribute('data-muted', '1');
+              btn.classList.remove('bg-[#8B7CF6]', 'hover:bg-[#7A6BE5]', 'border-transparent');
+              btn.classList.add('bg-white/15', 'hover:bg-white/25', 'text-white', 'border-white/20');
+              btn.innerHTML = `<i data-lucide="volume-x" class="w-3.5 h-3.5"></i><span>${currentLang === 'id' ? 'Suara Mati' : 'Muted'}</span>`;
+            }
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+
+        // Bind Click-to-Play Google Drive Inline Video (safe fallback on file:// so it never turns black)
         projectDetailBody.querySelectorAll('.drive-play-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const wIdx = btn.getAttribute('data-drive-play');
             const driveSrc = btn.getAttribute('data-drive-src');
+            const driveUrl = btn.getAttribute('data-drive-url') || (driveSrc || '').replace('/preview', '/view');
+            if (window.location.protocol === 'file:') {
+              if (driveUrl) window.open(driveUrl, '_blank', 'noopener,noreferrer');
+              showToast(currentLang === 'id' ? 'Membuka video di Google Drive (putar inline aktif di web/Live Server)' : 'Opening video in Google Drive (inline player activates on web/Live Server)');
+              return;
+            }
+            const driveTitle = btn.getAttribute('data-drive-title') || 'Video';
             const wrap = document.getElementById(`driveWrap-${wIdx}`);
             if (!wrap || !driveSrc) return;
             wrap.innerHTML = `
-              <iframe src="${driveSrc}" title="Video Player" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <iframe src="${driveSrc}" title="${driveTitle}" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
               <div class="absolute top-0 right-0 w-16 h-16 z-10 bg-transparent" aria-hidden="true"></div>
+              <button type="button" data-video-zoom-src="${driveSrc}" data-video-zoom-url="${driveUrl}" data-video-zoom-ratio="vertical" data-video-zoom-title="${driveTitle}" data-video-zoom-drive="1" class="video-zoom-btn absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 hover:bg-[var(--accent-primary)] backdrop-blur-md text-white text-[11px] font-bold border border-white/20 shadow-lg transition-all">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                <span>${currentLang === 'id' ? 'Perbesar' : 'Zoom'}</span>
+              </button>
             `;
+            if (window.lucide) lucide.createIcons();
+            bindVideoZoomButtons(wrap);
           });
         });
 
-        // Bind Inline YouTube Switcher (avoids Error 153 by default while allowing 1-click inline playback)
+        // Bind Inline YouTube Switcher (safe fallback on file:// so it never turns black / Error 153)
         projectDetailBody.querySelectorAll('.yt-inline-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const wIdx = btn.getAttribute('data-yt-inline');
             const ytSrc = btn.getAttribute('data-yt-src');
+            const ytUrl = btn.getAttribute('data-yt-url');
+            if (window.location.protocol === 'file:') {
+              if (ytUrl) window.open(ytUrl, '_blank', 'noopener,noreferrer');
+              showToast(currentLang === 'id' ? 'Membuka video di YouTube (putar inline aktif di web/Live Server)' : 'Opening video on YouTube (inline player activates on web/Live Server)');
+              return;
+            }
+            const ytTitle = btn.getAttribute('data-yt-title') || 'YouTube Video';
             const wrap = document.getElementById(`ytWrap-${wIdx}`);
             if (wrap && ytSrc) {
-              wrap.innerHTML = `<iframe src="${ytSrc}" title="YouTube Video" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+              const sep = ytSrc.includes('?') ? '&' : '?';
+              const fullYtSrc = `${ytSrc}${sep}autoplay=1`;
+              wrap.innerHTML = `
+                <iframe src="${fullYtSrc}" title="${ytTitle}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <button type="button" data-video-zoom-src="${fullYtSrc}" data-video-zoom-url="${ytUrl || ''}" data-video-zoom-ratio="wide" data-video-zoom-title="${ytTitle}" class="video-zoom-btn absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 hover:bg-[var(--accent-primary)] backdrop-blur-md text-white text-[11px] font-bold border border-white/20 shadow-lg transition-all">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  <span>${currentLang === 'id' ? 'Perbesar' : 'Zoom'}</span>
+                </button>
+              `;
+              if (window.lucide) lucide.createIcons();
+              bindVideoZoomButtons(wrap);
             }
           });
         });
