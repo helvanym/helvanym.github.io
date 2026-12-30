@@ -18,6 +18,13 @@
       --border-soft: rgba(34, 29, 46, 0.08);
     }
 
+    html, body {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
@@ -331,7 +338,3 @@
     #scrollProgress {
       background: linear-gradient(90deg, #8B7CF6 0%, #F48C8C 35%, #52B788 70%, #60A5FA 100%);
     }
-
-body{font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#FAF7FF;margin:0;padding:24px}.card{max-width:680px;width:100%;background:#fff;border:3px solid #7C5CE6;border-radius:24px;padding:48px;text-align:center}h1{color:#211936;margin:16px 0 8px}h2{color:#7C5CE6;font-size:18px;margin:8px 0}p{color:#5F547A;font-size:14px;line-height:1.6}
-
-body{font-family:Arial,sans-serif;max-width:780px;margin:32px auto;padding:0 24px;color:#1e293b;line-height:1.5}h3{margin:0;font-size:22px}h4{margin:18px 0 6px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}p{margin:4px 0;font-size:12px}

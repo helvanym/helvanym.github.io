@@ -1061,91 +1061,46 @@ document.addEventListener('DOMContentLoaded', () => {
       const projectsContainer = document.getElementById('projectsContainer');
       const filterBtns = document.querySelectorAll('.filter-btn');
 
+      let lastProjectColCount = 0;
+
       function renderProjects(filter = 'all') {
         const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
-        projectsContainer.innerHTML = list.map((p, idx) => {
+        const colCount = window.innerWidth >= 1024 ? 3 : 2;
+        lastProjectColCount = colCount;
+        const columns = Array.from({ length: colCount }, () => []);
+
+        list.forEach((p, idx) => {
           const workImgs = Array.isArray(p.works) ? p.works.filter(w => w.img) : [];
           const mainImg = p.mainImg || (workImgs[0] && workImgs[0].img) || '';
           const mainCap = p.mainCaption || p.title;
-          const secondImg = (workImgs[1] && workImgs[1].img) || p.sideImg || '';
-          const secondCap = (workImgs[1] && workImgs[1].title) || p.sideCaption || p.title;
-          const thirdImg = (workImgs[2] && workImgs[2].img) || '';
-          const thirdCap = (workImgs[2] && workImgs[2].title) || p.subtitle;
-
-          const aspectByProject = {
-            'proj-04': 'aspect-[3/5]',
-            'proj-05': 'aspect-[4/3]',
-            'proj-06': 'aspect-[9/16]',
-            'proj-07': 'aspect-[2/3]',
-            'proj-10': 'aspect-[2/3]'
-          };
-          const pairAspect = aspectByProject[p.id] || 'aspect-[4/3]';
-          const isSinglePoster = p.id === 'proj-01' || p.id === 'proj-02';
           const titleDisplay = currentLang === 'id' && p.titleId ? p.titleId : p.title;
           const catDisplay = currentLang === 'id' && p.categoryLabelId ? p.categoryLabelId : p.categoryLabel;
 
-          let mediaGridHtml = '';
-          if (secondImg && thirdImg) {
-            // 3+ visuals (4:3 landscape): 4-col stacked pair + 8-col hero — tight gap, full-bleed
-            mediaGridHtml = `
-              <div class="grid grid-cols-12 gap-1.5 sm:gap-2 items-stretch">
-                <div class="col-span-4 flex flex-col gap-1.5 sm:gap-2">
-                  <div class="relative aspect-[4/3] rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
-                    <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover" />
-                  </div>
-                  <div class="relative aspect-[4/3] rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
-                    <img src="${thirdImg}" alt="${thirdCap}" class="w-full h-full object-cover" />
-                  </div>
-                </div>
-                <div class="col-span-8 relative rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
-                  <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover" />
-                </div>
-              </div>
-            `;
-          } else if (secondImg) {
-            // 2 visuals: full-bleed edge-to-edge frames — tight gap
-            mediaGridHtml = `
-              <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
-                <div class="relative ${pairAspect} rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
-                  <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover object-top" />
-                </div>
-                <div class="relative ${pairAspect} rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
-                  <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover object-top" />
-                </div>
-              </div>
-            `;
-          } else if (isSinglePoster) {
-            // Single poster: bold full-bleed showcase with comfortable max height on desktop
-            mediaGridHtml = `
-              <div class="relative w-full rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
-                <img src="${mainImg}" alt="${mainCap}" class="w-full h-auto max-h-[680px] object-cover object-top block" />
-              </div>
-            `;
-          } else {
-            // 1 visual: natural full-width edge-to-edge showcase
-            mediaGridHtml = `
-              <div class="relative w-full rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
-                <img src="${mainImg}" alt="${mainCap}" class="w-full h-auto block" />
-              </div>
-            `;
-          }
-
-          return `
-          <article data-open-project="${p.id}" class="project-card stack-card group rounded-[1.6rem] sm:rounded-[2rem] p-2 sm:p-3 border border-purple-200/30 hover:border-purple-200/60 transition-all duration-300 cursor-pointer" style="--stack-idx:${idx}; background: #332B4C;">
-            <!-- Ultra-Bold Large Header (No View Project Button) -->
-            <div class="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-3 px-1.5 sm:px-2 pt-1 min-w-0">
-              <span class="font-heavy text-[3.4rem] sm:text-[4.8rem] md:text-[5.25rem] text-white leading-[0.86] tracking-tighter shrink-0">${p.num}</span>
+          const cardHtml = `
+          <article data-open-project="${p.id}" class="project-card group w-full rounded-[1.25rem] sm:rounded-[1.6rem] p-2 sm:p-3 border border-purple-200/25 hover:border-purple-200/65 flex flex-col transition-colors duration-300 cursor-pointer" style="background: #332B4C; box-shadow: 0 10px 26px -12px rgba(10, 7, 22, 0.45);">
+            <!-- Compact Bold Card Header (No View Project Button) -->
+            <div class="flex items-start gap-2 sm:gap-3 mb-2 sm:mb-2.5 px-0.5 sm:px-1 pt-0.5 min-w-0">
+              <span class="font-heavy text-2xl sm:text-4xl lg:text-[2.5rem] text-white leading-[0.88] tracking-tighter shrink-0">${p.num}</span>
               <div class="min-w-0">
-                <p class="text-[9px] sm:text-[10.5px] font-semibold uppercase tracking-[0.18em] text-purple-200/70 truncate">${catDisplay}</p>
-                <h3 class="font-heavy uppercase tracking-tight text-xl sm:text-3xl md:text-[2.15rem] text-white leading-[1.02] mt-0.5">${titleDisplay}</h3>
+                <p class="text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-purple-200/75 truncate">${catDisplay}</p>
+                <h3 class="font-heavy uppercase tracking-tight text-xs sm:text-base lg:text-[1.1rem] text-white leading-[1.1] mt-0.5">${titleDisplay}</h3>
               </div>
             </div>
 
-            <!-- Tight Full-Bleed Visual Bento -->
-            ${mediaGridHtml}
+            <!-- Natural Aspect-Ratio Full-Bleed Thumbnail (Landscape Stays Landscape, Portrait Stays Portrait) -->
+            <div class="relative w-full rounded-[0.9rem] sm:rounded-[1.2rem] overflow-hidden bg-[#241E38] border border-white/10">
+              <img src="${mainImg}" alt="${mainCap}" class="w-full h-auto block" />
+            </div>
           </article>
         `;
-        }).join('');
+          columns[idx % colCount].push(cardHtml);
+        });
+
+        projectsContainer.innerHTML = columns.map(colCards => `
+          <div class="flex-1 min-w-0 flex flex-col gap-2.5 sm:gap-5">
+            ${colCards.join('')}
+          </div>
+        `).join('');
         if (window.lucide) lucide.createIcons();
 
         document.querySelectorAll('.project-card').forEach(card => {
@@ -1287,6 +1242,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       renderProjects('all');
+      window.addEventListener('resize', () => {
+        const nextCols = window.innerWidth >= 1024 ? 3 : 2;
+        if (nextCols !== lastProjectColCount) renderProjects(currentFilter);
+      }, { passive: true });
 
       // ================= DEDICATED PROJECT DETAIL TAB / VIEW + PLAYABLE VIDEO PLAYER =================
       const homeView = document.getElementById('homeView');
@@ -1842,7 +1801,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.getElementById('downloadCertBtn').addEventListener('click', () => {
         if (!currentCert) return;
-        const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${currentCert.title}</title></head><body><div class="card"><p style="text-transform:uppercase;letter-spacing:2px;font-weight:700">${currentCert.category}</p><h1>Helvany Mutia</h1><h2>${currentCert.title}</h2><p><strong>${currentCert.issuer}</strong> — ${currentCert.date}</p><p>${currentCert.details}</p></div></body></html>`;
+        const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${currentCert.title}</title><style>body{font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#FAF7FF;margin:0;padding:24px}.card{max-width:680px;width:100%;background:#fff;border:3px solid #7C5CE6;border-radius:24px;padding:48px;text-align:center}h1{color:#211936;margin:16px 0 8px}h2{color:#7C5CE6;font-size:18px;margin:8px 0}p{color:#5F547A;font-size:14px;line-height:1.6}</style></head><body><div class="card"><p style="text-transform:uppercase;letter-spacing:2px;font-weight:700">${currentCert.category}</p><h1>Helvany Mutia</h1><h2>${currentCert.title}</h2><p><strong>${currentCert.issuer}</strong> — ${currentCert.date}</p><p>${currentCert.details}</p></div></body></html>`;
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1878,7 +1837,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.getElementById('downloadCvBtn').addEventListener('click', () => {
         const cvBody = document.getElementById('cvContentBody').innerHTML;
-        const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Helvany Mutia - CV 2026</title></head><body>${cvBody}</body></html>`;
+        const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Helvany Mutia - CV 2026</title><style>body{font-family:Arial,sans-serif;max-width:780px;margin:32px auto;padding:0 24px;color:#1e293b;line-height:1.5}h3{margin:0;font-size:22px}h4{margin:18px 0 6px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}p{margin:4px 0;font-size:12px}</style></head><body>${cvBody}</body></html>`;
         const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
