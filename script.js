@@ -522,7 +522,8 @@ document.addEventListener('DOMContentLoaded', () => {
           categoryLabel: "Video & Voice-Over",
           title: "Video Editing — TV News Segments",
           subtitle: "Broadcast News Interviews & Lower-Thirds (Yogyakarta & Sleman)",
-          mainImg: PORTO_IMG.p4_tv1,
+          mainImg: "https://i.ytimg.com/vi/sY3sB8Au0u4/mqdefault.jpg",
+          fallbackImg: PORTO_IMG.p4_tv1,
           sideImg: PORTO_IMG.p4_tv2,
           mainCaption: "Yogyakarta TV News Interview Package",
           sideCaption: "Sleman Field Interview Editing",
@@ -534,7 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               title: "TV News Interview — Segment 01 (Yogyakarta)",
               tag: "YouTube Video",
-              img: PORTO_IMG.p4_tv1,
+              img: "https://i.ytimg.com/vi/sY3sB8Au0u4/mqdefault.jpg",
               embedType: "youtube",
               embedUrl: "https://www.youtube.com/embed/sY3sB8Au0u4?rel=0",
               videoUrl: "https://www.youtube.com/watch?v=sY3sB8Au0u4",
@@ -543,7 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               title: "TV News Interview — Segment 02 (Sleman)",
               tag: "YouTube Video",
-              img: PORTO_IMG.p4_tv2,
+              img: "https://i.ytimg.com/vi/9Nb6lrKIlNM/mqdefault.jpg",
               embedType: "youtube",
               embedUrl: "https://www.youtube.com/embed/9Nb6lrKIlNM?rel=0",
               videoUrl: "https://www.youtube.com/watch?v=9Nb6lrKIlNM",
@@ -629,11 +630,14 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             {
               title: "Complete Voice-Over Archive",
-              tag: "Google Drive Folder",
-              embedType: "folder",
-              embedUrl: "https://drive.google.com/embeddedfolderview?id=181bTWRCogo7ZC-hJI1cjTqgd4tyxPyp8#grid",
-              videoUrl: "https://drive.google.com/drive/folders/181bTWRCogo7ZC-hJI1cjTqgd4tyxPyp8",
-              desc: "Full collection of broadcast voice-over recordings and narration clips stored in Google Drive."
+              tag: "Google Drive Video",
+              img: PORTO_IMG.p5_tvri_vo,
+              embedType: "drive",
+              centerOdd: true,
+              embedUrl: "https://drive.google.com/file/d/1iziAt8gffUP9pVshQW74Aw9hCwJsEdkP/preview",
+              videoUrl: "https://drive.google.com/file/d/1iziAt8gffUP9pVshQW74Aw9hCwJsEdkP/view",
+              desc: "Direct Google Drive preview of broadcast voice-over recording and narration showcase.",
+              descId: "Pratinjau langsung rekaman voice-over dan narasi siaran dari Google Drive."
             }
           ]
         },
@@ -647,6 +651,9 @@ document.addEventListener('DOMContentLoaded', () => {
           title: "TikTok Content Creator — @Vay_luvblog",
           subtitle: "Viral Yogyakarta Lifestyle, Culinary & Hidden-Gem Content",
           mainImg: PORTO_IMG.p6_vayluvblog,
+          fallbackImg: PORTO_IMG.p6_vayluvblog,
+          tiktokOembed: "https://www.tiktok.com/@vay_luvblog/video/7659476442937412885",
+          tiktokOembedAlt: "https://www.tiktok.com/@vay_luvblog/video/7581745448378027284",
           sideImg: "",
           mainCaption: "@Vay_luvblog — Viral Yogyakarta Lifestyle & Travel (752K & 208.1K Views)",
           sideCaption: "",
@@ -728,6 +735,9 @@ document.addEventListener('DOMContentLoaded', () => {
           title: "TikTok Content Creator — @TheEverestProject",
           subtitle: "Daily Laser-Cutting Product Campaigns & Social Media Management",
           mainImg: PORTO_IMG.p6_everest,
+          fallbackImg: PORTO_IMG.p6_everest,
+          tiktokOembed: "https://www.tiktok.com/@everestproject_/video/7281889869582880006",
+          tiktokOembedAlt: "https://www.tiktok.com/@everestproject_/video/7285231774672686341",
           sideImg: "",
           mainCaption: "@everestproject_ — Laser-Cutting Product Content (57.8K Top Views)",
           sideCaption: "",
@@ -814,7 +824,8 @@ document.addEventListener('DOMContentLoaded', () => {
           categoryLabel: "Content & Editorial",
           title: "Content Writer & Editorial Design — Ruang Perubahan",
           subtitle: "Visual Journalism & Narrative News Carousels",
-          mainImg: PORTO_IMG.p8_work1,
+          mainImg: "https://www.instagram.com/p/C5QzmfrPG7f/media/?size=l",
+          fallbackImg: PORTO_IMG.p8_work1,
           sideImg: PORTO_IMG.p8_work3,
           mainCaption: "Ruang Perubahan — Environmental & Investigative Carousels",
           sideCaption: "Ruang Perubahan — Legislation & National Policy Carousels",
@@ -1006,6 +1017,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (closeVideoZoomBtn) closeVideoZoomBtn.addEventListener('click', closeVideoZoom);
+      window.addEventListener('resize', () => {
+        if (typeof window.__syncWorkCardHeaderHeights === 'function') {
+          window.__syncWorkCardHeaderHeights();
+        }
+      });
       if (videoZoomModal) {
         videoZoomModal.addEventListener('click', (e) => {
           if (e.target === videoZoomModal) closeVideoZoom();
@@ -1210,6 +1226,53 @@ document.addEventListener('DOMContentLoaded', () => {
         colNodes.forEach(col => projectsContainer.appendChild(col));
       }
 
+      const tiktokThumbCache = {};
+      async function fetchTikTokThumb(url) {
+        if (!url) return null;
+        if (tiktokThumbCache[url] !== undefined) return tiktokThumbCache[url];
+        try {
+          const resp = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(url)}`);
+          if (!resp.ok) throw new Error('oEmbed failed');
+          const data = await resp.json();
+          const thumb = data && data.thumbnail_url ? data.thumbnail_url : null;
+          tiktokThumbCache[url] = thumb;
+          return thumb;
+        } catch (err) {
+          tiktokThumbCache[url] = null;
+          return null;
+        }
+      }
+
+      function hydrateLiveThumbnails(root = document) {
+        if (!root) return;
+        root.querySelectorAll('img.live-thumb-img').forEach(img => {
+          if (!img.dataset.thumbBound) {
+            img.dataset.thumbBound = '1';
+            img.addEventListener('error', () => {
+              const fb = img.getAttribute('data-fallback-src');
+              if (fb && img.getAttribute('src') !== fb) {
+                img.setAttribute('src', fb);
+              }
+            });
+            img.addEventListener('load', () => {
+              if (typeof balanceProjectMasonry === 'function') balanceProjectMasonry();
+            });
+          }
+          const primaryUrl = img.getAttribute('data-tiktok-oembed');
+          const altUrl = img.getAttribute('data-tiktok-oembed-alt');
+          if (primaryUrl && img.dataset.oembedLoaded !== '1') {
+            img.dataset.oembedLoaded = '1';
+            (async () => {
+              let thumb = await fetchTikTokThumb(primaryUrl);
+              if (!thumb && altUrl) thumb = await fetchTikTokThumb(altUrl);
+              if (thumb) {
+                img.setAttribute('src', thumb);
+              }
+            })();
+          }
+        });
+      }
+
       function renderProjects(filter = 'all') {
         const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
         const colCount = window.innerWidth >= 1024 ? 3 : 2;
@@ -1234,7 +1297,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <!-- Natural Aspect-Ratio Full-Bleed Thumbnail (Landscape Stays Landscape, Portrait Stays Portrait) -->
             <div class="relative w-full rounded-[0.9rem] sm:rounded-[1.2rem] overflow-hidden bg-[#241E38] border border-white/10">
-              <img src="${mainImg}" alt="${mainCap}" class="w-full h-auto block" />
+              <img src="${mainImg}" ${p.fallbackImg ? `data-fallback-src="${p.fallbackImg}"` : ""} ${p.tiktokOembed ? `data-tiktok-oembed="${p.tiktokOembed}"` : ""} ${p.tiktokOembedAlt ? `data-tiktok-oembed-alt="${p.tiktokOembedAlt}"` : ""} referrerpolicy="no-referrer" alt="${mainCap}" class="live-thumb-img w-full h-auto block" />
             </div>
           </article>
         `);
@@ -1261,7 +1324,8 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
         if (pending === 0) {
-          balanceProjectMasonry();
+          hydrateLiveThumbnails(projectsContainer);
+        balanceProjectMasonry();
         } else {
           requestAnimationFrame(balanceProjectMasonry);
         }
@@ -1405,6 +1469,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
+      hydrateLiveThumbnails(document);
       renderProjects('all');
       window.addEventListener('resize', () => {
         const nextCols = window.innerWidth >= 1024 ? 3 : 2;
@@ -1484,10 +1549,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const renderWorkMedia = (w, wIdx) => {
           if (w.embedType === 'drive') {
             const directDrive = w.videoUrl || (w.embedUrl || '').replace('/preview', '/view');
+            const isWideDrive = w.ratio === 'wide';
+            const driveFrameClass = isWideDrive
+              ? 'w-full max-w-[680px] aspect-video'
+              : 'w-full max-w-[330px] aspect-[9/16]';
+            const zoomRatio = isWideDrive ? 'wide' : 'vertical';
             if (isFileProtocol && w.img) {
               return `
                 <div class="bg-[#120D1D] py-4 px-3 flex flex-col items-center justify-center gap-2.5">
-                  <div class="relative w-full max-w-[330px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-lg group">
+                  <div class="relative ${driveFrameClass} rounded-2xl overflow-hidden bg-black shadow-lg group">
                     <img src="${w.img}" alt="${w.title}" class="w-full h-full object-cover opacity-90 block" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col items-center justify-center gap-3 p-4">
                       <a href="${directDrive}" target="_blank" rel="noopener noreferrer" class="w-16 h-16 rounded-full bg-[var(--accent-primary)] hover:opacity-95 text-white shadow-2xl flex items-center justify-center transition-all" aria-label="Play ${w.title}">
@@ -1501,12 +1571,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             return `
               <div class="bg-[#120D1D] py-4 px-3 flex flex-col items-center justify-center gap-2.5">
-                <div id="driveWrap-${wIdx}" class="relative w-full max-w-[330px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-lg">
+                <div id="driveWrap-${wIdx}" class="relative ${driveFrameClass} rounded-2xl overflow-hidden bg-black shadow-lg">
                   <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
                   <div class="absolute top-0 right-0 w-16 h-16 z-10 bg-transparent" aria-hidden="true"></div>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
-                  <button type="button" data-video-zoom-src="${w.embedUrl}" data-video-zoom-url="${directDrive}" data-video-zoom-ratio="vertical" data-video-zoom-title="${w.title}" data-video-zoom-drive="1" class="video-zoom-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-sm transition-all">
+                  <button type="button" data-video-zoom-src="${w.embedUrl}" data-video-zoom-url="${directDrive}" data-video-zoom-ratio="${zoomRatio}" data-video-zoom-title="${w.title}" data-video-zoom-drive="1" class="video-zoom-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-sm transition-all">
                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                     <span>${currentLang === 'id' ? 'Perbesar Video' : 'Zoom Video'}</span>
                   </button>
@@ -1739,11 +1809,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
               <div class="grid ${workColsClass} gap-6">
                 ${works.map((w, wIdx) => `
-                  <article class="rounded-3xl overflow-hidden bg-white border border-purple-100 shadow-sm flex flex-col ${(w.fullSpan || (w.embedType === 'folder' && works.length % 2 === 1)) ? 'lg:col-span-2' : ''}">
+                  <article class="rounded-3xl overflow-hidden bg-white border border-purple-100 shadow-sm flex flex-col ${w.centerOdd ? 'lg:col-span-2 lg:max-w-[500px] lg:mx-auto lg:w-full' : ((w.fullSpan || (w.embedType === 'folder' && works.length % 2 === 1)) ? 'lg:col-span-2' : '')}">
                     <!-- Per-Work Header -->
-                    <div class="px-5 py-4 border-b border-purple-100 flex items-center justify-between gap-3 bg-[#FCFBFD]">
+                    <div class="work-card-header px-5 py-4 border-b border-purple-100 flex items-start justify-between gap-3 bg-[#FCFBFD]">
                       <div class="min-w-0">
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
                           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EDE6FF] text-[#5B21B6]">${currentLang === 'id' ? 'Karya' : 'Work'} 0${wIdx + 1}</span>
                           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCE7F3] text-[#9D174D]">${w.tag}</span>
                           ${w.views ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#DCFCE7] text-[#166534]">&#9654; ${w.views}</span>` : ''}
@@ -1771,13 +1841,6 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </div>
 
-            <!-- Back to Top Button at Bottom of Project Page -->
-            <div class="flex justify-center pt-6 border-t border-purple-100">
-              <button type="button" id="projectBackToTopBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-purple-50 border border-purple-200 text-xs sm:text-sm font-bold text-[var(--ink-main)] shadow-sm active:scale-95 transition-all">
-                <i data-lucide="arrow-up" class="w-4 h-4 text-[var(--accent-primary)]"></i>
-                <span>${currentLang === 'id' ? 'Kembali ke Atas' : 'Back to Top'}</span>
-              </button>
-            </div>
           </div>
         `;
 
@@ -1792,17 +1855,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (window.lucide) lucide.createIcons();
 
-        const backToTopBtn = document.getElementById('projectBackToTopBtn');
-        if (backToTopBtn) {
-          backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-        }
-
         // Bind Lightbox Zoom on Gallery Images & Video Zoom on Embedded Videos
         projectDetailBody.querySelectorAll('.modal-zoom-img').forEach(el => {
           el.addEventListener('click', () => openLightbox(el.getAttribute('data-modal-zoom'), el.getAttribute('data-modal-cap')));
         });
+        function syncWorkCardHeaderHeights() {
+          const cards = Array.from(projectDetailBody.querySelectorAll('article'));
+          const headers = cards
+            .filter(c => !c.classList.contains('lg:col-span-2'))
+            .map(c => c.querySelector('.work-card-header'))
+            .filter(Boolean);
+          headers.forEach(h => { h.style.minHeight = ''; });
+          if (headers.length < 2 || window.innerWidth < 640) return;
+          const maxH = Math.max(...headers.map(h => Math.ceil(h.getBoundingClientRect().height)));
+          if (maxH > 0) {
+            headers.forEach(h => { h.style.minHeight = `${maxH}px`; });
+          }
+        }
+        window.__syncWorkCardHeaderHeights = syncWorkCardHeaderHeights;
+        requestAnimationFrame(() => {
+          syncWorkCardHeaderHeights();
+          requestAnimationFrame(syncWorkCardHeaderHeights);
+        });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(syncWorkCardHeaderHeights);
+        }
+
         bindVideoZoomButtons(projectDetailBody);
 
         // Bind Carousel Mute / Unmute Toggle (enforces TikTok force_muted=1 at start)
@@ -1889,7 +1967,6 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         });
       }
-      document.getElementById('backToPortfolioBtn').addEventListener('click', () => closeProjectView(true));
       document.getElementById('prevProjectBtn').addEventListener('click', () => {
         const prevIdx = (currentProjectIdx - 1 + projects.length) % projects.length;
         openProjectModal(projects[prevIdx].id);

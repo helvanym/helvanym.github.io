@@ -175,7 +175,7 @@
 
             <div class="fan-card absolute w-48 sm:w-64 rounded-3xl bg-white p-2 sm:p-2.5 shadow-xl border border-black/5" data-fan-idx="1" data-rel="center">
               <div class="w-full h-36 sm:h-48 rounded-2xl overflow-hidden bg-pink-100">
-                <img src="assets/p6_vayluvblog.jpg" alt="752K+ Viral TikTok Views" class="w-full h-full object-cover pointer-events-none" />
+                <img src="assets/p6_vayluvblog.jpg" data-tiktok-oembed="https://www.tiktok.com/@vay_luvblog/video/7659476442937412885" data-tiktok-oembed-alt="https://www.tiktok.com/@vay_luvblog/video/7581745448378027284" referrerpolicy="no-referrer" alt="752K+ Viral TikTok Views" class="live-thumb-img w-full h-full object-cover pointer-events-none" />
               </div>
               <div class="p-2.5 sm:p-3">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-secondary-soft); color: #9D174D;">Content Creator</span>
@@ -186,7 +186,7 @@
 
             <div class="fan-card absolute w-48 sm:w-64 rounded-3xl bg-white p-2 sm:p-2.5 shadow-xl border border-black/5" data-fan-idx="2" data-rel="right">
               <div class="w-full h-36 sm:h-48 rounded-2xl overflow-hidden bg-sky-100">
-                <img src="assets/p8_rp_top.jpg" alt="Ruang Perubahan Editorial" class="w-full h-full object-cover pointer-events-none" />
+                <img src="https://www.instagram.com/p/C5QzmfrPG7f/media/?size=l" data-fallback-src="assets/p8_rp_top.jpg" referrerpolicy="no-referrer" alt="Ruang Perubahan Editorial" class="live-thumb-img w-full h-full object-cover pointer-events-none" />
               </div>
               <div class="p-2.5 sm:p-3">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-sky-soft); color: #1E40AF;" data-i18n="fan2Tag">Editorial</span>
@@ -197,7 +197,7 @@
 
             <div class="fan-card absolute w-48 sm:w-64 rounded-3xl bg-white p-2 sm:p-2.5 shadow-xl border border-black/5" data-fan-idx="3" data-rel="hidden">
               <div class="w-full h-36 sm:h-48 rounded-2xl overflow-hidden bg-emerald-100">
-                <img src="assets/p6_everest.jpg" alt="@TheEverestProject Daily Content" class="w-full h-full object-cover pointer-events-none" />
+                <img src="assets/p6_everest.jpg" data-tiktok-oembed="https://www.tiktok.com/@everestproject_/video/7281889869582880006" data-tiktok-oembed-alt="https://www.tiktok.com/@everestproject_/video/7285231774672686341" referrerpolicy="no-referrer" alt="@TheEverestProject Daily Content" class="live-thumb-img w-full h-full object-cover pointer-events-none" />
               </div>
               <div class="p-2.5 sm:p-3">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-mint-soft); color: #166534;" data-i18n="fan3Tag">Brand Reels</span>
@@ -434,25 +434,19 @@
   <!-- ================= DEDICATED PROJECT DETAIL TAB / VIEW ================= -->
   <section id="projectDetailView" class="hidden view-transition min-h-screen pt-24 pb-20 px-4 sm:px-6 relative" style="background: var(--bg-base);">
     <div class="max-w-5xl mx-auto">
-      <!-- Top Bar: Back Button + Project Switcher -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-black/10">
-        <button type="button" id="backToPortfolioBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/10 hover:border-purple-400 text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition-all">
-          <i data-lucide="arrow-left" class="w-4 h-4 text-[var(--accent-primary)]"></i>
-          <span data-i18n="backToPortfolio">Back to Portfolio</span>
-        </button>
-        <span id="projectDetailCounter" class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] hidden sm:inline">Project 01 / 09</span>
-        <div class="flex items-center gap-2">
-          <button type="button" id="prevProjectBtn" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white border border-black/10 hover:bg-purple-50 text-xs font-bold active:scale-95 transition-all">
-            <i data-lucide="chevron-left" class="w-4 h-4"></i> <span data-i18n="prevBtn">Prev</span>
-          </button>
-          <button type="button" id="nextProjectBtn" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white border border-black/10 hover:bg-purple-50 text-xs font-bold active:scale-95 transition-all">
-            <span data-i18n="nextBtn">Next</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
       <!-- Dynamic Project Page Body -->
-      <div id="projectDetailBody" class="mt-8"></div>
+      <div id="projectDetailBody"></div>
+
+      <!-- Bottom Bar: Prev (Left) + Project Counter (Center) + Next (Right) -->
+      <div class="mt-10 pt-6 border-t border-purple-100 flex items-center justify-between gap-3">
+        <button type="button" id="prevProjectBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-black/10 hover:bg-purple-50 hover:border-purple-300 text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition-all">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> <span data-i18n="prevBtn">Prev</span>
+        </button>
+        <span id="projectDetailCounter" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--ink-muted)] text-center">Project 01 / 11</span>
+        <button type="button" id="nextProjectBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-black/10 hover:bg-purple-50 hover:border-purple-300 text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition-all">
+          <span data-i18n="nextBtn">Next</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
     </div>
   </section>
 
