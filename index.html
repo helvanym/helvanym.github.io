@@ -6,7 +6,7 @@
   <title>Helvany Mutia — Communication, Media &amp; Customer Expert Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="style.css" />
@@ -20,20 +20,25 @@
 
   <!-- Sticky Glassmorphic Navigation -->
   <header class="fixed top-0 left-0 right-0 z-40 glass-nav">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 relative flex items-center justify-between gap-3">
       <a href="#hero" aria-label="Helvany Mutia Home" class="inline-flex items-center shrink-0 select-none hover:scale-105 active:scale-95 transition-transform">
         <span id="brandLogoHM" class="hm-dynamic-logo font-display font-extrabold tracking-[-0.06em] text-2xl sm:text-[1.8rem] leading-none">HM</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]" aria-label="Main Navigation">
-        <a href="#about" class="hover:text-[var(--accent-primary)] transition-colors">About</a>
-        <a href="#projects" class="hover:text-[var(--accent-primary)] transition-colors">Projects</a>
-        <a href="#contact" class="hover:text-[var(--accent-primary)] transition-colors">Contact</a>
+      <nav class="hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-7 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]" aria-label="Main Navigation">
+        <a href="#about" data-i18n="navAbout" class="hover:text-[var(--accent-primary)] transition-colors">About</a>
+        <a href="#projects" data-i18n="navProjects" class="hover:text-[var(--accent-primary)] transition-colors">Projects</a>
+        <a href="#contact" data-i18n="navContact" class="hover:text-[var(--accent-primary)] transition-colors">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <button type="button" id="navContactBtn" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-bold text-white shadow-sm hover:opacity-90 active:scale-95 transition-all" style="background: var(--accent-primary);">
-          <span>Contact Me</span>
+          <span data-i18n="navContactBtn">Contact Me</span>
+        </button>
+
+        <button type="button" id="langToggleBtn" aria-label="Switch Language" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 border border-purple-200/80 text-[11px] font-bold text-[var(--ink-main)] shadow-xs hover:border-purple-400 active:scale-95 transition-all">
+          <span id="langEnPill" class="px-1.5 py-0.5 rounded-full bg-[#8B7CF6] text-white transition-colors">EN</span>
+          <span id="langIdPill" class="px-1.5 py-0.5 rounded-full text-[var(--ink-muted)] transition-colors">ID</span>
         </button>
 
         <button type="button" id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-2 rounded-xl bg-white/80 border border-purple-200/70 active:scale-95 transition-transform">
@@ -45,66 +50,66 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="mobile-drawer md:hidden overflow-hidden border-t border-purple-100 bg-[var(--bg-base)]">
       <div class="px-4 py-3 flex flex-col gap-1 text-sm font-semibold">
-        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-purple-100/60">About</a>
-        <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-purple-100/60">Projects</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-purple-100/60">Contact</a>
+        <a href="#about" data-i18n="navAbout" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-purple-100/60">About</a>
+        <a href="#projects" data-i18n="navProjects" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-purple-100/60">Projects</a>
+        <a href="#contact" data-i18n="navContact" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-purple-100/60">Contact</a>
       </div>
     </div>
   </header>
 
   <main id="homeView" class="view-transition">
-    <!-- ================= HERO SECTION (Full-Viewport Desktop Stage + 6 Floating Skill Badges) ================= -->
-    <section id="hero" class="relative lg:min-h-[100svh] flex flex-col justify-between pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-8 px-3 sm:px-6 overflow-hidden">
+    <!-- ================= HERO SECTION (Full-Viewport Mobile & Desktop Stage + Identical 6 Floating Skill Badges) ================= -->
+    <section id="hero" class="relative min-h-[100svh] flex flex-col justify-between pt-16 pb-6 sm:pt-16 sm:pb-9 lg:pt-16 lg:pb-8 px-3 sm:px-6 overflow-hidden">
       <div class="pastel-orb w-64 h-64 sm:w-80 sm:h-80 -top-10 -left-16" style="background: var(--accent-primary-soft);"></div>
       <div class="pastel-orb w-72 h-72 sm:w-96 sm:h-96 top-20 -right-24" style="background: var(--accent-secondary-soft); animation-delay: 2s;"></div>
       <div class="pastel-orb w-56 h-56 sm:w-72 sm:h-72 bottom-0 left-1/3" style="background: var(--accent-mint-soft); animation-delay: 4s;"></div>
 
-      <div class="max-w-6xl w-full mx-auto relative z-10 flex-1 flex flex-col justify-between">
-        <!-- Oversized Editorial Display Headline -->
-        <div class="text-center max-w-6xl mx-auto reveal-up pt-2 sm:pt-3">
-          <h1 class="font-display font-extrabold tracking-[-0.04em] leading-[0.9] text-[clamp(3.15rem,11.5vw,8.5rem)] text-[var(--ink-main)] select-none">
-            HI, I'M <span style="color: var(--accent-primary);">VANY</span>
+      <div class="max-w-6xl w-full mx-auto relative z-10 flex-1 flex flex-col">
+        <!-- Oversized 2-Line Editorial Display Headline (Vertically Centered Between Header & Portrait) -->
+        <div class="flex-1 flex items-center justify-center text-center max-w-6xl w-full mx-auto reveal-up py-4 sm:py-5">
+          <h1 data-i18n-html="heroHeadline" class="font-display font-extrabold tracking-[-0.04em] leading-[0.92] text-[clamp(2.55rem,9.8vw,6.75rem)] text-[var(--ink-main)] select-none">
+            HI. I'M HEL<span style="color: var(--accent-primary);">VANY</span><br />MUTIA
           </h1>
         </div>
 
-        <!-- Lower Stage: Enlarged Portrait Anchored Down + 6 Staggered Floating Badges -->
-        <div class="flex-1 flex flex-col justify-end mt-4 sm:mt-6">
+        <!-- Lower Stage: Enlarged Portrait Anchored Down + Identical 6 Staggered Floating Badges on Mobile & PC -->
+        <div class="flex flex-col justify-end shrink-0">
           <div class="flex justify-center reveal-up">
-            <div class="relative w-full max-w-[380px] sm:max-w-[700px] md:max-w-[820px] lg:max-w-[920px] flex items-end justify-center pt-2 sm:pt-4 pb-0">
-              <!-- Left Side Floating Badges (3 Staggered) -->
-              <span class="absolute top-[10%] left-2 sm:top-[12%] sm:left-8 md:left-14 lg:left-16 z-20 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10.5px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-slow border border-white/95" style="--rot:-5deg; background: var(--accent-sky-soft); color: #1E40AF;">
+            <div class="relative w-full max-w-[390px] sm:max-w-[700px] md:max-w-[820px] lg:max-w-[920px] flex items-end justify-center pt-4 sm:pt-4 pb-0">
+              <!-- Left Side Floating Badges (3 Staggered — Visible on Mobile & PC) -->
+              <span class="absolute top-[4%] left-1 sm:top-[12%] sm:left-8 md:left-14 lg:left-16 z-20 inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-slow border border-white/95" style="--rot:-5deg; background: var(--accent-sky-soft); color: #1E40AF;">
                 <i data-lucide="headphones" class="w-3 h-3 sm:w-4 sm:h-4 shrink-0"></i>
-                <span>Customer Expert</span>
+                <span data-i18n="badge1">Customer Expert</span>
               </span>
 
-              <span class="hidden sm:inline-flex absolute top-[43%] sm:left-0 md:left-1 lg:left-2 z-20 items-center gap-2 px-4 py-2 rounded-full text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-delayed border border-white/95" style="--rot:-3.5deg; animation-delay: 1.1s; background: #EDE6FF; color: #5B21B6;">
-                <i data-lucide="mic" class="w-4 h-4 shrink-0"></i>
-                <span>Voice-Over</span>
+              <span class="absolute top-[37%] left-0 sm:top-[43%] sm:left-0 md:left-1 lg:left-2 z-20 inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-delayed border border-white/95" style="--rot:-3.5deg; animation-delay: 1.1s; background: #EDE6FF; color: #5B21B6;">
+                <i data-lucide="mic" class="w-3 h-3 sm:w-4 sm:h-4 shrink-0"></i>
+                <span data-i18n="badge2">Voice-Over</span>
               </span>
 
-              <span class="absolute bottom-[22%] left-0 sm:bottom-[15%] sm:left-8 md:left-12 lg:left-16 z-20 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10.5px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-delayed border border-white/95" style="--rot:3.5deg; animation-delay: 0.7s; background: var(--accent-secondary-soft); color: #9D174D;">
+              <span class="absolute bottom-[13%] left-1 sm:bottom-[15%] sm:left-8 md:left-12 lg:left-16 z-20 inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-delayed border border-white/95" style="--rot:3.5deg; animation-delay: 0.7s; background: var(--accent-secondary-soft); color: #9D174D;">
                 <i data-lucide="radio" class="w-3 h-3 sm:w-4 sm:h-4 shrink-0"></i>
-                <span>Broadcasting</span>
+                <span data-i18n="badge3">Broadcasting</span>
               </span>
 
-              <!-- Right Side Floating Badges (3 Staggered) -->
-              <span class="absolute top-[18%] right-0 sm:top-[16%] sm:right-6 md:right-10 lg:right-14 z-20 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10.5px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-delayed border border-white/95" style="--rot:4.5deg; background: var(--accent-mint-soft); color: #166534;">
+              <!-- Right Side Floating Badges (3 Staggered — Visible on Mobile & PC) -->
+              <span class="absolute top-[8%] right-1 sm:top-[16%] sm:right-6 md:right-10 lg:right-14 z-20 inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-delayed border border-white/95" style="--rot:4.5deg; background: var(--accent-mint-soft); color: #166534;">
                 <i data-lucide="video" class="w-3 h-3 sm:w-4 sm:h-4 shrink-0"></i>
-                <span>Content Creator</span>
+                <span data-i18n="badge4">Content Creator</span>
               </span>
 
-              <span class="hidden sm:inline-flex absolute top-[46%] sm:right-0 md:right-1 lg:right-2 z-20 items-center gap-2 px-4 py-2 rounded-full text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-slow border border-white/95" style="--rot:3.5deg; animation-delay: 0.9s; background: #FFEDD5; color: #9A3412;">
-                <i data-lucide="clapperboard" class="w-4 h-4 shrink-0"></i>
-                <span>Video Editing</span>
+              <span class="absolute top-[40%] right-0 sm:top-[46%] sm:right-0 md:right-1 lg:right-2 z-20 inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-slow border border-white/95" style="--rot:3.5deg; animation-delay: 0.9s; background: #FFEDD5; color: #9A3412;">
+                <i data-lucide="clapperboard" class="w-3 h-3 sm:w-4 sm:h-4 shrink-0"></i>
+                <span data-i18n="badge5">Video Editing</span>
               </span>
 
-              <span class="absolute bottom-[14%] right-2 sm:bottom-[14%] sm:right-12 md:right-16 lg:right-20 z-20 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10.5px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-slow border border-white/95" style="--rot:-4.5deg; animation-delay: 1.7s; background: var(--accent-butter); color: #92400E;">
+              <span class="absolute bottom-[11%] right-1 sm:bottom-[14%] sm:right-12 md:right-16 lg:right-20 z-20 inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs md:text-sm font-bold whitespace-nowrap leading-none shadow-md float-slow border border-white/95" style="--rot:-4.5deg; animation-delay: 1.7s; background: var(--accent-butter); color: #92400E;">
                 <i data-lucide="pen-tool" class="w-3 h-3 sm:w-4 sm:h-4 shrink-0"></i>
-                <span>Scriptwriting</span>
+                <span data-i18n="badge6">Scriptwriting</span>
               </span>
 
-              <!-- Frameless Transparent Close-Up Portrait (Enlarged for Full-Viewport Desktop Presence) -->
-              <div id="heroPhotoDropzone" class="group relative w-64 h-64 sm:w-[22rem] sm:h-[22rem] md:w-[25rem] md:h-[25rem] lg:w-[clamp(21rem,45vh,30rem)] lg:h-[clamp(21rem,45vh,30rem)] flex items-end justify-center z-10 shrink-0">
+              <!-- Frameless Transparent Close-Up Portrait (Enlarged for Full-Viewport Mobile & Desktop Presence) -->
+              <div id="heroPhotoDropzone" class="group relative w-[clamp(16rem,42vh,21rem)] h-[clamp(16rem,42vh,21rem)] sm:w-[22rem] sm:h-[22rem] md:w-[25rem] md:h-[25rem] lg:w-[clamp(21rem,45vh,30rem)] lg:h-[clamp(21rem,45vh,30rem)] flex items-end justify-center z-10 shrink-0">
                 <img id="heroPhotoPreview" src="assets/hero_helvany_cutout.webp" alt="Helvany Mutia Portrait" class="w-full h-full object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.025] drop-shadow-[0_20px_34px_rgba(91,71,168,0.18)]" />
               </div>
             </div>
@@ -113,10 +118,10 @@
           <!-- Hero Bottom Bar -->
           <div class="mt-0 flex flex-col items-center justify-center gap-3.5 pt-5 border-t border-purple-200/70 reveal-up">
             <p class="w-full max-w-2xl text-sm sm:text-base font-medium text-[var(--ink-muted)] text-center leading-relaxed">
-              Scroll down to explore my work — <span class="font-bold text-[var(--ink-main)]">and let&rsquo;s collaborate to bring your next project to life.</span>
+              <span data-i18n="heroSub1">Scroll down to explore my work —</span> <span data-i18n="heroSub2" class="font-bold text-[var(--ink-main)]">and let&rsquo;s collaborate to bring your next project to life.</span>
             </p>
 
-            <a href="#intro" aria-label="Scroll to explore" class="group inline-flex flex-col items-center justify-center w-12 h-11 hover:scale-110 active:scale-95 transition-transform">
+            <a href="#intro" id="heroScrollCue" aria-label="Scroll to explore" class="group inline-flex flex-col items-center justify-center w-12 h-11 hover:scale-110 active:scale-95 transition-transform">
               <svg class="chevron-wave-1 w-6 h-4 -mb-1.5" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="4 3 12 11 20 3"></polyline>
               </svg>
@@ -130,26 +135,26 @@
     </section>
 
     <!-- ================= INTRO & INTERACTIVE HIGHLIGHTS (Fanned 3D Cards + Easy Swipe/Tap Controls) ================= -->
-    <section id="intro" class="py-14 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
+    <section id="intro" class="scroll-mt-16 pt-6 pb-14 sm:pt-12 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-5 space-y-5 reveal-up">
           <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Highlights
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span data-i18n="highlightsBadge">Highlights</span>
           </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
-            I craft <span style="color: var(--accent-secondary);">empathetic</span>, clear, and engaging communication across media &amp; global support.
+          <h2 data-i18n-html="introHeading" class="font-display text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+            Turning <span style="color: var(--accent-secondary);">stories</span> into impact, and <span style="color: var(--accent-primary);">empathy</span> into seamless digital experiences.
           </h2>
-          <p class="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed">
+          <p data-i18n-html="introBody" class="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed">
             Combining a <strong>Communication &amp; Multimedia (Broadcasting)</strong> degree with 2 years of international <strong>Customer Service Expert</strong> experience across ASEAN, APAC, EMEA, and LATAM markets, alongside hands-on content creation, voice-over, and editorial journalism.
           </p>
 
           <div class="pt-3 border-t border-purple-200/60 space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">Core Areas:</p>
+            <p data-i18n="coreAreasLabel" class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">Core Areas:</p>
             <div class="flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wide">
-              <span class="px-3 py-1.5 rounded-lg bg-white border border-purple-100 shadow-sm text-[var(--ink-main)]">Customer Experience</span>
-              <span class="px-3 py-1.5 rounded-lg bg-white border border-purple-100 shadow-sm text-[var(--ink-main)]">Content Creation</span>
-              <span class="px-3 py-1.5 rounded-lg bg-white border border-purple-100 shadow-sm text-[var(--ink-main)]">Broadcasting &amp; VO</span>
-              <span class="px-3 py-1.5 rounded-lg bg-white border border-purple-100 shadow-sm text-[var(--ink-main)]">Editorial &amp; Design</span>
+              <span data-i18n="core1" class="px-3 py-1.5 rounded-lg bg-white border border-purple-100 shadow-sm text-[var(--ink-main)]">Customer Experience</span>
+              <span data-i18n="core2" class="px-3 py-1.5 rounded-lg bg-white border border-purple-100 shadow-sm text-[var(--ink-main)]">Content Creation</span>
+              <span data-i18n="core3" class="px-3 py-1.5 rounded-lg bg-white border border-purple-100 shadow-sm text-[var(--ink-main)]">Broadcasting &amp; VO</span>
+              <span data-i18n="core4" class="px-3 py-1.5 rounded-lg bg-white border border-purple-100 shadow-sm text-[var(--ink-main)]">Editorial &amp; Design</span>
             </div>
           </div>
         </div>
@@ -163,8 +168,8 @@
               </div>
               <div class="p-2.5 sm:p-3">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-primary-soft); color: var(--accent-primary);">Broadcasting</span>
-                <p class="font-display font-bold text-xs sm:text-sm mt-1">TVRI Voice-Over &amp; Floor Director</p>
-                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">Live Studio &amp; News Highlights</p>
+                <p class="font-display font-bold text-xs sm:text-sm mt-1" data-i18n="fan0Title">TVRI Voice-Over &amp; Floor Director</p>
+                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5" data-i18n="fan0Sub">Live Studio &amp; News Highlights</p>
               </div>
             </div>
 
@@ -174,8 +179,8 @@
               </div>
               <div class="p-2.5 sm:p-3">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-secondary-soft); color: #9D174D;">Content Creator</span>
-                <p class="font-display font-bold text-xs sm:text-sm mt-1">668K+ Viral TikTok Views</p>
-                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">@Vay_luvblog · Culinary &amp; Travel</p>
+                <p class="font-display font-bold text-xs sm:text-sm mt-1" data-i18n="fan1Title">668K+ Viral TikTok Views</p>
+                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5" data-i18n="fan1Sub">@Vay_luvblog · Culinary &amp; Travel</p>
               </div>
             </div>
 
@@ -184,9 +189,9 @@
                 <img src="assets/p8_rp_top.jpg" alt="Ruang Perubahan Editorial" class="w-full h-full object-cover pointer-events-none" />
               </div>
               <div class="p-2.5 sm:p-3">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-sky-soft); color: #1E40AF;">Editorial</span>
-                <p class="font-display font-bold text-xs sm:text-sm mt-1">Narrative Writer &amp; Designer</p>
-                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">Ruang Perubahan · Visual News</p>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-sky-soft); color: #1E40AF;" data-i18n="fan2Tag">Editorial</span>
+                <p class="font-display font-bold text-xs sm:text-sm mt-1" data-i18n="fan2Title">Narrative Writer &amp; Designer</p>
+                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5" data-i18n="fan2Sub">Ruang Perubahan · Visual News</p>
               </div>
             </div>
 
@@ -195,9 +200,9 @@
                 <img src="assets/p6_everest.jpg" alt="@TheEverestProject Daily Content" class="w-full h-full object-cover pointer-events-none" />
               </div>
               <div class="p-2.5 sm:p-3">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-mint-soft); color: #166534;">Brand Reels</span>
-                <p class="font-display font-bold text-xs sm:text-sm mt-1">4 Videos / Day Pipeline</p>
-                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">@TheEverestProject · 57.8K Views</p>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-mint-soft); color: #166534;" data-i18n="fan3Tag">Brand Reels</span>
+                <p class="font-display font-bold text-xs sm:text-sm mt-1" data-i18n="fan3Title">4 Videos / Day Pipeline</p>
+                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5" data-i18n="fan3Sub">@TheEverestProject · 57.8K Views</p>
               </div>
             </div>
 
@@ -206,9 +211,9 @@
                 <img src="assets/p1_ranau.jpg" alt="Poster Design — Danau Ranau &amp; PALSU" class="w-full h-full object-cover pointer-events-none" />
               </div>
               <div class="p-2.5 sm:p-3">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-butter); color: #92400E;">Poster Design</span>
-                <p class="font-display font-bold text-xs sm:text-sm mt-1">Film &amp; Tourism Posters</p>
-                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">PALSU Short Movie &amp; Danau Ranau</p>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-butter); color: #92400E;" data-i18n="fan4Tag">Poster Design</span>
+                <p class="font-display font-bold text-xs sm:text-sm mt-1" data-i18n="fan4Title">Film &amp; Tourism Posters</p>
+                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5" data-i18n="fan4Sub">PALSU Short Movie &amp; Danau Ranau</p>
               </div>
             </div>
 
@@ -217,9 +222,9 @@
                 <img src="assets/p2_photo_top.jpg" alt="Human Interest Photojournalism" class="w-full h-full object-cover pointer-events-none" />
               </div>
               <div class="p-2.5 sm:p-3">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-secondary-soft); color: #9D174D;">Photojournalism</span>
-                <p class="font-display font-bold text-xs sm:text-sm mt-1">Human Interest Series</p>
-                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">Documentary Stories &amp; Portraits</p>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-secondary-soft); color: #9D174D;" data-i18n="fan5Tag">Photojournalism</span>
+                <p class="font-display font-bold text-xs sm:text-sm mt-1" data-i18n="fan5Title">Human Interest Series</p>
+                <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5" data-i18n="fan5Sub">Documentary Stories &amp; Portraits</p>
               </div>
             </div>
           </div>
@@ -246,7 +251,7 @@
     </section>
 
     <!-- ================= ABOUT ME & KINETIC SCROLL-REVEAL BIO ================= -->
-    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
+    <section id="about" class="scroll-mt-16 py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
       <div class="max-w-4xl mx-auto text-center relative">
         <div class="flex w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl items-center justify-center shadow-md float-slow absolute -top-2 left-1 sm:left-4" style="--rot:-12deg; background: var(--accent-butter);">
           <i data-lucide="smile" class="w-4 h-4 sm:w-6 sm:h-6 text-amber-600"></i>
@@ -255,41 +260,38 @@
           <i data-lucide="mic" class="w-4 h-4 sm:w-6 sm:h-6 text-[var(--accent-primary)]"></i>
         </div>
 
-        <h2 class="font-display font-extrabold tracking-tight text-4xl sm:text-6xl uppercase mb-8 reveal-up">About Me</h2>
+        <h2 data-i18n="aboutHeading" class="font-display font-extrabold tracking-tight text-4xl sm:text-6xl uppercase mb-8 reveal-up">About Me</h2>
 
         <p id="kineticBio" class="font-display text-xl sm:text-3xl font-semibold leading-snug tracking-tight text-left sm:text-center"></p>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-10">
           <div class="rounded-2xl p-4 bg-white border border-black/5 shadow-sm reveal-up">
             <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-primary);">3.68</p>
-            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium">GPA / 4.00 · Broadcasting</p>
+            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium" data-i18n="stat1Sub">GPA / 4.00 · Broadcasting</p>
           </div>
           <div class="rounded-2xl p-4 bg-white border border-black/5 shadow-sm reveal-up" style="transition-delay: 60ms;">
-            <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-secondary);">2+ Yrs</p>
-            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium">Customer Service Expert</p>
+            <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-secondary);" data-i18n="stat2Val">2+ Yrs</p>
+            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium" data-i18n="stat2Sub">Customer Service Expert</p>
           </div>
           <div class="rounded-2xl p-4 bg-white border border-black/5 shadow-sm reveal-up" style="transition-delay: 120ms;">
             <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-mint);">668K+</p>
-            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium">Top Organic Video Views</p>
+            <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium" data-i18n="stat3Sub">Top Organic Video Views</p>
           </div>
           <div class="rounded-2xl p-4 bg-white border border-black/5 shadow-sm reveal-up" style="transition-delay: 180ms;">
-            <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-sky);">4 Regions</p>
+            <p class="font-display text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-sky);" data-i18n="stat4Val">4 Regions</p>
             <p class="text-xs text-[var(--ink-muted)] mt-1 font-medium">SEA, APAC, EMEA &amp; LATAM</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= SERVICES SECTION ================= -->
-    <section id="services" class="relative overflow-hidden rounded-t-[2.5rem] sm:rounded-t-[4rem] bg-white pt-14 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 shadow-[0_-12px_40px_rgba(35,27,54,0.04)] border-t border-purple-100">
+    <!-- ================= CAPABILITIES SECTION ================= -->
+    <section id="services" class="scroll-mt-16 relative overflow-hidden rounded-t-[2.5rem] sm:rounded-t-[4rem] bg-white pt-14 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 shadow-[0_-12px_40px_rgba(35,27,54,0.04)] border-t border-purple-100">
       <div class="max-w-5xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12 reveal-up">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-[var(--accent-primary)]">Capabilities</span>
-            <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">Services</h2>
-          </div>
-          <p class="text-sm text-[var(--ink-muted)] max-w-sm">
-            Bridging global customer operations, digital content production, and broadcast storytelling with empathy and precision.
+        <div class="flex flex-col items-start gap-3 mb-10 sm:mb-12 reveal-up">
+          <h2 data-i18n="capHeading" class="font-display font-black text-4xl sm:text-6xl lg:text-[4.25rem] uppercase tracking-tight leading-none" style="color: var(--accent-primary);">Capabilities</h2>
+          <p data-i18n="capSub" class="text-sm sm:text-base text-[var(--ink-muted)] w-full max-w-none leading-relaxed">
+            Bridging global customer operations, digital content production, and broadcast storytelling with empathy and precision. From managing multilingual support across four international regions to directing live studio broadcasts and producing daily short-form content, every skill below is backed by real-world execution.
           </p>
         </div>
 
@@ -297,32 +299,32 @@
           <div class="service-row reveal-up group py-6 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center hover:bg-[var(--bg-soft)]/70 px-4 -mx-4 rounded-3xl transition-all cursor-pointer sm:cursor-default" style="--service-accent: var(--accent-primary);">
             <div class="service-num sm:col-span-3 font-display font-extrabold text-4xl sm:text-6xl tracking-tighter text-black/15 group-hover:text-[var(--accent-primary)] transition-colors duration-300">01</div>
             <div class="sm:col-span-9">
-              <h3 class="font-display font-extrabold text-lg sm:text-2xl uppercase tracking-tight">Customer Experience &amp; Account Safety</h3>
-              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed">Localized &amp; multilingual support across ASEAN, APAC, EMEA, and LATAM markets—handling music product guidance, policy reviews, appeals, low DSAT, and stable AHT.</p>
+              <h3 class="font-display font-extrabold text-lg sm:text-2xl uppercase tracking-tight" data-i18n="cap1Title">Customer Experience &amp; Account Safety</h3>
+              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed" data-i18n="cap1Desc">Localized &amp; multilingual support across ASEAN, APAC, EMEA, and LATAM markets—handling music product guidance, policy reviews, appeals, low DSAT, and stable AHT.</p>
             </div>
           </div>
 
           <div class="service-row reveal-up group py-6 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center hover:bg-[var(--bg-soft)]/70 px-4 -mx-4 rounded-3xl transition-all cursor-pointer sm:cursor-default" style="--service-accent: var(--accent-secondary);">
             <div class="service-num sm:col-span-3 font-display font-extrabold text-4xl sm:text-6xl tracking-tighter text-black/15 group-hover:text-[var(--accent-secondary)] transition-colors duration-300">02</div>
             <div class="sm:col-span-9">
-              <h3 class="font-display font-extrabold text-lg sm:text-2xl uppercase tracking-tight">Content Creation &amp; Video Editing</h3>
-              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed">Daily short-form video planning (up to 4 videos/day), shooting, and editing using CapCut, VN, Adobe Lightroom, and Canva for culinary, tourism, and product campaigns.</p>
+              <h3 class="font-display font-extrabold text-lg sm:text-2xl uppercase tracking-tight" data-i18n="cap2Title">Content Creation &amp; Video Editing</h3>
+              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed" data-i18n="cap2Desc">Daily short-form video planning (up to 4 videos/day), shooting, and editing using CapCut, VN, Adobe Lightroom, and Canva for culinary, tourism, and product campaigns.</p>
             </div>
           </div>
 
           <div class="service-row reveal-up group py-6 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center hover:bg-[var(--bg-soft)]/70 px-4 -mx-4 rounded-3xl transition-all cursor-pointer sm:cursor-default" style="--service-accent: var(--accent-mint);">
             <div class="service-num sm:col-span-3 font-display font-extrabold text-4xl sm:text-6xl tracking-tighter text-black/15 group-hover:text-[var(--accent-mint)] transition-colors duration-300">03</div>
             <div class="sm:col-span-9">
-              <h3 class="font-display font-extrabold text-lg sm:text-2xl uppercase tracking-tight">Broadcasting, Voice-Over &amp; Scriptwriting</h3>
-              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed">Live studio floor direction, on-site reporting, KOMINFO-certified TV scriptwriting, and engaging voice-overs for television news and digital reels.</p>
+              <h3 class="font-display font-extrabold text-lg sm:text-2xl uppercase tracking-tight" data-i18n="cap3Title">Broadcasting, Voice-Over &amp; Scriptwriting</h3>
+              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed" data-i18n="cap3Desc">Live studio floor direction, on-site reporting, KOMINFO-certified TV scriptwriting, and engaging voice-overs for television news and digital reels.</p>
             </div>
           </div>
 
           <div class="service-row reveal-up group py-6 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center hover:bg-[var(--bg-soft)]/70 px-4 -mx-4 rounded-3xl transition-all cursor-pointer sm:cursor-default" style="--service-accent: var(--accent-sky);">
             <div class="service-num sm:col-span-3 font-display font-extrabold text-4xl sm:text-6xl tracking-tighter text-black/15 group-hover:text-[var(--accent-sky)] transition-colors duration-300">04</div>
             <div class="sm:col-span-9">
-              <h3 class="font-display font-extrabold text-lg sm:text-2xl uppercase tracking-tight">Editorial Writing &amp; Social Media Design</h3>
-              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed">Sourcing breaking news into narrative carousels, cohesive Instagram grid feeds, posters, promotional UMKM banners, and weekly audience analytics reports.</p>
+              <h3 class="font-display font-extrabold text-lg sm:text-2xl uppercase tracking-tight" data-i18n="cap4Title">Editorial Writing &amp; Social Media Design</h3>
+              <p class="text-sm text-[var(--ink-muted)] mt-1.5 leading-relaxed" data-i18n="cap4Desc">Sourcing breaking news into narrative carousels, cohesive Instagram grid feeds, posters, promotional UMKM banners, and weekly audience analytics reports.</p>
             </div>
           </div>
         </div>
@@ -330,18 +332,18 @@
     </section>
 
     <!-- ================= PROJECTS SECTION — 9 ORGANIZED REAL WORKS (Clean 2-Col Editorial Grid) ================= -->
-    <section id="projects" class="-mt-10 rounded-t-[2.5rem] sm:rounded-t-[4rem] pt-14 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 text-white relative" style="background: #27213B;">
-      <div class="max-w-5xl mx-auto">
+    <section id="projects" class="scroll-mt-16 -mt-10 rounded-t-[2.5rem] sm:rounded-t-[4rem] pt-14 sm:pt-24 pb-24 sm:pb-32 px-3 sm:px-6 text-white relative z-10" style="background: #27213B; isolation: isolate;">
+      <div class="max-w-6xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-10 reveal-up">
           <div class="shrink-0">
-            <h2 class="font-display font-black text-4xl sm:text-6xl lg:text-[4.5rem] uppercase tracking-tight leading-[0.95]">Project<br />Portfolio</h2>
+            <h2 data-i18n-html="projHeading" class="font-heavy text-5xl sm:text-7xl lg:text-[5.25rem] uppercase tracking-tight leading-[0.92]">Project<br />Portfolio</h2>
           </div>
 
           <div id="projectFilters" class="flex flex-wrap items-center md:justify-end gap-2">
-            <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white text-[var(--bg-dark)] active:scale-95 transition-all">All (10)</button>
-            <button type="button" data-filter="design" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 text-purple-100 hover:bg-white/20 active:scale-95 transition-all">Design &amp; Photo (04)</button>
-            <button type="button" data-filter="video" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 text-purple-100 hover:bg-white/20 active:scale-95 transition-all">Video &amp; Voice-Over (03)</button>
-            <button type="button" data-filter="content" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 text-purple-100 hover:bg-white/20 active:scale-95 transition-all">Content &amp; Editorial (03)</button>
+            <button type="button" data-filter="all" data-i18n="filterAll" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white text-[var(--bg-dark)] active:scale-95 transition-all">All (11)</button>
+            <button type="button" data-filter="design" data-i18n="filterDesign" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 text-purple-100 hover:bg-white/20 active:scale-95 transition-all">Design &amp; Photo (05)</button>
+            <button type="button" data-filter="video" data-i18n="filterVideo" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 text-purple-100 hover:bg-white/20 active:scale-95 transition-all">Video &amp; Voice-Over (03)</button>
+            <button type="button" data-filter="content" data-i18n="filterContent" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 text-purple-100 hover:bg-white/20 active:scale-95 transition-all">Content &amp; Editorial (03)</button>
           </div>
         </div>
 
@@ -349,18 +351,19 @@
       </div>
     </section>
 
-    <!-- ================= MY PROCESS (Starts at Step 01) ================= -->
-    <section id="experience" class="-mt-10 rounded-t-[2.5rem] sm:rounded-t-[4rem] pt-14 sm:pt-24 pb-16 sm:pb-20 px-4 sm:px-6 relative overflow-hidden" style="background: var(--bg-base);">
+    <!-- ================= WORKFLOW (Starts at Step 01) ================= -->
+    <section id="experience" class="scroll-mt-16 -mt-10 rounded-t-[2.5rem] sm:rounded-t-[4rem] pt-14 sm:pt-24 pb-16 sm:pb-20 px-4 sm:px-6 relative z-20 overflow-hidden shadow-none" style="background: var(--bg-base);">
       <div class="max-w-6xl mx-auto">
-        <!-- MY PROCESS -->
+        <!-- WORKFLOW -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-3 reveal-up">
-            <span class="text-xs font-bold uppercase tracking-widest text-[var(--accent-primary)]">Workflow</span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight">My Process</h2>
-            <p class="text-sm text-[var(--ink-muted)] leading-relaxed">
-              A structured, empathetic approach applied across customer advocacy, content creation, and media production.
+          <div class="lg:col-span-4 lg:self-start space-y-3.5 reveal-up">
+            <h2 data-i18n="workflowHeading" class="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none" style="color: var(--accent-primary);">Workflow</h2>
+            <p data-i18n="workflowSub" class="text-sm text-[var(--ink-muted)] leading-relaxed">
+              A structured, empathetic approach applied across global customer advocacy, short-form content creation, and broadcast media production.
             </p>
-
+            <p data-i18n="workflowSub2" class="text-sm text-[var(--ink-muted)] leading-relaxed">
+              Every project begins by listening closely to audience needs, brand tone, and platform standards—then turning those insights into clear scripts, engaging visuals, and consistent, measurable results from first brief to final delivery.
+            </p>
           </div>
 
           <div id="processList" class="lg:col-span-8 flex flex-col gap-3 reveal-up"></div>
@@ -369,55 +372,55 @@
       </div>
     </section>
 
-    <!-- ================= CONVERSION FOOTER (Clean Email & Number Only + Official TikTok SVG) ================= -->
-    <footer id="contact" class="relative overflow-hidden px-4 sm:px-6 pb-12 pt-6">
+    <!-- ================= CONVERSION FOOTER (All Icons Aligned Left + Official TikTok SVG) ================= -->
+    <footer id="contact" class="scroll-mt-16 relative z-20 overflow-hidden px-4 sm:px-6 pb-12 pt-6">
       <div class="max-w-6xl mx-auto rounded-[2.5rem] sm:rounded-[3.5rem] p-7 sm:p-14 text-center relative overflow-hidden border border-purple-200/70 shadow-lg reveal-up" style="background: linear-gradient(145deg, var(--accent-primary-soft) 0%, #FFFFFF 52%, var(--accent-secondary-soft) 100%);">
-        <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent-primary)]">Open for Opportunities &amp; Collaboration</p>
-        <h2 class="font-display font-extrabold text-3xl sm:text-6xl tracking-tight mt-2 text-[var(--ink-main)]">
+        <p data-i18n="contactKicker" class="text-xs font-bold uppercase tracking-widest text-[var(--accent-primary)]">Open for Opportunities &amp; Collaboration</p>
+        <h2 data-i18n="contactHeading" class="font-display font-extrabold text-3xl sm:text-6xl tracking-tight mt-2 text-[var(--ink-main)]">
           Let's work together.
         </h2>
-        <p class="text-sm sm:text-base text-[var(--ink-muted)] max-w-lg mx-auto mt-3">
-          Available for Customer Experience, Content Creation, Broadcasting, Voice-Over, and Editorial roles.
+        <p data-i18n="contactSub" class="text-sm sm:text-base text-[var(--ink-muted)] max-w-lg mx-auto mt-3">
+          Available for Customer Experience, Content Creation, Broadcasting, Voice-Over, Editorial roles, and more.
         </p>
 
         <div class="mt-7 flex justify-center">
-          <button type="button" id="footerMessageBtn" class="px-10 py-3.5 rounded-full font-bold text-sm text-white shadow-md hover:opacity-95 active:scale-95 transition-all inline-flex items-center gap-2" style="background: var(--accent-primary);">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Send Message</span>
+          <button type="button" id="footerMessageBtn" class="px-10 py-3.5 rounded-full font-bold text-sm text-white shadow-md hover:opacity-95 active:scale-95 transition-all inline-flex items-center gap-2.5" style="background: var(--accent-primary);">
+            <i data-lucide="send" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="sendMessageBtn">Send Message</span>
           </button>
         </div>
 
-        <!-- Direct Email & Phone Number Links (No Arrows, No "WhatsApp" Label) -->
+        <!-- Direct Email & Phone Number Links (Icons on Left) -->
         <div class="mt-9 pt-7 border-t border-purple-200/70 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold">
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=helvanyymutia@gmail.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 hover:bg-white border border-purple-200/70 shadow-sm active:scale-95 transition-all text-[var(--ink-main)]">
-            <i data-lucide="mail" class="w-4 h-4 text-[var(--accent-primary)]"></i>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=helvanyymutia@gmail.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-start gap-2.5 px-5 py-2.5 rounded-full bg-white/90 hover:bg-white border border-purple-200/70 shadow-sm active:scale-95 transition-all text-[var(--ink-main)]">
+            <i data-lucide="mail" class="w-4 h-4 text-[var(--accent-primary)] shrink-0"></i>
             <span>helvanyymutia@gmail.com</span>
           </a>
-          <a href="https://wa.me/6281368689492" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 hover:bg-white border border-purple-200/70 shadow-sm active:scale-95 transition-all text-[var(--ink-main)]">
-            <i data-lucide="phone" class="w-4 h-4 text-[var(--accent-primary)]"></i>
+          <a href="https://wa.me/6281368689492" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-start gap-2.5 px-5 py-2.5 rounded-full bg-white/90 hover:bg-white border border-purple-200/70 shadow-sm active:scale-95 transition-all text-[var(--ink-main)]">
+            <i data-lucide="phone" class="w-4 h-4 text-[var(--accent-primary)] shrink-0"></i>
             <span>+62 813-6868-9492</span>
           </a>
         </div>
 
-        <!-- Real Social Handles with Recognizable TikTok Logo SVG -->
+        <!-- Real Social Handles with All Icons on Left -->
         <div class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto text-xs font-bold">
-          <a href="https://instagram.com/its_vayhere" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/80 hover:bg-white border border-purple-100 active:scale-95 transition-all">
-            <span>@its_vayhere</span>
-            <i data-lucide="instagram" class="w-4 h-4 text-[var(--accent-primary)]"></i>
+          <a href="https://instagram.com/its_vayhere" target="_blank" rel="noopener noreferrer" class="flex items-center justify-start gap-2.5 px-4 py-3 rounded-2xl bg-white/80 hover:bg-white border border-purple-100 active:scale-95 transition-all text-left">
+            <i data-lucide="instagram" class="w-4 h-4 text-[var(--accent-primary)] shrink-0"></i>
+            <span class="truncate">@its_vayhere</span>
           </a>
-          <a href="https://www.linkedin.com/search/results/all/?keywords=Helvany%20Mutia" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/80 hover:bg-white border border-purple-100 active:scale-95 transition-all">
-            <span>helvany mutia</span>
-            <i data-lucide="linkedin" class="w-4 h-4 text-[var(--accent-primary)]"></i>
+          <a href="https://www.linkedin.com/search/results/all/?keywords=Helvany%20Mutia" target="_blank" rel="noopener noreferrer" class="flex items-center justify-start gap-2.5 px-4 py-3 rounded-2xl bg-white/80 hover:bg-white border border-purple-100 active:scale-95 transition-all text-left">
+            <i data-lucide="linkedin" class="w-4 h-4 text-[var(--accent-primary)] shrink-0"></i>
+            <span class="truncate">helvany mutia</span>
           </a>
-          <a href="https://www.tiktok.com/@vay_luvblog" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/80 hover:bg-white border border-purple-100 active:scale-95 transition-all">
-            <span>@vay_luvblog</span>
-            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#7C5CE6]" aria-hidden="true">
+          <a href="https://www.tiktok.com/@vay_luvblog" target="_blank" rel="noopener noreferrer" class="flex items-center justify-start gap-2.5 px-4 py-3 rounded-2xl bg-white/80 hover:bg-white border border-purple-100 active:scale-95 transition-all text-left">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#7C5CE6] shrink-0" aria-hidden="true">
               <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
             </svg>
+            <span class="truncate">@vay_luvblog</span>
           </a>
-          <button type="button" id="footerCvBtn" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/80 hover:bg-white border border-purple-100 active:scale-95 transition-all">
-            <span>Preview CV</span>
-            <i data-lucide="file-down" class="w-4 h-4 text-[var(--accent-primary)]"></i>
+          <button type="button" id="footerCvBtn" class="flex items-center justify-start gap-2.5 px-4 py-3 rounded-2xl bg-white/80 hover:bg-white border border-purple-100 active:scale-95 transition-all text-left">
+            <i data-lucide="file-down" class="w-4 h-4 text-[var(--accent-primary)] shrink-0"></i>
+            <span data-i18n="previewCvBtn" class="truncate">Preview CV</span>
           </button>
         </div>
 
@@ -435,15 +438,15 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-black/10">
         <button type="button" id="backToPortfolioBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/10 hover:border-purple-400 text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition-all">
           <i data-lucide="arrow-left" class="w-4 h-4 text-[var(--accent-primary)]"></i>
-          <span>Back to Portfolio</span>
+          <span data-i18n="backToPortfolio">Back to Portfolio</span>
         </button>
         <span id="projectDetailCounter" class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] hidden sm:inline">Project 01 / 09</span>
         <div class="flex items-center gap-2">
           <button type="button" id="prevProjectBtn" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white border border-black/10 hover:bg-purple-50 text-xs font-bold active:scale-95 transition-all">
-            <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+            <i data-lucide="chevron-left" class="w-4 h-4"></i> <span data-i18n="prevBtn">Prev</span>
           </button>
           <button type="button" id="nextProjectBtn" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white border border-black/10 hover:bg-purple-50 text-xs font-bold active:scale-95 transition-all">
-            Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <span data-i18n="nextBtn">Next</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
@@ -499,7 +502,7 @@
         <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">Curriculum Vitae (2026)</span>
         <div class="flex items-center gap-2">
           <button type="button" id="downloadCvBtn" class="px-4 py-2 rounded-full text-xs font-bold text-white inline-flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition-all" style="background: var(--accent-primary);">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download CV
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> <span data-i18n="downloadCvBtn">Download CV</span>
           </button>
           <button type="button" id="closeCvModal" aria-label="Close CV Preview" class="w-9 h-9 rounded-full bg-purple-50 hover:bg-purple-100 flex items-center justify-center">
             <i data-lucide="x" class="w-4 h-4 text-[var(--ink-main)]"></i>
@@ -569,13 +572,13 @@
       <button type="button" id="closeContactModal" aria-label="Close Contact Form" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-purple-50 hover:bg-purple-100 flex items-center justify-center">
         <i data-lucide="x" class="w-4 h-4 text-[var(--ink-main)]"></i>
       </button>
-      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-[#EDE6FF] text-[var(--accent-primary)]">Send Message</span>
-      <h3 class="font-display text-2xl font-extrabold">Contact Helvany Mutia</h3>
-      <p class="text-xs text-[var(--ink-muted)] mt-1">Fill out the form below to send your message directly via WhatsApp or Email.</p>
+      <span data-i18n="sendMessageBtn" class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-[#EDE6FF] text-[var(--accent-primary)]">Send Message</span>
+      <h3 data-i18n="modalContactTitle" class="font-display text-2xl font-extrabold">Contact Helvany Mutia</h3>
+      <p data-i18n="modalContactSub" class="text-xs text-[var(--ink-muted)] mt-1">Fill out the form below to send your message directly via WhatsApp or Email.</p>
 
       <form id="contactForm" class="mt-5 space-y-3.5">
         <div>
-          <label for="senderName" class="block text-xs font-bold mb-1">Your Name</label>
+          <label for="senderName" data-i18n="labelName" class="block text-xs font-bold mb-1">Your Name</label>
           <input id="senderName" type="text" required placeholder="e.g., Alex from Creative Studio" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300" />
         </div>
         <div>
@@ -583,15 +586,15 @@
           <input id="senderEmail" type="email" required placeholder="name@company.com" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300" />
         </div>
         <div>
-          <label for="senderMessage" class="block text-xs font-bold mb-1">Message</label>
+          <label for="senderMessage" data-i18n="labelMessage" class="block text-xs font-bold mb-1">Message</label>
           <textarea id="senderMessage" rows="3" required placeholder="Write your message or opportunity details..." class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"></textarea>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
           <button type="submit" class="w-full py-3 rounded-full text-xs sm:text-sm font-bold text-white shadow-md hover:opacity-95 active:scale-95 transition-all inline-flex items-center justify-center gap-1.5" style="background: var(--accent-primary);">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> Send via WhatsApp
+            <i data-lucide="message-circle" class="w-4 h-4"></i> <span data-i18n="btnSendWa">Send via WhatsApp</span>
           </button>
           <button type="button" id="sendEmailBtn" class="w-full py-3 rounded-full text-xs sm:text-sm font-bold bg-[#EDE6FF] text-[#4C1D95] hover:bg-purple-200/70 active:scale-95 transition-all inline-flex items-center justify-center gap-1.5">
-            <i data-lucide="mail" class="w-4 h-4"></i> Send via Email
+            <i data-lucide="mail" class="w-4 h-4"></i> <span data-i18n="btnSendEmail">Send via Email</span>
           </button>
         </div>
       </form>

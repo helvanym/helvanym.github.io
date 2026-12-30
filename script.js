@@ -2,6 +2,319 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
 
       // ================= DATA =================
+      let currentLang = 'en';
+      try {
+        const savedLang = localStorage.getItem('hm_portfolio_lang');
+        if (savedLang === 'en' || savedLang === 'id') currentLang = savedLang;
+      } catch (e) {}
+
+      const I18N = {
+        en: {
+          navAbout: 'About',
+          navProjects: 'Projects',
+          navContact: 'Contact',
+          navContactBtn: 'Contact Me',
+          heroHeadline: 'HI. I\'M HEL<span style="color: var(--accent-primary);">VANY</span><br />MUTIA',
+          badge1: 'Customer Expert',
+          badge2: 'Voice-Over',
+          badge3: 'Broadcasting',
+          badge4: 'Content Creator',
+          badge5: 'Video Editing',
+          badge6: 'Scriptwriting',
+          heroSub1: 'Scroll down to explore my work —',
+          heroSub2: "and let’s collaborate to bring your next project to life.",
+          highlightsBadge: 'Highlights',
+          introHeading: 'Turning <span style="color: var(--accent-secondary);">stories</span> into impact, and <span style="color: var(--accent-primary);">empathy</span> into seamless digital experiences.',
+          introBody: 'Combining a <strong>Communication &amp; Multimedia (Broadcasting)</strong> degree with 2 years of international <strong>Customer Service Expert</strong> experience across ASEAN, APAC, EMEA, and LATAM markets, alongside hands-on content creation, voice-over, and editorial journalism.',
+          coreAreasLabel: 'Core Areas:',
+          core1: 'Customer Experience',
+          core2: 'Content Creation',
+          core3: 'Broadcasting & VO',
+          core4: 'Editorial & Design',
+          fan0Tag: 'Broadcasting',
+          fan0Title: 'TVRI Voice-Over & Floor Director',
+          fan0Sub: 'Live Studio & News Highlights',
+          fan1Tag: 'Content Creator',
+          fan1Title: '668K+ Viral TikTok Views',
+          fan1Sub: '@Vay_luvblog · Culinary & Travel',
+          fan2Tag: 'Editorial',
+          fan2Title: 'Narrative Writer & Designer',
+          fan2Sub: 'Ruang Perubahan · Visual News',
+          fan3Tag: 'Brand Reels',
+          fan3Title: '4 Videos / Day Pipeline',
+          fan3Sub: '@TheEverestProject · 57.8K Views',
+          fan4Tag: 'Poster Design',
+          fan4Title: 'Film & Tourism Posters',
+          fan4Sub: 'PALSU Short Movie & Danau Ranau',
+          fan5Tag: 'Photojournalism',
+          fan5Title: 'Human Interest Series',
+          fan5Sub: 'Documentary Stories & Portraits',
+          aboutHeading: 'About Me',
+          stat1Sub: 'GPA / 4.00 · Broadcasting',
+          stat2Val: '2+ Yrs',
+          stat2Sub: 'Customer Service Expert',
+          stat3Sub: 'Top Organic Video Views',
+          stat4Val: '4 Regions',
+          capHeading: 'Capabilities',
+          capSub: 'Bridging global customer operations, digital content production, and broadcast storytelling with empathy and precision. From managing multilingual support across four international regions to directing live studio broadcasts and producing daily short-form content, every skill below is backed by real-world execution.',
+          cap1Title: 'Customer Experience & Account Safety',
+          cap1Desc: 'Localized & multilingual support across ASEAN, APAC, EMEA, and LATAM markets—handling music product guidance, policy reviews, appeals, low DSAT, and stable AHT.',
+          cap2Title: 'Content Creation & Video Editing',
+          cap2Desc: 'Daily short-form video planning (up to 4 videos/day), shooting, and editing using CapCut, VN, Adobe Lightroom, and Canva for culinary, tourism, and product campaigns.',
+          cap3Title: 'Broadcasting, Voice-Over & Scriptwriting',
+          cap3Desc: 'Live studio floor direction, on-site reporting, KOMINFO-certified TV scriptwriting, and engaging voice-overs for television news and digital reels.',
+          cap4Title: 'Editorial Writing & Social Media Design',
+          cap4Desc: 'Sourcing breaking news into narrative carousels, cohesive Instagram grid feeds, posters, promotional UMKM banners, and weekly audience analytics reports.',
+          projHeading: 'Project<br />Portfolio',
+          filterAll: 'All (11)',
+          filterDesign: 'Design & Photo (05)',
+          filterVideo: 'Video & Voice-Over (03)',
+          filterContent: 'Content & Editorial (03)',
+          workflowHeading: 'Workflow',
+          workflowSub: 'A structured, empathetic approach applied across global customer advocacy, short-form content creation, and broadcast media production.',
+          workflowSub2: 'Every project begins by listening closely to audience needs, brand tone, and platform standards—then turning those insights into clear scripts, engaging visuals, and consistent, measurable results from first brief to final delivery.',
+          contactKicker: 'Open for Opportunities & Collaboration',
+          contactHeading: "Let's work together.",
+          contactSub: 'Available for Customer Experience, Content Creation, Broadcasting, Voice-Over, Editorial roles, and more.',
+          sendMessageBtn: 'Send Message',
+          previewCvBtn: 'Preview CV',
+          backToPortfolio: 'Back to Portfolio',
+          prevBtn: 'Prev',
+          nextBtn: 'Next',
+          downloadCvBtn: 'Download CV',
+          modalContactTitle: 'Contact Helvany Mutia',
+          modalContactSub: 'Fill out the form below to send your message directly via WhatsApp or Email.',
+          labelName: 'Your Name',
+          labelMessage: 'Message',
+          btnSendWa: 'Send via WhatsApp',
+          btnSendEmail: 'Send via Email',
+          phName: 'e.g., Alex from Creative Studio',
+          phMessage: 'Write your message or opportunity details...'
+        },
+        id: {
+          navAbout: 'Tentang',
+          navProjects: 'Proyek',
+          navContact: 'Kontak',
+          navContactBtn: 'Hubungi Saya',
+          heroHeadline: 'HALO. SAYA HEL<span style="color: var(--accent-primary);">VANY</span><br />MUTIA',
+          badge1: 'Layanan Pelanggan',
+          badge2: 'Pengisi Suara',
+          badge3: 'Penyiaran',
+          badge4: 'Kreator Konten',
+          badge5: 'Edit Video',
+          badge6: 'Penulis Naskah',
+          heroSub1: 'Gulir ke bawah untuk melihat karya saya —',
+          heroSub2: 'dan mari berkolaborasi mewujudkan proyek Anda berikutnya.',
+          highlightsBadge: 'Sorotan',
+          introHeading: 'Mengubah <span style="color: var(--accent-secondary);">cerita</span> jadi dampak, dan <span style="color: var(--accent-primary);">empati</span> jadi pengalaman digital yang berkesan.',
+          introBody: 'Memadukan gelar <strong>Ilmu Komunikasi &amp; Multimedia (Penyiaran)</strong> dengan 2 tahun pengalaman sebagai <strong>Customer Service Expert</strong> internasional di pasar ASEAN, APAC, EMEA, dan LATAM, serta produksi konten, pengisi suara, dan jurnalisme editorial.',
+          coreAreasLabel: 'Bidang Utama:',
+          core1: 'Pengalaman Pelanggan',
+          core2: 'Pembuatan Konten',
+          core3: 'Penyiaran & VO',
+          core4: 'Editorial & Desain',
+          fan0Tag: 'Penyiaran',
+          fan0Title: 'Voice-Over & Floor Director TVRI',
+          fan0Sub: 'Studio Langsung & Berita TV',
+          fan1Tag: 'Kreator Konten',
+          fan1Title: '668K+ Penayangan Viral TikTok',
+          fan1Sub: '@Vay_luvblog · Kuliner & Wisata',
+          fan2Tag: 'Editorial',
+          fan2Title: 'Penulis Narasi & Desainer',
+          fan2Sub: 'Ruang Perubahan · Berita Visual',
+          fan3Tag: 'Konten Brand',
+          fan3Title: 'Produksi 4 Video / Hari',
+          fan3Sub: '@TheEverestProject · 57.8K Tayangan',
+          fan4Tag: 'Desain Poster',
+          fan4Title: 'Poster Film & Pariwisata',
+          fan4Sub: 'Film Pendek PALSU & Danau Ranau',
+          fan5Tag: 'Fotojurnalistik',
+          fan5Title: 'Seri Human Interest',
+          fan5Sub: 'Kisah Dokumenter & Potret',
+          aboutHeading: 'Tentang Saya',
+          stat1Sub: 'IPK / 4.00 · Penyiaran',
+          stat2Val: '2+ Thn',
+          stat2Sub: 'Customer Service Expert',
+          stat3Sub: 'Penayangan Organik Tertinggi',
+          stat4Val: '4 Wilayah',
+          capHeading: 'Kapabilitas',
+          capSub: 'Menghubungkan operasional pelanggan global, produksi konten digital, dan penceritaan siaran dengan empati dan presisi. Mulai dari menangani dukungan multibahasa lintas empat kawasan internasional hingga mengarahkan siaran studio langsung dan memproduksi konten video harian, setiap kemampuan di bawah ini lahir dari pengalaman kerja nyata.',
+          cap1Title: 'Pengalaman Pelanggan & Keamanan Akun',
+          cap1Desc: 'Dukungan pelanggan multibahasa di pasar ASEAN, APAC, EMEA, dan LATAM—menangani panduan produk musik, peninjauan kebijakan, banding, DSAT rendah, dan AHT stabil.',
+          cap2Title: 'Pembuatan Konten & Editing Video',
+          cap2Desc: 'Perencanaan video pendek harian (hingga 4 video/hari), pengambilan gambar, dan penyuntingan menggunakan CapCut, VN, Adobe Lightroom, dan Canva untuk kampanye kuliner, wisata, dan produk.',
+          cap3Title: 'Penyiaran, Pengisi Suara & Penulisan Naskah',
+          cap3Desc: 'Pengarahan lantai studio langsung, liputan lapangan, penulisan naskah TV bersertifikat KOMINFO, serta pengisian suara yang menarik untuk berita televisi dan reel digital.',
+          cap4Title: 'Penulisan Editorial & Desain Media Sosial',
+          cap4Desc: 'Mengolah berita terkini menjadi karusel narasi, desain grid Instagram yang selaras, poster, banner promosi UMKM, serta laporan analitik audiens mingguan.',
+          projHeading: 'Portofolio<br />Proyek',
+          filterAll: 'Semua (11)',
+          filterDesign: 'Desain & Foto (05)',
+          filterVideo: 'Video & Voice-Over (03)',
+          filterContent: 'Konten & Editorial (03)',
+          workflowHeading: 'Alur Kerja',
+          workflowSub: 'Pendekatan terstruktur dan penuh empati yang diterapkan dalam layanan pelanggan global, produksi konten kreatif, serta media penyiaran.',
+          workflowSub2: 'Setiap projek dimulai dengan memahami kebutuhan audiens, karakter merek, dan standar platform secara saksama—lalu mengolahnya menjadi naskah yang jelas, visual yang menarik, serta hasil yang konsisten dan terukur dari konsep awal hingga tayang.',
+          contactKicker: 'Terbuka untuk Peluang & Kolaborasi',
+          contactHeading: 'Mari bekerja sama.',
+          contactSub: 'Tersedia untuk peran Pengalaman Pelanggan, Pembuatan Konten, Penyiaran, Pengisi Suara, Editorial, dan lainnya.',
+          sendMessageBtn: 'Kirim Pesan',
+          previewCvBtn: 'Lihat CV',
+          backToPortfolio: 'Kembali ke Portofolio',
+          prevBtn: 'Sebelumnya',
+          nextBtn: 'Berikutnya',
+          downloadCvBtn: 'Unduh CV',
+          modalContactTitle: 'Hubungi Helvany Mutia',
+          modalContactSub: 'Isi formulir di bawah ini untuk mengirim pesan langsung melalui WhatsApp atau Email.',
+          labelName: 'Nama Anda',
+          labelMessage: 'Pesan',
+          btnSendWa: 'Kirim via WhatsApp',
+          btnSendEmail: 'Kirim via Email',
+          phName: 'cth., Budi dari Studio Kreatif',
+          phMessage: 'Tulis pesan atau detail peluang kolaborasi Anda...'
+        }
+      };
+
+      const bioTokensId = [
+        { text: "Lulusan", type: "" },
+        { text: "Ilmu", type: "accent" },
+        { text: "Komunikasi", type: "accent" },
+        { text: "bidang", type: "" },
+        { text: "Broadcasting", type: "plum" },
+        { text: "dengan", type: "" },
+        { text: "pengalaman", type: "" },
+        { text: "lebih", type: "" },
+        { text: "dari", type: "" },
+        { text: "2", type: "accent" },
+        { text: "tahun", type: "accent" },
+        { text: "sebagai", type: "" },
+        { text: "Customer", type: "plum" },
+        { text: "Service", type: "plum" },
+        { text: "Expert", type: "plum" },
+        { text: "di", type: "" },
+        { text: "pasar", type: "" },
+        { text: "internasional", type: "" },
+        { text: "(SEA,", type: "" },
+        { text: "APAC,", type: "" },
+        { text: "EMEA,", type: "" },
+        { text: "LATAM).", type: "" },
+        { text: "Berpengalaman", type: "" },
+        { text: "dalam", type: "" },
+        { text: "penulisan", type: "" },
+        { text: "editorial,", type: "" },
+        { text: "voice-over", type: "accent" },
+        { text: "siaran", type: "" },
+        { text: "TV,", type: "" },
+        { text: "serta", type: "" },
+        { text: "pembuatan", type: "" },
+        { text: "konten", type: "plum" },
+        { text: "digital", type: "plum" },
+        { text: "dengan", type: "" },
+        { text: "solusi", type: "" },
+        { text: "akurat", type: "" },
+        { text: "dan", type: "" },
+        { text: "kualitas", type: "accent" },
+        { text: "konsisten.", type: "accent" }
+      ];
+
+      const processStepsId = [
+        { num: "01", title: "Pahami & Dengarkan", sub: "Riset Audiens / Tinjau Kebijakan / Empati Utama", desc: "Memahami kebutuhan pelanggan, kebijakan platform, atau sudut pandang audiens terlebih dahulu agar setiap respons dan cerita terasa tepat sasaran." },
+        { num: "02", title: "Rencana & Naskah", sub: "Kalender Konten / Naskah TV / Selaras SOP", desc: "Menyusun narasi, hook, papan cerita visual, dan alur komunikasi secara jelas sebelum proses produksi maupun eskalasi dimulai." },
+        { num: "03", title: "Produksi & Eksekusi", sub: "Video Editing / Voice-Over / Penanganan Kasus Global", desc: "Mengeksekusi dengan cepat dan presisi—mulai dari mengedit video harian, mengarahkan siaran langsung, hingga menyelesaikan tiket pelanggan global." },
+        { num: "04", title: "Analisis & Sempurnakan", sub: "DSAT Rendah / AHT Stabil / Analitik Mingguan", desc: "Memantau performa jangkauan mingguan dan indikator kepuasan untuk terus meningkatkan retensi, kejelasan pesan, serta hasil kolaborasi." }
+      ];
+
+      const PROJECT_ID_MAP = {
+        'proj-01': {
+          title: 'Poster Film — PALSU',
+          cat: 'Desain & Foto',
+          subtitle: 'Poster Promosi Film Pendek · Mata Kuliah Sinematografi',
+          summary: 'Merancang poster promosi film pendek bergaya monokrom sinematik berjudul "PALSU" untuk mata kuliah Sinematografi, menonjolkan emosi karakter dengan teknik double-exposure serta tipografi kredit yang rapi.',
+          metric: 'Poster Film',
+          deliverables: ['Poster Film Pendek (PALSU)', 'Komposisi Visual Double-Exposure', 'Tipografi Kredit Film']
+        },
+        'proj-02': {
+          title: 'Poster Wisata — Danau Ranau',
+          cat: 'Desain & Foto',
+          subtitle: 'Poster Iklan Destinasi Wisata · Sumatera Selatan',
+          summary: 'Merancang poster iklan destinasi wisata untuk mempromosikan Danau Ranau di Sumatera Selatan pada mata kuliah Ilmu Komunikasi Pariwisata, memadukan foto panorama, lingkaran sorotan aktivitas, dan daftar fasilitas.',
+          metric: 'Poster Wisata',
+          deliverables: ['Poster Iklan Wisata (Danau Ranau)', 'Tata Letak Sorotan Destinasi', 'Hierarki Visual & Branding']
+        },
+        'proj-03': {
+          title: 'Fotografi Jurnalistik Human Interest',
+          cat: 'Desain & Foto',
+          subtitle: 'Seri Foto Dokumenter 6 Karya · Mata Kuliah Jurnalistik',
+          summary: 'Mengabadikan kisah fotojurnalistik Human Interest yang menyoroti ketangguhan keseharian—mulai dari perajin tungku tanah liat di tengah kepulan asap sekam hingga perajin batu bata tradisional.',
+          metric: '6 Karya Dokumenter',
+          deliverables: ['6 Foto Dokumenter Individual', 'Pencahayaan Alami & Framing Candid', 'Color Grading Editorial']
+        },
+        'proj-04': {
+          title: 'Banner Promosi Kuliner UMKM (Omonyi)',
+          cat: 'Desain & Foto',
+          subtitle: 'Banner Promosi Komersial untuk UMKM Indomart',
+          summary: 'Membuat banner promosi vertikal yang menarik perhatian untuk gerai kuliner UMKM "Omonyi" (Indomart Martapura), menampilkan menu andalan seperti Tteokbokki, Tomyam, dan Bakso Buldak dengan info harga yang jelas.',
+          metric: '2 Banner Promosi',
+          deliverables: ['2 Banner Cetak & Stand Vertikal', 'Tata Letak Menu & Harga', 'Warna Brand & Cutout Produk']
+        },
+        'proj-05': {
+          title: 'Video Editing — Segmen Berita TV',
+          cat: 'Video & Voice-Over',
+          subtitle: 'Wawancara Berita Siaran & Lower-Thirds (Yogyakarta & Sleman)',
+          summary: 'Menyunting paket berita televisi lengkap dengan wawancara narasumber, cuplikan b-roll, grafis lower-third, dan ritme penyampaian khas siaran berita.',
+          metric: '2 Segmen Berita TV',
+          deliverables: ['2 Segmen Berita Siap Tayang', 'Grafis Lower-Third & B-Roll', 'Penyeimbangan Audio & Ritme']
+        },
+        'proj-06': {
+          title: 'Video Editing — Iklan Minuman Orenji',
+          cat: 'Video & Voice-Over',
+          subtitle: 'Kompetisi Video Kreatif · Iklan Brand Vertikal',
+          summary: 'Memproduksi dan menyunting iklan video pendek vertikal (9:16) bertempo dinamis untuk produk minuman Orenji dengan transisi segar, ritme musik energik, dan fokus visual produk.',
+          metric: '2 Iklan Komersial',
+          deliverables: ['2 Video Iklan Vertikal (9:16)', 'Transisi Dinamis & Sound Design', 'Visual Branding Produk']
+        },
+        'proj-07': {
+          title: 'Produksi Voice-Over & Reel Siaran',
+          cat: 'Video & Voice-Over',
+          subtitle: 'TVRI Yogyakarta (Jogja Hari Ini) & Narasi Wisata',
+          summary: 'Memproduksi rekaman voice-over profesional untuk siaran berita TVRI Yogyakarta serta konten narasi wisata dan reel media sosial dengan artikulasi jernih dan intonasi hangat.',
+          metric: 'Reel Siaran & Arsip VO',
+          deliverables: ['Voice-Over Siaran Berita TVRI', 'Narasi Reel Wisata & Digital', 'Arsip Audio Voice-Over Lengkap']
+        },
+        'proj-08': {
+          title: 'Kreator Konten TikTok — @Vay_luvblog',
+          cat: 'Konten & Editorial',
+          subtitle: 'Konten Kuliner & Wisata Hidden-Gem Yogyakarta Viral',
+          summary: 'Membangun dan mengelola kanal TikTok pribadi @Vay_luvblog yang berfokus pada ulasan kuliner, tempat wisata menarik, dan gaya hidup Yogyakarta hingga menembus 668K+ penayangan organik.',
+          metric: '668K+ Penayangan Viral',
+          deliverables: ['Produksi Video Pendek Organik', 'Penulisan Hook & Storytelling', 'Pertumbuhan Audiens & Interaksi']
+        },
+        'proj-09': {
+          title: 'Kreator Konten TikTok — @TheEverestProject',
+          cat: 'Konten & Editorial',
+          subtitle: 'Produksi Harian 4 Video/Hari · 57.8K Penayangan',
+          summary: 'Merencanakan, merekam, dan menyunting hingga 4 konten pendek setiap hari (video dan karusel foto) untuk kampanye brand @TheEverestProject secara konsisten.',
+          metric: '57.8K+ Penayangan',
+          deliverables: ['Alur Produksi 4 Konten/Hari', 'Video & Slideshow Foto TikTok', 'Konsistensi Identitas Brand']
+        },
+        'proj-10': {
+          title: 'Desain Feed Instagram — @kkn.umby.21',
+          cat: 'Desain & Foto',
+          subtitle: 'Identitas Visual & Dokumentasi Program KKN',
+          summary: 'Merancang tampilan feed Instagram yang rapi, serasi, dan informatif untuk mendokumentasikan seluruh rangkaian kegiatan pengabdian masyarakat KKN Universitas Mercu Buana Yogyakarta.',
+          metric: 'Desain Grid Terpadu',
+          deliverables: ['Desain Grid Instagram Terpadu', 'Template Informasi & Dokumentasi', 'Palet Warna Konsisten']
+        },
+        'proj-11': {
+          title: 'Penulis Konten & Editorial — Ruang Perubahan',
+          cat: 'Konten & Editorial',
+          subtitle: 'Karusel Berita Visual & Penulisan Narasi Digital',
+          summary: 'Menulis naskah berita aktual dan merancang karusel editorial informatif untuk platform media digital Ruang Perubahan agar isu-isu penting mudah dipahami audiens muda.',
+          metric: '4 Karusel Editorial',
+          deliverables: ['Riset & Penulisan Berita Ringkas', 'Desain Karusel Instagram Editorial', 'Strategi Judul & Visual Berita']
+        }
+      };
+
       const bioTokens = [
         { text: "Bachelor", type: "" },
         { text: "of", type: "" },
@@ -76,23 +389,15 @@ document.addEventListener('DOMContentLoaded', () => {
           num: "01",
           category: "design",
           categoryLabel: "Design & Photo",
-          title: "Poster Design — Short Movie & Tourism",
-          subtitle: "PALSU Short Movie & Come and Visit Danau Ranau",
-          mainImg: PORTO_IMG.p1_ranau,
-          sideImg: PORTO_IMG.p1_palsu,
-          mainCaption: "Tourism Advertising Poster — Come and Visit Danau Ranau",
-          sideCaption: "Short Movie Poster — PALSU (Cinematography Course)",
-          summary: "Designed promotional posters for university coursework: a monochrome short movie poster ('PALSU') for Cinematography and a destination advertising poster for Danau Ranau, South Sumatra.",
-          deliverables: ["Short Movie Poster (PALSU)", "Tourism Advertising Poster (Danau Ranau)", "Visual Hierarchy & Typography"],
+          title: "Film Poster — PALSU",
+          subtitle: "Short Movie Promotional Poster · Cinematography Course",
+          mainImg: PORTO_IMG.p1_palsu,
+          mainCaption: "Short Movie Poster — PALSU (Cinematography Course)",
+          summary: "Designed a monochrome cinematic promotional poster for the short movie 'PALSU' as part of university Cinematography coursework, emphasizing double-exposure character emotion and clear billing typography.",
+          deliverables: ["Short Movie Poster (PALSU)", "Double-Exposure Visual Composition", "Film Credit Typography"],
           tools: ["Canva", "Adobe Lightroom", "Visual Communication"],
-          metric: "2 Individual Posters",
+          metric: "Film Poster",
           works: [
-            {
-              title: "Come and Visit Danau Ranau",
-              tag: "Tourism Poster",
-              img: PORTO_IMG.p1_ranau,
-              desc: "Destination advertising poster for Danau Ranau, South Sumatra created for Tourism Communication Science."
-            },
             {
               title: "PALSU — Short Movie Poster",
               tag: "Film Poster",
@@ -104,6 +409,28 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           id: "proj-02",
           num: "02",
+          category: "design",
+          categoryLabel: "Design & Photo",
+          title: "Tourism Poster — Danau Ranau",
+          subtitle: "Destination Advertising Poster · South Sumatra",
+          mainImg: PORTO_IMG.p1_ranau,
+          mainCaption: "Tourism Advertising Poster — Come and Visit Danau Ranau",
+          summary: "Designed a vibrant destination advertising poster promoting Danau Ranau in South Sumatra for Tourism Communication Science, combining scenic photography, activity callout circles, and facility highlights.",
+          deliverables: ["Tourism Advertising Poster (Danau Ranau)", "Destination Highlights Layout", "Visual Hierarchy & Branding"],
+          tools: ["Canva", "Adobe Lightroom", "Tourism Communication"],
+          metric: "Tourism Poster",
+          works: [
+            {
+              title: "Come and Visit Danau Ranau",
+              tag: "Tourism Poster",
+              img: PORTO_IMG.p1_ranau,
+              desc: "Destination advertising poster for Danau Ranau, South Sumatra created for Tourism Communication Science."
+            }
+          ]
+        },
+        {
+          id: "proj-03",
+          num: "03",
           category: "design",
           categoryLabel: "Design & Photo",
           title: "Human Interest Journalism Photography",
@@ -156,8 +483,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ]
         },
         {
-          id: "proj-03",
-          num: "03",
+          id: "proj-04",
+          num: "04",
           category: "design",
           categoryLabel: "Design & Photo",
           title: "UMKM Food Promotional Banners (Omonyi)",
@@ -186,8 +513,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ]
         },
         {
-          id: "proj-04",
-          num: "04",
+          id: "proj-05",
+          num: "05",
           hasVideo: true,
           mediaType: "TV News Editing",
           mediaBadge: "2 YouTube Videos",
@@ -225,8 +552,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ]
         },
         {
-          id: "proj-05",
-          num: "05",
+          id: "proj-06",
+          num: "06",
           hasVideo: true,
           mediaType: "Beverage Ad",
           mediaBadge: "2 Playable Videos",
@@ -264,8 +591,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ]
         },
         {
-          id: "proj-06",
-          num: "06",
+          id: "proj-07",
+          num: "07",
           hasVideo: true,
           mediaType: "Voice-Over",
           mediaBadge: "3 Media Works",
@@ -311,8 +638,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ]
         },
         {
-          id: "proj-07",
-          num: "07",
+          id: "proj-08",
+          num: "08",
           mediaBadge: "TikTok Profile",
           externalUrl: "https://www.tiktok.com/@vay_luvblog",
           category: "content",
@@ -339,8 +666,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ]
         },
         {
-          id: "proj-08",
-          num: "08",
+          id: "proj-09",
+          num: "09",
           hasVideo: true,
           mediaType: "TikTok Brand",
           mediaBadge: "3 Videos · 3 Slides",
@@ -407,8 +734,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ]
         },
         {
-          id: "proj-09",
-          num: "09",
+          id: "proj-10",
+          num: "10",
           category: "design",
           categoryLabel: "Design & Photo",
           title: "Instagram Feeds Design — @kkn.umby.21",
@@ -437,8 +764,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ]
         },
         {
-          id: "proj-10",
-          num: "10",
+          id: "proj-11",
+          num: "11",
           category: "content",
           categoryLabel: "Content & Editorial",
           title: "Content Writer & Editorial Design — Ruang Perubahan",
@@ -616,10 +943,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const n = fanCards.length;
         const leftIdx = (activeFanIdx - 1 + n) % n;
         const rightIdx = (activeFanIdx + 1) % n;
+        const farLeftIdx = (activeFanIdx - 2 + n) % n;
+        const farRightIdx = (activeFanIdx + 2) % n;
         fanCards.forEach((card, i) => {
           if (i === activeFanIdx) card.setAttribute('data-rel', 'center');
           else if (i === leftIdx) card.setAttribute('data-rel', 'left');
           else if (i === rightIdx) card.setAttribute('data-rel', 'right');
+          else if (i === farLeftIdx) card.setAttribute('data-rel', 'far-left');
+          else if (i === farRightIdx) card.setAttribute('data-rel', 'far-right');
           else card.setAttribute('data-rel', 'hidden');
         });
         fanDots.forEach((dot, i) => {
@@ -706,15 +1037,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const cls = tok.type === 'accent' ? 'kinetic-word is-accent' : tok.type === 'plum' ? 'kinetic-word is-coral' : 'kinetic-word';
         return `<span class="${cls}">${tok.text}</span> `;
       }).join('');
-      const kineticWordEls = kineticBioEl.querySelectorAll('.kinetic-word');
+      let kineticWordEls = kineticBioEl.querySelectorAll('.kinetic-word');
 
       function updateScrollEffects() {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
         document.getElementById('scrollProgress').style.width = pct + '%';
-        const hmLogo = document.getElementById('brandLogoHM');
-        if (hmLogo) hmLogo.style.filter = `hue-rotate(${(pct * 1.8).toFixed(1)}deg)`;
+
 
         const rect = kineticBioEl.getBoundingClientRect();
         const winH = window.innerHeight;
@@ -743,71 +1073,75 @@ document.addEventListener('DOMContentLoaded', () => {
           const thirdCap = (workImgs[2] && workImgs[2].title) || p.subtitle;
 
           const aspectByProject = {
-            'proj-01': 'aspect-[4/5]',
-            'proj-03': 'aspect-[3/5]',
-            'proj-04': 'aspect-[4/3]',
-            'proj-05': 'aspect-[9/16]',
-            'proj-06': 'aspect-[2/3]',
-            'proj-09': 'aspect-[2/3]'
+            'proj-04': 'aspect-[3/5]',
+            'proj-05': 'aspect-[4/3]',
+            'proj-06': 'aspect-[9/16]',
+            'proj-07': 'aspect-[2/3]',
+            'proj-10': 'aspect-[2/3]'
           };
           const pairAspect = aspectByProject[p.id] || 'aspect-[4/3]';
+          const isSinglePoster = p.id === 'proj-01' || p.id === 'proj-02';
+          const titleDisplay = currentLang === 'id' && p.titleId ? p.titleId : p.title;
+          const catDisplay = currentLang === 'id' && p.categoryLabelId ? p.categoryLabelId : p.categoryLabel;
 
           let mediaGridHtml = '';
           if (secondImg && thirdImg) {
-            // 3+ visuals (4:3 landscape): 4-col stacked pair + 8-col hero — static crisp frames (no hover zoom)
+            // 3+ visuals (4:3 landscape): 4-col stacked pair + 8-col hero — tight gap, full-bleed
             mediaGridHtml = `
-              <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
-                <div class="col-span-4 flex flex-col gap-2 sm:gap-3">
-                  <div class="relative aspect-[4/3] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+              <div class="grid grid-cols-12 gap-1.5 sm:gap-2 items-stretch">
+                <div class="col-span-4 flex flex-col gap-1.5 sm:gap-2">
+                  <div class="relative aspect-[4/3] rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
                     <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover" />
                   </div>
-                  <div class="relative aspect-[4/3] rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+                  <div class="relative aspect-[4/3] rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
                     <img src="${thirdImg}" alt="${thirdCap}" class="w-full h-full object-cover" />
                   </div>
                 </div>
-                <div class="col-span-8 relative rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+                <div class="col-span-8 relative rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
                   <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover" />
                 </div>
               </div>
             `;
           } else if (secondImg) {
-            // 2 visuals: full-bleed edge-to-edge frames — static crisp frames (no hover zoom)
+            // 2 visuals: full-bleed edge-to-edge frames — tight gap
             mediaGridHtml = `
-              <div class="grid grid-cols-2 gap-2 sm:gap-3">
-                <div class="relative ${pairAspect} rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+              <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                <div class="relative ${pairAspect} rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
                   <img src="${secondImg}" alt="${secondCap}" class="w-full h-full object-cover object-top" />
                 </div>
-                <div class="relative ${pairAspect} rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+                <div class="relative ${pairAspect} rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
                   <img src="${mainImg}" alt="${mainCap}" class="w-full h-full object-cover object-top" />
                 </div>
               </div>
             `;
-          } else {
-            // 1 visual: natural full-width edge-to-edge showcase — static crisp frame (no hover zoom)
+          } else if (isSinglePoster) {
+            // Single poster: bold full-bleed showcase with comfortable max height on desktop
             mediaGridHtml = `
-              <div class="relative w-full rounded-[1.25rem] sm:rounded-[1.45rem] overflow-hidden bg-[#241E38] border border-white/10">
+              <div class="relative w-full rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
+                <img src="${mainImg}" alt="${mainCap}" class="w-full h-auto max-h-[680px] object-cover object-top block" />
+              </div>
+            `;
+          } else {
+            // 1 visual: natural full-width edge-to-edge showcase
+            mediaGridHtml = `
+              <div class="relative w-full rounded-[1.15rem] sm:rounded-[1.35rem] overflow-hidden bg-[#241E38] border border-white/10">
                 <img src="${mainImg}" alt="${mainCap}" class="w-full h-auto block" />
               </div>
             `;
           }
 
           return `
-          <article data-open-project="${p.id}" class="project-card stack-card group rounded-[2rem] sm:rounded-[2.35rem] p-3.5 sm:p-5 border border-purple-200/30 hover:border-purple-200/60 shadow-[0_22px_54px_rgba(24,18,44,0.45)] transition-all duration-300 cursor-pointer" style="--stack-idx:${idx}; background: #332B4C;">
-            <!-- Minimalist Header -->
-            <div class="flex items-center justify-between gap-3 mb-3 sm:mb-3.5 px-1">
-              <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                <span class="font-display font-black text-4xl sm:text-6xl text-white leading-none tracking-tighter shrink-0">${p.num}</span>
-                <div class="min-w-0">
-                  <p class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-purple-200/70 truncate">${p.categoryLabel}</p>
-                  <h3 class="font-display font-extrabold uppercase tracking-[0.02em] text-sm sm:text-xl md:text-2xl text-white leading-tight mt-0.5 truncate">${p.title}</h3>
-                </div>
+          <article data-open-project="${p.id}" class="project-card stack-card group rounded-[1.6rem] sm:rounded-[2rem] p-2 sm:p-3 border border-purple-200/30 hover:border-purple-200/60 transition-all duration-300 cursor-pointer" style="--stack-idx:${idx}; background: #332B4C;">
+            <!-- Ultra-Bold Large Header (No View Project Button) -->
+            <div class="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-3 px-1.5 sm:px-2 pt-1 min-w-0">
+              <span class="font-heavy text-[3.4rem] sm:text-[4.8rem] md:text-[5.25rem] text-white leading-[0.86] tracking-tighter shrink-0">${p.num}</span>
+              <div class="min-w-0">
+                <p class="text-[9px] sm:text-[10.5px] font-semibold uppercase tracking-[0.18em] text-purple-200/70 truncate">${catDisplay}</p>
+                <h3 class="font-heavy uppercase tracking-tight text-xl sm:text-3xl md:text-[2.15rem] text-white leading-[1.02] mt-0.5">${titleDisplay}</h3>
               </div>
-              <span class="inline-flex items-center px-3 sm:px-4 py-1.5 rounded-full border border-purple-200/40 group-hover:bg-white group-hover:text-[#27213B] text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-white/90 transition-all shrink-0">
-                View Project
-              </span>
             </div>
 
-            <!-- Pure Visual Bento (iOS Concentric Curves, Tight Spacing, Zero Highlight Box) -->
+            <!-- Tight Full-Bleed Visual Bento -->
             ${mediaGridHtml}
           </article>
         `;
@@ -831,6 +1165,127 @@ document.addEventListener('DOMContentLoaded', () => {
           renderProjects(filter);
         });
       });
+      projects.forEach(p => {
+        const m = PROJECT_ID_MAP[p.id];
+        if (m) {
+          p.titleId = m.title;
+          p.categoryLabelId = m.cat;
+          p.subtitleId = m.subtitle;
+          p.summaryId = m.summary;
+          p.metricId = m.metric;
+          p.deliverablesId = m.deliverables;
+        }
+      });
+
+      // Exact smooth scroll landing for Hero scroll button -> Highlights right below fixed navbar
+      function scrollToHighlights() {
+        const introEl = document.getElementById('intro');
+        if (!introEl) return;
+        const navH = 64;
+        const targetY = Math.max(0, introEl.getBoundingClientRect().top + window.scrollY - navH);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+
+      const heroScrollCue = document.getElementById('heroScrollCue');
+      if (heroScrollCue) {
+        heroScrollCue.addEventListener('click', (e) => {
+          e.preventDefault();
+          scrollToHighlights();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(activeTag)) return;
+        if (activeTag === 'A' && document.activeElement !== heroScrollCue) return;
+        const detailView = document.getElementById('projectDetailView');
+        const contactModal = document.getElementById('contactModal');
+        const cvModal = document.getElementById('cvModal');
+        const lightbox = document.getElementById('lightboxModal');
+        const isOverlayOpen =
+          (detailView && !detailView.classList.contains('hidden')) ||
+          (contactModal && !contactModal.classList.contains('hidden')) ||
+          (cvModal && !cvModal.classList.contains('hidden')) ||
+          (lightbox && !lightbox.classList.contains('hidden'));
+        if (isOverlayOpen) return;
+        const heroEl = document.getElementById('hero');
+        if (heroEl && window.scrollY < heroEl.offsetHeight * 0.85) {
+          e.preventDefault();
+          scrollToHighlights();
+        }
+      });
+
+      let currentFilter = 'all';
+      function applyLanguage(lang) {
+        currentLang = lang === 'id' ? 'id' : 'en';
+        document.documentElement.lang = currentLang;
+        try { localStorage.setItem('hm_portfolio_lang', currentLang); } catch (e) {}
+
+        const dict = I18N[currentLang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+          const key = el.getAttribute('data-i18n-html');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+
+        const enPill = document.getElementById('langEnPill');
+        const idPill = document.getElementById('langIdPill');
+        if (enPill && idPill) {
+          enPill.className = currentLang === 'en'
+            ? 'px-1.5 py-0.5 rounded-full bg-[#8B7CF6] text-white transition-colors'
+            : 'px-1.5 py-0.5 rounded-full text-[var(--ink-muted)] transition-colors';
+          idPill.className = currentLang === 'id'
+            ? 'px-1.5 py-0.5 rounded-full bg-[#8B7CF6] text-white transition-colors'
+            : 'px-1.5 py-0.5 rounded-full text-[var(--ink-muted)] transition-colors';
+        }
+
+        const tokens = currentLang === 'id' ? bioTokensId : bioTokens;
+        kineticBioEl.innerHTML = tokens.map(tok => {
+          const cls = tok.type === 'accent' ? 'kinetic-word is-accent' : tok.type === 'plum' ? 'kinetic-word is-coral' : 'kinetic-word';
+          return `<span class="${cls}">${tok.text}</span> `;
+        }).join('');
+        kineticWordEls = kineticBioEl.querySelectorAll('.kinetic-word');
+        updateScrollEffects();
+
+        const stepsSource = currentLang === 'id' ? processStepsId : processSteps;
+        if (typeof processRowEls !== 'undefined' && processRowEls.length === stepsSource.length) {
+          processRowEls.forEach((row, i) => {
+            const st = stepsSource[i];
+            const tEl = row.querySelector('.proc-title');
+            const sEl = row.querySelector('.process-sub');
+            const dEl = row.querySelector('.proc-desc');
+            if (tEl) tEl.textContent = st.title;
+            if (sEl) sEl.textContent = st.sub;
+            if (dEl) dEl.textContent = st.desc;
+          });
+          if (typeof syncProcessHeights === 'function') {
+            processListEl.style.minHeight = '';
+            syncProcessHeights();
+          }
+        }
+
+        const nameInput = document.getElementById('senderName');
+        const msgInput = document.getElementById('senderMessage');
+        if (nameInput && dict.phName) nameInput.placeholder = dict.phName;
+        if (msgInput && dict.phMessage) msgInput.placeholder = dict.phMessage;
+
+        renderProjects(currentFilter);
+        if (typeof currentProjectIdx === 'number' && !projectDetailView.classList.contains('hidden')) {
+          openProjectModal(projects[currentProjectIdx].id);
+        }
+      }
+
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => {
+          applyLanguage(currentLang === 'en' ? 'id' : 'en');
+        });
+      }
+
       renderProjects('all');
 
       // ================= DEDICATED PROJECT DETAIL TAB / VIEW + PLAYABLE VIDEO PLAYER =================
@@ -899,7 +1354,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const works = Array.isArray(p.works) ? p.works : [];
 
         const counterEl = document.getElementById('projectDetailCounter');
-        if (counterEl) counterEl.textContent = `Project ${p.num} / ${projects.length}`;
+        if (counterEl) counterEl.textContent = `${currentLang === 'id' ? 'Proyek' : 'Project'} ${p.num} / ${projects.length}`;
 
         const renderWorkMedia = (w, wIdx) => {
           if (w.embedType === 'drive') {
@@ -912,7 +1367,7 @@ document.addEventListener('DOMContentLoaded', () => {
                       <button type="button" data-drive-play="${wIdx}" data-drive-src="${w.embedUrl}" class="drive-play-btn w-16 h-16 rounded-full bg-[var(--accent-primary)] hover:opacity-95 text-white shadow-2xl flex items-center justify-center active:scale-95 transition-all" aria-label="Play ${w.title}">
                         <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
                       </button>
-                      <span class="px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-semibold">Tap to Play Video</span>
+                      <span class="px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-semibold">${currentLang === 'id' ? 'Ketuk untuk Putar Video' : 'Tap to Play Video'}</span>
                     </div>
                   ` : `
                     <iframe src="${w.embedUrl}" title="${w.title}" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -933,10 +1388,10 @@ document.addEventListener('DOMContentLoaded', () => {
                   <div class="flex flex-wrap items-center justify-center gap-2">
                     <button type="button" data-yt-inline="${wIdx}" data-yt-src="${w.embedUrl}" class="yt-inline-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1D162E] hover:bg-purple-50 text-xs font-bold shadow-md transition-all">
                       <i data-lucide="monitor-play" class="w-3.5 h-3.5"></i>
-                      <span>Play Video</span>
+                      <span>${currentLang === 'id' ? 'Putar Video' : 'Play Video'}</span>
                     </button>
                     <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs font-bold border border-white/20 transition-all">
-                      <span>Open on YouTube</span>
+                      <span>${currentLang === 'id' ? 'Buka di YouTube' : 'Open on YouTube'}</span>
                     </a>
                   </div>
                 </div>
@@ -1011,16 +1466,16 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div>
                   <div class="flex flex-wrap items-center gap-2 mb-3">
-                    <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-primary-soft); color: var(--accent-primary);">${p.categoryLabel}</span>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#F8F6FC] border border-purple-100 text-[var(--ink-main)]">Project ${p.num}</span>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-mint-soft); color: #166534;">${p.metric}</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-primary-soft); color: var(--accent-primary);">${currentLang === 'id' && p.categoryLabelId ? p.categoryLabelId : p.categoryLabel}</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#F8F6FC] border border-purple-100 text-[var(--ink-main)]">${currentLang === 'id' ? 'Proyek' : 'Project'} ${p.num}</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-mint-soft); color: #166534;">${currentLang === 'id' && p.metricId ? p.metricId : p.metric}</span>
                   </div>
-                  <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-[var(--ink-main)] leading-tight">${p.title}</h1>
-                  <p class="text-sm sm:text-base font-medium text-[var(--ink-muted)] mt-1.5">${p.subtitle}</p>
+                  <h1 class="font-heavy text-2xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-[var(--ink-main)] leading-[1.05]">${currentLang === 'id' && p.titleId ? p.titleId : p.title}</h1>
+                  <p class="text-sm sm:text-base font-medium text-[var(--ink-muted)] mt-1.5">${currentLang === 'id' && p.subtitleId ? p.subtitleId : p.subtitle}</p>
                 </div>
                 ${p.externalUrl ? `
                   <a href="${p.externalUrl}" target="_blank" rel="noopener noreferrer" class="self-start inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#1D162E] hover:opacity-90 text-white text-xs font-bold shadow-sm shrink-0 transition-all">
-                    <span>Visit Profile</span>
+                    <span>${currentLang === 'id' ? 'Kunjungi Profil' : 'Visit Profile'}</span>
                     
                   </a>
                 ` : ''}
@@ -1028,18 +1483,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-5 border-t border-purple-100">
                 <div class="lg:col-span-7">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-primary)] mb-2">Project Overview</p>
-                  <p class="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed">${p.summary}</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-primary)] mb-2">${currentLang === 'id' ? 'Ringkasan Proyek' : 'Project Overview'}</p>
+                  <p class="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed">${currentLang === 'id' && p.summaryId ? p.summaryId : p.summary}</p>
                 </div>
                 <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                   <div class="p-4 rounded-2xl bg-[#FAF8FF] border border-purple-100">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Deliverables</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">${currentLang === 'id' ? 'Hasil Karya' : 'Deliverables'}</p>
                     <ul class="space-y-1.5 text-xs sm:text-sm font-medium text-[var(--ink-main)]">
-                      ${p.deliverables.map(d => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8B7CF6] mt-1.5 shrink-0"></span><span>${d}</span></li>`).join('')}
+                      ${(currentLang === 'id' && p.deliverablesId ? p.deliverablesId : p.deliverables).map(d => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8B7CF6] mt-1.5 shrink-0"></span><span>${d}</span></li>`).join('')}
                     </ul>
                   </div>
                   <div class="p-4 rounded-2xl bg-[#FAF8FF] border border-purple-100">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Tools &amp; Skills</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">${currentLang === 'id' ? 'Alat &amp; Keahlian' : 'Tools &amp; Skills'}</p>
                     <div class="flex flex-wrap gap-1.5">
                       ${p.tools.map(t => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-purple-100 text-[#5B21B6]">${t}</span>`).join('')}
                     </div>
@@ -1052,8 +1507,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">Individual Works Showcase</p>
-                  <h2 class="font-display font-extrabold text-xl sm:text-2xl text-[var(--ink-main)] mt-0.5">${works.length} ${works.length > 1 ? 'Works' : 'Work'} in This Project</h2>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">${currentLang === 'id' ? 'Galeri Karya' : 'Individual Works Showcase'}</p>
+                  <h2 class="font-heavy text-xl sm:text-3xl uppercase tracking-tight text-[var(--ink-main)] mt-0.5">${works.length} ${currentLang === 'id' ? 'Karya dalam Proyek Ini' : (works.length > 1 ? 'Works in This Project' : 'Work in This Project')}</h2>
                 </div>
               </div>
 
@@ -1064,10 +1519,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="px-5 py-4 border-b border-purple-100 flex items-center justify-between gap-3 bg-[#FCFBFD]">
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EDE6FF] text-[#5B21B6]">Work 0${wIdx + 1}</span>
+                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EDE6FF] text-[#5B21B6]">${currentLang === 'id' ? 'Karya' : 'Work'} 0${wIdx + 1}</span>
                           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCE7F3] text-[#9D174D]">${w.tag}</span>
                         </div>
-                        <h3 class="font-display font-bold text-base sm:text-lg text-[var(--ink-main)] mt-1.5 leading-snug">${w.title}</h3>
+                        <h3 class="font-heavy text-base sm:text-xl tracking-tight text-[var(--ink-main)] mt-1.5 leading-snug">${w.title}</h3>
                       </div>
 
                     </div>
@@ -1077,7 +1532,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     <!-- Per-Work Description & CTA -->
                     <div class="px-5 py-4 bg-white border-t border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-auto">
-                      <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">${w.desc}</p>
+                      <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">${currentLang === 'id' && w.descId ? w.descId : w.desc}</p>
                       ${w.img && w.videoUrl && !w.embedType ? `
                         <a href="${w.videoUrl}" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-bold shrink-0 transition-all">
                           <span>${w.ctaLabel || 'Open Link'}</span>
@@ -1088,6 +1543,14 @@ document.addEventListener('DOMContentLoaded', () => {
                   </article>
                 `).join('')}
               </div>
+            </div>
+
+            <!-- Back to Top Button at Bottom of Project Page -->
+            <div class="flex justify-center pt-6 border-t border-purple-100">
+              <button type="button" id="projectBackToTopBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-purple-50 border border-purple-200 text-xs sm:text-sm font-bold text-[var(--ink-main)] shadow-sm active:scale-95 transition-all">
+                <i data-lucide="arrow-up" class="w-4 h-4 text-[var(--accent-primary)]"></i>
+                <span>${currentLang === 'id' ? 'Kembali ke Atas' : 'Back to Top'}</span>
+              </button>
             </div>
           </div>
         `;
@@ -1102,6 +1565,13 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         });
         if (window.lucide) lucide.createIcons();
+
+        const backToTopBtn = document.getElementById('projectBackToTopBtn');
+        if (backToTopBtn) {
+          backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
 
         // Bind Lightbox Zoom on Gallery Images
         projectDetailBody.querySelectorAll('.modal-zoom-img').forEach(el => {
@@ -1229,14 +1699,14 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="flex items-center gap-3 sm:gap-4 min-w-0">
               <span class="process-num w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-purple-200 flex items-center justify-center font-display font-bold text-xs shrink-0 transition-colors duration-300">${step.num}</span>
               <div class="min-w-0">
-                <p class="font-display font-extrabold text-base sm:text-xl leading-tight">${step.title}</p>
+                <p class="proc-title font-display font-extrabold text-base sm:text-xl leading-tight">${step.title}</p>
                 <p class="process-sub text-[11px] sm:text-xs font-medium text-[var(--ink-muted)] mt-0.5 leading-snug">${step.sub}</p>
               </div>
             </div>
 
           </div>
           <div class="process-mobile-body">
-            <p class="text-xs sm:text-sm leading-relaxed text-white/95 border-t border-white/20 pt-2.5 sm:pt-3 sm:pl-[3.5rem] pr-1">${step.desc}</p>
+            <p class="proc-desc text-xs sm:text-sm leading-relaxed text-white/95 border-t border-white/20 pt-2.5 sm:pt-3 sm:pl-[3.5rem] pr-1">${step.desc}</p>
           </div>
         </div>
       `).join('');
@@ -1281,6 +1751,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
       setTimeout(syncProcessHeights, 50);
+      applyLanguage(currentLang);
 
       processRowEls.forEach((row, idx) => {
         row.addEventListener('mouseenter', () => {
@@ -1371,7 +1842,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.getElementById('downloadCertBtn').addEventListener('click', () => {
         if (!currentCert) return;
-        const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${currentCert.title}</title><style>body{font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#FAF7FF;margin:0;padding:24px}.card{max-width:680px;width:100%;background:#fff;border:3px solid #7C5CE6;border-radius:24px;padding:48px;text-align:center}h1{color:#211936;margin:16px 0 8px}h2{color:#7C5CE6;font-size:18px;margin:8px 0}p{color:#5F547A;font-size:14px;line-height:1.6}</style></head><body><div class="card"><p style="text-transform:uppercase;letter-spacing:2px;font-weight:700">${currentCert.category}</p><h1>Helvany Mutia</h1><h2>${currentCert.title}</h2><p><strong>${currentCert.issuer}</strong> — ${currentCert.date}</p><p>${currentCert.details}</p></div></body></html>`;
+        const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${currentCert.title}</title></head><body><div class="card"><p style="text-transform:uppercase;letter-spacing:2px;font-weight:700">${currentCert.category}</p><h1>Helvany Mutia</h1><h2>${currentCert.title}</h2><p><strong>${currentCert.issuer}</strong> — ${currentCert.date}</p><p>${currentCert.details}</p></div></body></html>`;
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1407,7 +1878,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.getElementById('downloadCvBtn').addEventListener('click', () => {
         const cvBody = document.getElementById('cvContentBody').innerHTML;
-        const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Helvany Mutia - CV 2026</title><style>body{font-family:Arial,sans-serif;max-width:780px;margin:32px auto;padding:0 24px;color:#1e293b;line-height:1.5}h3{margin:0;font-size:22px}h4{margin:18px 0 6px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}p{margin:4px 0;font-size:12px}</style></head><body>${cvBody}</body></html>`;
+        const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Helvany Mutia - CV 2026</title></head><body>${cvBody}</body></html>`;
         const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
