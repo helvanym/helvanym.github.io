@@ -71,8 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
           filterVideo: 'Video & Voice-Over (03)',
           filterContent: 'Content & Editorial (03)',
           workflowHeading: 'Workflow',
-          workflowSub: 'A structured, empathetic approach applied across global customer advocacy, short-form content creation, and broadcast media production.',
-          workflowSub2: 'Every project begins by listening closely to audience needs, brand tone, and platform standards—then turning those insights into clear scripts, engaging visuals, and consistent, measurable results from first brief to final delivery.',
+          workflowSub: 'A structured, story-first workflow applied across short-form content creation, video editing, voice-over, visual design, and broadcast production.',
+          workflowSub2: 'Every project begins by understanding audience behavior, brand identity, and platform trends—then turning those insights into sharp hooks, polished edits, and consistent growth from first concept to final publish.',
           contactKicker: 'Open for Opportunities & Collaboration',
           contactHeading: "Let's work together.",
           contactSub: 'Available for Customer Experience, Content Creation, Broadcasting, Voice-Over, Editorial roles, and more.',
@@ -153,8 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
           filterVideo: 'Video & Voice-Over (03)',
           filterContent: 'Konten & Editorial (03)',
           workflowHeading: 'Alur Kerja',
-          workflowSub: 'Pendekatan terstruktur dan penuh empati yang diterapkan dalam layanan pelanggan global, produksi konten kreatif, serta media penyiaran.',
-          workflowSub2: 'Setiap projek dimulai dengan memahami kebutuhan audiens, karakter merek, dan standar platform secara saksama—lalu mengolahnya menjadi naskah yang jelas, visual yang menarik, serta hasil yang konsisten dan terukur dari konsep awal hingga tayang.',
+          workflowSub: 'Alur kerja terstruktur berbasis cerita yang diterapkan dalam produksi konten kreator, video editing, voice-over, desain visual, serta media penyiaran.',
+          workflowSub2: 'Setiap projek dimulai dengan memahami karakter audiens, identitas merek, dan tren platform—lalu mengolahnya menjadi hook yang kuat, penyuntingan rapi, serta performa konsisten dari konsep awal hingga tayang.',
           contactKicker: 'Terbuka untuk Peluang & Kolaborasi',
           contactHeading: 'Mari bekerja sama.',
           contactSub: 'Tersedia untuk peran Pengalaman Pelanggan, Pembuatan Konten, Penyiaran, Pengisi Suara, Editorial, dan lainnya.',
@@ -218,10 +218,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ];
 
       const processStepsId = [
-        { num: "01", title: "Pahami & Dengarkan", sub: "Riset Audiens / Tinjau Kebijakan / Empati Utama", desc: "Memahami kebutuhan pelanggan, kebijakan platform, atau sudut pandang audiens terlebih dahulu agar setiap respons dan cerita terasa tepat sasaran." },
-        { num: "02", title: "Rencana & Naskah", sub: "Kalender Konten / Naskah TV / Selaras SOP", desc: "Menyusun narasi, hook, papan cerita visual, dan alur komunikasi secara jelas sebelum proses produksi maupun eskalasi dimulai." },
-        { num: "03", title: "Produksi & Eksekusi", sub: "Video Editing / Voice-Over / Penanganan Kasus Global", desc: "Mengeksekusi dengan cepat dan presisi—mulai dari mengedit video harian, mengarahkan siaran langsung, hingga menyelesaikan tiket pelanggan global." },
-        { num: "04", title: "Analisis & Sempurnakan", sub: "DSAT Rendah / AHT Stabil / Analitik Mingguan", desc: "Memantau performa jangkauan mingguan dan indikator kepuasan untuk terus meningkatkan retensi, kejelasan pesan, serta hasil kolaborasi." }
+        { num: "01", title: "Riset & Konsep", sub: "Riset Audiens / Pemetaan Tren / Brief Kreatif", desc: "Mempelajari kebiasaan audiens, tren platform, dan karakter merek terlebih dahulu agar setiap sudut cerita, gaya visual, dan pesan terasa relevan sejak awal." },
+        { num: "02", title: "Rencana & Naskah", sub: "Kalender Konten / Naskah & Hook / Storyboard", desc: "Menyusun alur narasi, hook pembuka yang kuat, papan cerita visual, serta jadwal tayang secara rapi sebelum proses pengambilan gambar, rekaman, atau desain dimulai." },
+        { num: "03", title: "Produksi & Penyuntingan", sub: "Video Editing / Voice-Over / Visual & Siaran", desc: "Mewujudkan konsep menjadi karya siap tayang melalui ritme editing video yang dinamis, narasi voice-over yang ekspresif, desain visual bersih, serta audio yang jernih." },
+        { num: "04", title: "Publikasi & Evaluasi", sub: "Format Platform / Cek Retensi / Analitik Konten", desc: "Menyesuaikan format tiap platform, menulis takarir yang menarik, lalu mengevaluasi jangkauan, retensi tontonan, dan interaksi untuk meningkatkan konten berikutnya." }
       ];
 
       const PROJECT_ID_MAP = {
@@ -728,7 +728,7 @@ document.addEventListener('DOMContentLoaded', () => {
           num: "09",
           hasVideo: true,
           mediaType: "TikTok Brand",
-          mediaBadge: "3 TikTok Videos",
+          mediaBadge: "4 TikTok Posts",
           externalUrl: "https://www.tiktok.com/@everestproject_",
           category: "content",
           categoryLabel: "Content & Editorial",
@@ -737,14 +737,14 @@ document.addEventListener('DOMContentLoaded', () => {
           mainImg: PORTO_IMG.p6_everest,
           fallbackImg: PORTO_IMG.p6_everest,
           tiktokOembed: "https://www.tiktok.com/@everestproject_/video/7281889869582880006",
-          tiktokOembedAlt: "https://www.tiktok.com/@everestproject_/video/7285231774672686341",
+          tiktokOembedAlt: "https://www.tiktok.com/@everestproject_/video/7280431566273154309",
           sideImg: "",
-          mainCaption: "@everestproject_ — Laser-Cutting Product Content (57.8K Top Views)",
+          mainCaption: "@everestproject_ — Laser-Cutting Product Content (57.8K+ Top Views)",
           sideCaption: "",
-          summary: "Managed daily content planning (4 videos/day) across 2 product lines for laser-cutting brand Everest Project (@everestproject_), producing product showcase videos, creative hooks, and weekly analytics reports.",
-          deliverables: ["4 Videos/Day Content Calendar", "3 Featured TikTok Videos", "Weekly Engagement Analytics"],
+          summary: "Managed daily content planning (4 videos/day) across 2 product lines for laser-cutting brand Everest Project (@everestproject_), producing product showcase videos, interactive K-Pop carousels, creative hooks, and weekly analytics reports.",
+          deliverables: ["4 Videos/Day Content Calendar", "4 Featured TikTok Posts", "Weekly Engagement Analytics"],
           tools: ["CapCut", "TikTok Insights", "Content Planning"],
-          metric: "57.8K Views · 3 TikTok Videos",
+          metric: "57.8K+ Views · 4 TikTok Posts",
           works: [
             {
               title: "Everest Project — Custom CD Case Showcase",
@@ -756,17 +756,28 @@ document.addEventListener('DOMContentLoaded', () => {
               descId: "Video pendek produk laser-cutting yang menampilkan desain custom CD case untuk @everestproject_."
             },
             {
-              title: "Everest Project — Box Lightstick Campaign",
+              title: "Everest Project — ARMY BTS Song Challenge",
+              tag: "TikTok Photo",
+              views: "57.8K+ Views",
+              embedType: "tiktok",
+              embedUrl: "https://www.tiktok.com/player/v1/7278576775725141253?force_muted=1&autoplay=0&rel=0",
+              videoUrl: "https://www.tiktok.com/@everestproject_/photo/7278576775725141253",
+              desc: "Interactive BTS ARMY lyric challenge photo carousel featuring custom acrylic box lightsticks (24.6K likes, 3.5K bookmarks).",
+              descId: "Carousel foto tantangan lirik lagu BTS ARMY yang menampilkan box lightstick akrilik kustom (24,6K suka, 3,5K simpan)."
+            },
+            {
+              title: "Everest Project — Suga (Yoongi) Custom CD Box",
               tag: "TikTok Video",
               embedType: "tiktok",
-              embedUrl: "https://www.tiktok.com/player/v1/7285231774672686341?autoplay=0&rel=0",
-              videoUrl: "https://www.tiktok.com/@everestproject_/video/7285231774672686341?_r=1&_t=ZS-9AEyUSU6Lrw",
-              desc: "Daily brand campaign video highlighting custom acrylic box lightstick details with relatable storytelling.",
-              descId: "Video kampanye harian yang menonjolkan detail box lightstick akrilik kustom dengan storytelling ringan."
+              embedUrl: "https://www.tiktok.com/player/v1/7280431566273154309?autoplay=0&rel=0",
+              videoUrl: "https://www.tiktok.com/@everestproject_/video/7280431566273154309",
+              desc: "Comment-reply K-Pop product video showcasing a custom Suga (Yoongi) BTS CD box with warm fan engagement.",
+              descId: "Video balas komentar penggemar K-Pop yang menampilkan box CD kustom Suga (Yoongi) BTS dengan interaksi hangat."
             },
             {
               title: "Everest Project — K-Pop Lightstick Reel",
               tag: "TikTok Video",
+              views: "1.1K+ Views",
               embedType: "tiktok",
               embedUrl: "https://www.tiktok.com/player/v1/7278227638710324485?autoplay=0&rel=0",
               videoUrl: "https://www.tiktok.com/@everestproject_/video/7278227638710324485?_r=1&_t=ZS-9AEyRefMXC9",
@@ -907,27 +918,27 @@ document.addEventListener('DOMContentLoaded', () => {
       const processSteps = [
         {
           num: "01",
-          title: "Discover & Listen",
-          sub: "Audience Research / Policy Review / Empathy First",
-          desc: "Understanding user needs, platform policies, or audience intent thoroughly before crafting a communication strategy or case resolution."
+          title: "Research & Concept",
+          sub: "Audience Insight / Trend Mapping / Creative Brief",
+          desc: "Studying target audience habits, platform trends, and brand tone first so every content angle, visual theme, and story feels relevant from the start."
         },
         {
           num: "02",
           title: "Plan & Script",
-          sub: "Content Calendar / TV Scriptwriting / SOP Alignment",
-          desc: "Structuring clear messages, visual storyboards, and SOP-compliant workflows so every deliverable stays accurate and on-brand."
+          sub: "Content Calendar / Hook & Scriptwriting / Storyboard",
+          desc: "Shaping clear narratives, attention-grabbing hooks, visual storyboards, and publishing schedules before filming, recording, or designing begins."
         },
         {
           num: "03",
-          title: "Produce & Execute",
-          sub: "Video Editing / Voice-Over / Global Case Resolution",
-          desc: "Executing with speed and precision—whether editing daily short-form videos, directing live broadcasts, or resolving high-volume global tickets."
+          title: "Produce & Edit",
+          sub: "Video Editing / Voice-Over / Visual & Broadcast Craft",
+          desc: "Bringing concepts to life through crisp video pacing, expressive voice-over narration, clean visual design, and broadcast-ready audio mixing."
         },
         {
           num: "04",
-          title: "Analyze & Refine",
-          sub: "Low DSAT / Stable AHT / Weekly Analytics",
-          desc: "Tracking audience engagement, CSAT/DSAT, and handling time to continuously refine content impact and service quality."
+          title: "Publish & Optimize",
+          sub: "Platform Formatting / Retention Check / Content Analytics",
+          desc: "Delivering platform-native formats, writing engaging captions, and reviewing views, watch time, and engagement insights to elevate the next content cycle."
         }
       ];
 
@@ -1651,7 +1662,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const workColsClass = works.length === 1
           ? 'grid-cols-1 max-w-2xl mx-auto'
           : (hasTiktok
-              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+              ? (works.length === 4 ? 'grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3')
               : (works.some(w => w.embedType === 'instagram' || w.embedType === 'folder')
                   ? 'grid-cols-1 lg:grid-cols-2'
                   : 'grid-cols-1 md:grid-cols-2'));
