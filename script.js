@@ -1054,104 +1054,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target !== lightboxImg && e.target !== lightboxCaption) closeLightbox();
       });
 
-      // ================= IMPROVED HIGHLIGHTS FANNED 3D CAROUSEL =================
-      const fanCards = Array.from(document.querySelectorAll('.fan-card'));
-      const fanDots = Array.from(document.querySelectorAll('[data-fan-dot]'));
-      const fanStage = document.getElementById('fanStage');
-      let activeFanIdx = 1;
-
-      function renderFan() {
-        const n = fanCards.length;
-        const leftIdx = (activeFanIdx - 1 + n) % n;
-        const rightIdx = (activeFanIdx + 1) % n;
-        const farLeftIdx = (activeFanIdx - 2 + n) % n;
-        const farRightIdx = (activeFanIdx + 2) % n;
-        fanCards.forEach((card, i) => {
-          if (i === activeFanIdx) card.setAttribute('data-rel', 'center');
-          else if (i === leftIdx) card.setAttribute('data-rel', 'left');
-          else if (i === rightIdx) card.setAttribute('data-rel', 'right');
-          else if (i === farLeftIdx) card.setAttribute('data-rel', 'far-left');
-          else if (i === farRightIdx) card.setAttribute('data-rel', 'far-right');
-          else card.setAttribute('data-rel', 'hidden');
-        });
-        fanDots.forEach((dot, i) => {
-          const isAct = i === activeFanIdx;
-          dot.className = isAct
-            ? 'h-2 w-6 rounded-full bg-[#8B7CF6] transition-all'
-            : 'h-2 w-2 rounded-full bg-purple-200 hover:bg-purple-300 transition-all';
-        });
-      }
-
-      let fanAutoTimer = null;
-      let fanPaused = false;
-
-      function stopFanAutoPlay() {
-        if (fanAutoTimer) {
-          clearInterval(fanAutoTimer);
-          fanAutoTimer = null;
-        }
-      }
-
-      function startFanAutoPlay() {
-        stopFanAutoPlay();
-        fanAutoTimer = setInterval(() => {
-          if (fanPaused || document.hidden) return;
-          if (!lightboxModal.classList.contains('hidden')) return;
-          activeFanIdx = (activeFanIdx + 1) % fanCards.length;
-          renderFan();
-        }, 4500);
-      }
-
-      function setActiveFan(idx, resetTimer = true) {
-        activeFanIdx = (idx + fanCards.length) % fanCards.length;
-        renderFan();
-        if (resetTimer) startFanAutoPlay();
-      }
-
-      fanCards.forEach((card, i) => {
-        card.addEventListener('click', () => {
-          if (i === activeFanIdx) {
-            const img = card.querySelector('img');
-            if (img) openLightbox(img.src, img.alt);
-          } else {
-            setActiveFan(i);
-          }
-        });
-      });
-
-      document.getElementById('fanPrevBtn').addEventListener('click', () => setActiveFan(activeFanIdx - 1));
-      document.getElementById('fanNextBtn').addEventListener('click', () => setActiveFan(activeFanIdx + 1));
-      fanDots.forEach((dot, i) => dot.addEventListener('click', () => setActiveFan(i)));
-
-      fanStage.addEventListener('mouseenter', () => { fanPaused = true; });
-      fanStage.addEventListener('mouseleave', () => { fanPaused = false; });
-
-      // Clean Horizontal Swipe Gesture (No conflict with vertical scrolling)
-      let startX = 0, startY = 0, isDragging = false;
-      fanStage.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        fanPaused = true;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        isDragging = true;
-      }, { passive: true });
-
-      fanStage.addEventListener('touchend', (e) => {
-        fanPaused = false;
-        if (!isDragging || !e.changedTouches.length) return;
-        isDragging = false;
-        const dx = e.changedTouches[0].clientX - startX;
-        const dy = e.changedTouches[0].clientY - startY;
-        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 28) {
-          setActiveFan(dx < 0 ? activeFanIdx + 1 : activeFanIdx - 1);
-        } else {
-          startFanAutoPlay();
-        }
-      }, { passive: true });
-
-      renderFan();
-      startFanAutoPlay();
-
       // ================= KINETIC SCROLL-REVEAL BIO =================
       const kineticBioEl = document.getElementById('kineticBio');
       kineticBioEl.innerHTML = bioTokens.map(tok => {
@@ -1323,9 +1225,9 @@ document.addEventListener('DOMContentLoaded', () => {
             img.addEventListener('error', onDone, { once: true });
           }
         });
+        hydrateLiveThumbnails(projectsContainer);
         if (pending === 0) {
-          hydrateLiveThumbnails(projectsContainer);
-        balanceProjectMasonry();
+          balanceProjectMasonry();
         } else {
           requestAnimationFrame(balanceProjectMasonry);
         }
@@ -1360,12 +1262,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Exact smooth scroll landing for Hero scroll button -> Highlights right below fixed navbar
+      // Exact smooth scroll landing for Hero scroll button -> About Me right below fixed navbar
       function scrollToHighlights() {
-        const introEl = document.getElementById('intro');
-        if (!introEl) return;
+        const aboutEl = document.getElementById('about');
+        if (!aboutEl) return;
         const navH = 64;
-        const targetY = Math.max(0, introEl.getBoundingClientRect().top + window.scrollY - navH);
+        const targetY = Math.max(0, aboutEl.getBoundingClientRect().top + window.scrollY - navH);
         window.scrollTo({ top: targetY, behavior: 'smooth' });
       }
 
@@ -2339,7 +2241,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const sectionConfigs = [
           { id: 'hero', count: 18, dark: false },
-          { id: 'intro', count: 14, dark: false },
           { id: 'about', count: 14, dark: false },
           { id: 'services', count: 14, dark: false },
           { id: 'projects', count: 22, dark: true },
